@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>每日破茧简报 · 手机阅读站</title>
+  <style>
+    :root {
+      --paper: #F8FAFB;
+      --card: #FFFFFF;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #64748B;
+      --hair: #E2E8F0;
+      --accent: #0F766E;
+      --accent-dark: #115E59;
+      --accent-soft: #ECFDF5;
+      --amber-soft: #FEF3C7;
+      --amber-text: #92400E;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+      font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 4px 20px;
+    }
+
+    .brand-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    /* Latest Issue Hero Card */
+    .hero-card {
+      background: var(--card);
+      border: 1.5px solid #CCFBF1;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill-new {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--mute);
+      font-weight: 500;
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .hero-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.5px;
+      color: var(--ink2);
+    }
+
+    .hero-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Controls */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 4px 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .search-box {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hair);
+      background: var(--card);
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .issue-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .issue-card:hover {
+      border-color: var(--accent);
+    }
+
+    .issue-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .issue-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .issue-badge {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-weight: 600;
+    }
+
+    .issue-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .issue-summary {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--mute);
+      line-height: 1.55;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* Feedback Summary Card */
+    .fb-card {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .fb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fb-desc {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--mute);
+    }
+
+    .btn-outline {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div>
+        <div class="brand-kicker">Daily Anti-Cocoon Digest</div>
+        <h1 class="brand-title">每日破茧简报</h1>
+        <p class="brand-sub">普通人视角的 AI 实战技巧、好用工具与微观商业账本</p>
+      </div>
+    </header>
+
+    <section id="heroMount"></section>
+
+    <div class="section-head">
+      <h2 class="section-title" id="archiveCountTitle">往期归档</h2>
+    </div>
+    <input id="searchInput" class="search-box" type="search" placeholder="搜索历史标题或工具关键词（如 Codex、Gemini、零食）…">
+    <section id="archiveMount" class="archive-list"></section>
+
+    <section class="fb-card">
+      <div class="fb-head">
+        <div>
+          <h2 class="section-title">跨期阅读反馈汇总</h2>
+          <p class="fb-desc" id="fbStatusText">你在这台手机上点过的 👍 / ✕ 和想法都会自动保留，随时一键打包发我调优。</p>
+        </div>
+        <button type="button" class="btn-outline" id="copyAllFbBtn">一键复制全部反馈</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="issues/manifest.js"></script>
+  <script>
+    (function () {
+      const manifest = window.DIGEST_MANIFEST || [];
+      const heroMount = document.getElementById('heroMount');
+      const archiveMount = document.getElementById('archiveMount');
+      const archiveCountTitle = document.getElementById('archiveCountTitle');
+      const searchInput = document.getElementById('searchInput');
+      const fbStatusText = document.getElementById('fbStatusText');
+      const copyAllFbBtn = document.getElementById('copyAllFbBtn');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function readFeedback(storageKey) {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return [];
+          const obj = JSON.parse(raw);
+          return Object.entries(obj)
+            .map(([id, v]) => ({ id, ...(v || {}) }))
+            .filter((v) => v.vote || (v.note && v.note.trim()));
+        } catch (e) {
+          return [];
+        }
+      }
+
+      if (manifest.length > 0) {
+        const latest = manifest[0];
+        const highlightsHtml = (latest.highlights || []).map((h) => `<li>${h}</li>`).join('');
+        heroMount.innerHTML = `
+          <article class="hero-card">
+            <div class="hero-top">
+              <span class="pill-new">最新一期</span>
+              <span class="hero-meta">${latest.date} · ${latest.weekday || ''} · ${latest.readingTime || ''}</span>
+            </div>
+            <h2 class="hero-title">${latest.title}</h2>
+            <ul class="hero-list">${highlightsHtml}</ul>
+            <a class="cta-btn" href="${latest.file}">开始阅读今日简报 →</a>
+          </article>
+        `;
+      }
+
+      function renderArchive(query) {
+        const q = (query || '').trim().toLowerCase();
+        const filtered = manifest.filter((item) => {
+          if (!q) return true;
+          const hay = [item.date, item.title, item.summary, ...(item.tags || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        archiveCountTitle.textContent = q
+          ? `匹配结果（${filtered.length} 期）`
+          : `按天归档（共 ${manifest.length} 期）`;
+
+        if (filtered.length === 0) {
+          archiveMount.innerHTML = '<p style="color:#64748B;font-size:14px;padding:8px 4px;">没有找到匹配的往期简报。</p>';
+          return;
+        }
+
+        archiveMount.innerHTML = filtered.map((item) => {
+          const fb = readFeedback(item.storageKey);
+          const badge = fb.length > 0 ? `<span class="issue-badge">已标记 ${fb.length} 条</span>` : '';
+          const tags = (item.tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
+          return `
+            <a class="issue-card" href="${item.file}">
+              <div class="issue-row">
+                <span class="issue-date">${item.date} · ${item.weekday || ''} · ${item.readingTime || ''}</span>
+                ${badge}
+              </div>
+              <h3 class="issue-title">${item.title}</h3>
+              <p class="issue-summary">${item.summary || ''}</p>
+              <div class="tag-row">${tags}</div>
+            </a>
+          `;
+        }).join('');
+      }
+
+      function buildAllFeedbackText() {
+        const blocks = [];
+        let total = 0;
+        manifest.forEach((item) => {
+          const records = readFeedback(item.storageKey);
+          if (records.length === 0) return;
+          total += records.length;
+          const lines = [`【${item.date} 每日简报反馈】`];
+          records.forEach((rec, idx) => {
+            const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+            let line = `${idx + 1}. [${tag}] ${rec.title || rec.id}`;
+            if (rec.note && rec.note.trim()) line += ` —— 我的想法：${rec.note.trim()}`;
+            lines.push(line);
+          });
+          blocks.push(lines.join('
+'));
+        });
+        return { text: blocks.join('
+
+'), total };
+      }
+
+      const initialFb = buildAllFeedbackText();
+      if (initialFb.total > 0) {
+        fbStatusText.textContent = `当前本机已累计保存 ${initialFb.total} 条阅读反馈，可随时一键复制发我调优后续内容。`;
+      }
+
+      copyAllFbBtn.addEventListener('click', () => {
+        const { text, total } = buildAllFeedbackText();
+        if (!total) {
+          showToast('还没有标记反馈，进去读一期点个 👍 或写句话吧');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`已复制全部 ${total} 条反馈`));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`已复制全部 ${total} 条反馈`);
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => renderArchive(e.target.value));
+      renderArchive('');
+    })();
+  </script>
+</body>
+</html>

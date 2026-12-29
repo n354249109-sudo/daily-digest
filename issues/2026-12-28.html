@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-issue-date="2026-12-28">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>少刷水文，把手里工具用透：每日破茧简报（2026-12-28）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F7F9FA;
+      --band: #F1F5F4;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #5B6472;
+      --hair: #E2E6EC;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-border: #99F6E4;
+      --accent-text: #115E59;
+      --neg: #B91C1C;
+      --neg-soft: #FEF2F2;
+      --neg-border: #FECACA;
+      --pad-x: clamp(20px, 8vw, 96px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 96px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Quick-Jump Directory */
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 calc(-1 * var(--pad-x)) 36px;
+      padding: 12px var(--pad-x);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mute);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .toc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .toc-badge.empty {
+      background: var(--hair);
+      color: var(--mute);
+    }
+
+    /* Hero */
+    header.hero {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .deck {
+      margin: 0 0 14px;
+      font-size: 17.5px;
+      line-height: 1.75;
+      color: var(--ink2);
+      max-width: 64ch;
+    }
+
+    .meta-inline {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mute);
+    }
+
+    /* Quick Directory Cards right under Hero */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .guide-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border: 1px solid var(--hair);
+      border-radius: 10px;
+      background: var(--surface);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .guide-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .guide-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .sec {
+      margin-top: 64px;
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: clamp(23px, 2.8vw, 32px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    a.ext {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a.ext:hover {
+      color: var(--ink);
+    }
+
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      color: var(--accent-text);
+      background: var(--band);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    thead th {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mute);
+      padding: 10px 14px 10px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    tbody td {
+      padding: 15px 14px 15px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Content Article Blocks */
+    .article-block {
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .article-block:first-of-type {
+      margin-top: 12px;
+    }
+
+    .stat-inline {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .stat-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-text);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .stat-desc {
+      font-size: 14.5px;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    ol.steps {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      position: relative;
+      padding: 14px 0 14px 38px;
+      border-top: 1px solid var(--hair);
+      color: var(--ink2);
+    }
+
+    ol.steps li:last-child {
+      border-bottom: 1px solid var(--hair);
+    }
+
+    ol.steps li::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      position: absolute;
+      left: 0;
+      top: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 18px;
+    }
+
+    .col-box {
+      padding: 20px;
+      border: 1px solid var(--hair);
+      border-radius: 10px;
+      background: var(--paper);
+    }
+
+    /* Tinted Band */
+    .band-box {
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--band);
+      border: 1px solid var(--hair);
+    }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #D5DFDD;
+    }
+
+    /* Inline SVG Chart */
+    figure {
+      margin: 24px 0 28px;
+      padding: 20px 22px;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .fig-title {
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.55;
+    }
+
+    svg.chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    svg.chart .bar-row {
+      transition: opacity 0.15s ease;
+    }
+
+    svg.chart:hover .bar-row {
+      opacity: 0.45;
+    }
+
+    svg.chart .bar-row:hover {
+      opacity: 1;
+    }
+
+    blockquote.pull {
+      margin: 28px 0 0;
+      padding: 16px 0 16px 20px;
+      border-left: 3px solid var(--accent);
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* Interactive Feedback Bar per Item */
+    .feedback-widget {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--hair);
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fb-btn:hover {
+      border-color: #CBD5E1;
+      background: var(--surface);
+    }
+
+    .fb-btn.active-like {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .fb-btn.active-dislike {
+      background: var(--neg-soft);
+      border-color: var(--neg);
+      color: var(--neg);
+      font-weight: 600;
+    }
+
+    .fb-btn.active-note {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #1D4ED8;
+      font-weight: 600;
+    }
+
+    .fb-status {
+      font-size: 12.5px;
+      color: var(--mute);
+      margin-left: 4px;
+    }
+
+    .note-box {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .note-box.open {
+      display: block;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      resize: vertical;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* Summary Feedback Panel */
+    .summary-panel {
+      padding: 24px;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-text);
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--mute);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      border-color: #CBD5E1;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid var(--hair);
+      font-size: 14.5px;
+      color: var(--ink2);
+    }
+
+    .summary-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .pill-like {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .pill-dislike {
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .pill-note {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .empty-hint {
+      font-size: 14.5px;
+      color: var(--mute);
+      margin: 4px 0 0;
+    }
+
+    ol.sources {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--mute);
+    }
+
+    ol.sources li {
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media screen and (max-width: 720px) {
+      body {
+        padding: 24px 16px 72px;
+        font-size: 15.5px;
+      }
+      .toc-bar {
+        margin: 0 -16px 24px;
+        padding: 10px 16px;
+      }
+      .two-col, .pros-cons {
+        grid-template-columns: 1fr;
+      }
+      .band-box {
+        padding: 20px;
+      }
+      .stat-inline {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site-nav.css">
+</head>
+<body>
+  <nav class="toc-bar" aria-label="快速目录导航">
+    <div class="toc-inner">
+      <span class="toc-label">快速跳转</span>
+      <a class="toc-link" href="#sec-summary">速览表</a>
+      <a class="toc-link" href="#sec-codex">Codex 与 6.3 Astra</a>
+      <a class="toc-link" href="#sec-gemini">Gemini 反直觉用法</a>
+      <a class="toc-link" href="#sec-notebook">Notebook 补课台</a>
+      <a class="toc-link" href="#sec-opc">一人公司账本</a>
+      <a class="toc-link" href="#sec-feedback">我的记录 <span id="navBadge" class="toc-badge empty">0</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <h1>少刷水文，把手里工具用透：Codex 与 Gemini 实战拆解，及运营人“一人公司”的真实账本</h1>
+      <p class="deck">剔除巨头并购、宏观大词与恰饭推广。点击下方导引直达你想看的板块，读完顺手点个“赞 / ✕”或记一句想法（全选填），帮你越调越准。</p>
+      <p class="meta-inline">2026 年 12 月 28 日（周一）· 每日破茧简报（互动阅读版）· 阅读时长约 15–20 分钟</p>
+
+      <div class="guide-grid">
+        <a class="guide-item" href="#sec-codex">
+          <span class="guide-tag">01 · 工具技巧</span>
+          <span class="guide-title">Codex 省额度 3 招与 6.3 Astra 代码动画</span>
+        </a>
+        <a class="guide-item" href="#sec-gemini">
+          <span class="guide-tag">02 · 工具技巧</span>
+          <span class="guide-title">沃顿教授的 2 个反直觉 Gemini 用法</span>
+        </a>
+        <a class="guide-item" href="#sec-notebook">
+          <span class="guide-tag">03 · 工具发现</span>
+          <span class="guide-title">Gemini Notebook 跨行防幻觉补课台</span>
+        </a>
+        <a class="guide-item" href="#sec-opc">
+          <span class="guide-tag">04 · 微观商业</span>
+          <span class="guide-title">运营人“一人公司”冷热真实账本</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="sec-summary" class="sec">
+      <h2>先看速览：今天就能上手的 3 个 AI 提效招数</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>使用工具</th>
+              <th>解决什么痛点</th>
+              <th>今天就能试的具体动作</th>
+              <th>无广信源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Codex</td>
+              <td>一上来就改文件，理解跑偏白烧 5 小时额度</td>
+              <td>先按 <code>Shift + Tab</code> 或 <code>/plan</code> 规划；用局部批注改单块；建极简 <code>AGENTS.md</code></td>
+              <td><a class="ext" href="https://developers.openai.com/codex/learn/best-practices" target="_blank" rel="noopener noreferrer">OpenAI Codex 指南</a></td>
+            </tr>
+            <tr>
+              <td>Codex + 6.3 Astra</td>
+              <td>文生视频文字乱码、改一帧就要重抽</td>
+              <td>让 6.3 Astra 用 HTML / Three.js / SVG 代码驱动动态演示或 3D 场景</td>
+              <td><a class="ext" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">Simon Willison 实测</a></td>
+            </tr>
+            <tr>
+              <td>Gemini</td>
+              <td>只要 3 个点子，不满意顺着吵十几轮弄脏上下文</td>
+              <td>找灵感一次要 30–50 个备选；跑偏时点“编辑上一条提问”开新分支</td>
+              <td><a class="ext" href="https://www.oneusefulthing.org/p/using-ai-right-now-a-quick-guide" target="_blank" rel="noopener noreferrer">Ethan Mollick 指南</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-codex" class="sec">
+      <h2>Codex 实战招数与 GPT-6.3 Astra 隐藏玩法</h2>
+
+      <div class="article-block">
+        <h3>1. 为什么 Codex 非程序员增速是程序员的 3 倍？</h3>
+        <div class="stat-inline">
+          <span class="stat-num">20%</span>
+          <span class="stat-desc">OpenAI 公布的数据显示，运营、市场、分析师等非程序员已占 Codex 用户的两成，且增长速度超过程序员 3 倍。</span>
+        </div>
+        <p>很多人把 Codex 当成纯写代码的黑框，其实它最省 5 小时额度、最适合业务人员的三个功能，恰恰藏在“动手前”和“改稿时”：</p>
+        <ol class="steps">
+          <li><strong>复杂活先开 Plan 模式再动手：</strong>按 <code>Shift + Tab</code> 或输入 <code>/plan</code>，逼它先读上下文、反问你澄清需求、出完执行计划你点头再动手，直接省掉一半试错额度。</li>
+          <li><strong>用 Annotations（局部批注）只改一小块：</strong>在文档、表格、演示页或网页里直接圈选某张图或某段文字提意见，它只修改你圈中的位置，不再把整份稿子重写一遍。</li>
+          <li><strong>同一毛病纠正两次，就写进 <code>AGENTS.md</code>：</strong>在全局目录 <code>~/.codex/</code> 或项目文件夹放一个极短的规则说明书，Codex 每次开工会自动先读，不用每轮重复交代底线。</li>
+        </ol>
+        <div class="feedback-widget" data-item-id="codex-plan" data-item-title="Codex 省额度 3 招（Plan / 批注 / AGENTS.md）"></div>
+      </div>
+
+      <div class="article-block">
+        <h3>2. 独立开发者大牛实测：让 6.3 Astra 用代码做动态演示，替代抽盲盒式文生视频</h3>
+        <p>海外口碑极佳的独立开发者博主 <a class="ext" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">Simon Willison</a> 在 12 月 13 日的无广实测里发现，<strong>GPT-6.3 Astra</strong> 最惊艳的隐藏能力不是纯文生视频，而是<strong>“生图 + 自己写代码驱动 2D/3D 动画”</strong>。</p>
+        <p>他的实验里，6.3 Astra 先生成 6 组参考图，然后直接写了 1600 多行 C++ 和 600 多行 Python 代码把画面动起来，连字幕时间轴和配乐都用代码精准控死。对业务人来说，以后给客户讲复杂方案，直接在 Codex 里让 6.3 Astra 用 HTML / Three.js 写一个可在浏览器里点着玩的动态演示页，比静态 PPT 震撼得多，改字 3 秒搞定。</p>
+        <div class="feedback-widget" data-item-id="astra-code-video" data-item-title="GPT-6.3 Astra 用代码驱动 2D/3D 动态演示"></div>
+      </div>
+    </section>
+
+    <section id="sec-gemini" class="sec">
+      <h2>沃顿教授 Ethan Mollick 的两个反直觉 Gemini 用法</h2>
+      <p>全球最受认可的 AI 应用研究者之一 <a class="ext" href="https://www.oneusefulthing.org/p/using-ai-right-now-a-quick-guide" target="_blank" rel="noopener noreferrer">Ethan Mollick</a> 总结过一套极简心法，专门治“聊了十几轮越改越差”的通病：</p>
+      <div class="two-col">
+        <div class="col-box">
+          <h3>找思路时，一次直接要 30–50 个备选</h3>
+          <p>AI 不会累也不会烦。问“给我 3 个方案”往往只得到最平庸的常规答案；直接让它一次给 30 个不同角度的切入点，你扫一眼挑出最亮眼的 2 个再展开，效率高得多。</p>
+        </div>
+        <div class="col-box">
+          <h3>方向歪了别往下吵，点“编辑提问”开分支</h3>
+          <p>一旦某一轮输出偏离预期，在下面继续追着教育它只会让脏上下文污染后面所有回答。直接编辑你上一条提问开启新分支，既干净又能左右对比哪种问法最好。</p>
+        </div>
+      </div>
+      <div class="feedback-widget" data-item-id="gemini-mollick" data-item-title="Gemini 一次要 30 备选 + 编辑提问开分支"></div>
+    </section>
+
+    <section id="sec-notebook" class="sec">
+      <div class="band-box">
+        <h2>AI 工具新发现：把 Gemini Notebook 当作防幻觉跨行补课台</h2>
+        <p>很多人用 Gemini Notebook（原 NotebookLM）只传一份 PDF 总结完就关了，其实浪费了它最强的隐藏玩法。根据 <a class="ext" href="https://www.kortex-notebooklm.com/blog/notebooklm-tips-and-tricks" target="_blank" rel="noopener noreferrer">2026 年深度玩法梳理</a>，你可以按行业建独立笔记本——把陌生行业（如高端酒店、连锁家具）的 20–30 份研报和官网资料全塞进去，<strong>每次提问前只勾选你想参考的那 2–3 份最新资料</strong>，强行锁死信源范围，彻底防串味、防胡编。</p>
+        <p>同一批资料还可以一键转成信息图（Infographic），或生成双人播客下载到手机里离线通勤听（英文模式下还能点 Join 随时插嘴打断主持人追问）。</p>
+        <div class="pros-cons">
+          <div>
+            <strong>真实强项：</strong>每句话都能点回原文出处，极少幻觉，特别适合短时间吃透陌生行业。
+          </div>
+          <div>
+            <strong>真实短板：</strong>只在已有资料里打转，缺少主动联网发散。拿它做“资料消化”、拿 Gemini 主对话做“外部调研与成稿”最顺手。
+          </div>
+        </div>
+        <div class="feedback-widget" data-item-id="notebook-lm" data-item-title="Gemini Notebook 局部勾选信源 + 信息图/播客"></div>
+      </div>
+    </section>
+
+    <section id="sec-opc" class="sec">
+      <h2>普通运营人做“一人公司”的真实账本：有人年入百万，九成活不过三年</h2>
+      <p>把 <a class="ext" href="https://m.36kr.com/p/3847062624455173" target="_blank" rel="noopener noreferrer">36氪/运营研究社的一线操盘手复盘</a> 和 <a class="ext" href="https://m.huxiu.com/article/4881718.html" target="_blank" rel="noopener noreferrer">虎嗅的行业冷水数据</a> 对照着看，能避开绝大多数营销号陷阱。</p>
+
+      <figure>
+        <div class="fig-title">九成一人公司活不过三年，但 AI 已能帮单人吃掉六成基础工作</div>
+        <svg class="chart" viewBox="0 0 680 270" width="100%" role="img" aria-label="一人公司关键数据对比条形图">
+          <line x1="215" y1="16" x2="215" y2="236" stroke="#E2E6EC" stroke-width="1"/>
+          <line x1="395" y1="16" x2="395" y2="236" stroke="#E2E6EC" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="575" y1="16" x2="575" y2="236" stroke="#E2E6EC" stroke-width="1" stroke-dasharray="3,4"/>
+
+          <g class="bar-row">
+            <title>全国存量一人公司中，约 90% 活不过三年（来源：虎嗅网）</title>
+            <text x="202" y="50" text-anchor="end" font-size="14" fill="#374151">3 年内淘汰率</text>
+            <rect x="215" y="30" width="324" height="28" rx="4" fill="#475569"/>
+            <text x="549" y="50" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#111827">90.0%</text>
+          </g>
+
+          <g class="bar-row">
+            <title>65% 的一人公司创业者每月 AI 工具支出超过 500 元（来源：人人都是产品经理）</title>
+            <text x="202" y="106" text-anchor="end" font-size="14" fill="#374151">月 AI 支出超 500 元</text>
+            <rect x="215" y="86" width="234" height="28" rx="4" fill="#475569"/>
+            <text x="459" y="106" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#111827">65.0%</text>
+          </g>
+
+          <g class="bar-row">
+            <title>受访操盘手表示 AI 可承担近 60% 的拟合同、文案、方案等基础工作（来源：36氪/运营研究社）</title>
+            <text x="202" y="162" text-anchor="end" font-size="14" fill="#115E59" font-weight="700">AI 可替代基础工作</text>
+            <rect x="215" y="142" width="216" height="28" rx="4" fill="#0F766E"/>
+            <text x="441" y="162" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#115E59">60.0%</text>
+          </g>
+
+          <g class="bar-row">
+            <title>30.8% 的一人公司从未产生任何营收，月收入中位数不足 7000 元（来源：虎嗅网）</title>
+            <text x="202" y="218" text-anchor="end" font-size="14" fill="#374151">从未产生营收占比</text>
+            <rect x="215" y="198" width="111" height="28" rx="4" fill="#94A3B8"/>
+            <text x="336" y="218" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#111827">30.8%</text>
+          </g>
+
+          <text x="215" y="260" font-family="JetBrains Mono, monospace" font-size="12" fill="#5B6472">0%</text>
+          <text x="395" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5B6472">50%</text>
+          <text x="575" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5B6472">100%</text>
+        </svg>
+        <figcaption>单位：%｜注：全国存量一人公司超 1600 万家，月收入中位数不足 7000 元，约两成单人创业者每月算力投入超 200 美元。来源：虎嗅网、人人都是产品经理、36氪/运营研究社（2026）。</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div class="col-box">
+          <h3>案例 A · 萝卜：先被盗卖验证真需求，年营收 120 万</h3>
+          <p>没上来就辞职，而是先在小红书免费发“产品商业化运营”笔记。发现有人打包他的免费资料在闲鱼卖 59 元还卖了上百单，才确认需求是真的。</p>
+          <p>随后打磨 17 万字、定价 <strong>329 元</strong>的标准化课程（卖近 1700 份，GMV 超 55 万），再沉淀 8000+ 微信付费粉，自然延伸出 <strong>800 元–1 万元 1v1 咨询</strong>与分成陪跑。</p>
+        </div>
+        <div class="col-box">
+          <h3>案例 B · 阿木：阶梯升单 + 外部合伙人承接执行</h3>
+          <p>教培运营出身，跑通清晰阶梯：<strong>5980 元</strong>标准化实战营引流 → 数千元 1v1 咨询筛选 → 3 个月高客单陪跑。</p>
+          <p>为避免被个人时间锁死，把可复制的执行交给培训好的外部合伙人，自己只死守核心策略与方案交付。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">AI 能帮你干掉六成基础苦力，但让客户掏钱的，始终是你在真实业务里踩坑攒下来的判断力。</blockquote>
+      <div class="feedback-widget" data-item-id="opc-ledger" data-item-title="运营人“一人公司”真实账本与冷热数据"></div>
+    </section>
+
+    <section id="sec-feedback" class="sec">
+      <div class="summary-panel">
+        <div class="summary-header">
+          <div>
+            <h2 style="margin: 0; font-size: 22px;">我的阅读反馈记录（选填）</h2>
+            <p class="empty-hint" style="margin-top: 4px;">上面每条的 👍 / ✕ 和想法会自动保存在本页，点一键复制发回对话，我就会据此调优后面的简报。</p>
+          </div>
+          <div class="summary-actions">
+            <button type="button" id="copyFeedbackBtn" class="btn-primary">一键复制反馈发给 Gemini</button>
+            <button type="button" id="clearFeedbackBtn" class="btn-ghost">清空记录</button>
+          </div>
+        </div>
+        <div id="summaryContent"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>参考来源</h2>
+      <ol class="sources">
+        <li><a class="ext" href="https://developers.openai.com/codex/learn/best-practices" target="_blank" rel="noopener noreferrer">OpenAI Developers — Best practices for Codex</a></li>
+        <li><a class="ext" href="https://openai.com/index/codex-for-every-role-tool-workflow/" target="_blank" rel="noopener noreferrer">OpenAI — Codex for every role, tool, and workflow (June 2026)</a></li>
+        <li><a class="ext" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">Simon Willison's Weblog — GPT-6.3 Astra is a beast at video creation and 3D modeling</a></li>
+        <li><a class="ext" href="https://www.oneusefulthing.org/p/using-ai-right-now-a-quick-guide" target="_blank" rel="noopener noreferrer">Ethan Mollick — Using AI Right Now: A Quick Guide</a></li>
+        <li><a class="ext" href="https://www.kortex-notebooklm.com/blog/notebooklm-tips-and-tricks" target="_blank" rel="noopener noreferrer">Kortex — Gemini Notebook (NotebookLM) Tips and Tricks</a></li>
+        <li><a class="ext" href="https://m.36kr.com/p/3847062624455173" target="_blank" rel="noopener noreferrer">36氪 / 运营研究社 — “1人公司”1年净赚超百万，第一批做OPC的运营人怎么样了？</a></li>
+        <li><a class="ext" href="https://m.huxiu.com/article/4881718.html" target="_blank" rel="noopener noreferrer">虎嗅网 — 一人公司的狂欢里，赚钱的从来不是创始人</a></li>
+        <li><a class="ext" href="https://www.woshipm.com/it/6498820.html" target="_blank" rel="noopener noreferrer">人人都是产品经理 — AI一人公司，终结不了全民沉迷做「网红」</a></li>
+      </ol>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'daily_digest_feedback_2026_12_28';
+      const widgets = Array.from(document.querySelectorAll('.feedback-widget'));
+      const navBadge = document.getElementById('navBadge');
+      const summaryContent = document.getElementById('summaryContent');
+      const copyBtn = document.getElementById('copyFeedbackBtn');
+      const clearBtn = document.getElementById('clearFeedbackBtn');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      let state = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (e) {}
+        return {};
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function getItem(id) {
+        if (!state[id]) {
+          state[id] = { vote: null, note: '', noteOpen: false };
+        }
+        return state[id];
+      }
+
+      function renderWidget(widget) {
+        const id = widget.dataset.itemId;
+        const item = getItem(id);
+        const hasNote = item.note.trim().length > 0;
+
+        widget.innerHTML = `
+          <div class="fb-actions">
+            <button type="button" class="fb-btn ${item.vote === 'like' ? 'active-like' : ''}" data-action="like">👍 喜欢（多来点）</button>
+            <button type="button" class="fb-btn ${item.vote === 'dislike' ? 'active-dislike' : ''}" data-action="dislike">✕ 不感兴趣（少推点）</button>
+            <button type="button" class="fb-btn ${item.noteOpen || hasNote ? 'active-note' : ''}" data-action="toggle-note">💭 我的想法${hasNote ? '（已记）' : ''}</button>
+            <span class="fb-status">${item.vote === 'like' ? '已标记喜欢' : item.vote === 'dislike' ? '已标记少推' : ''}</span>
+          </div>
+          <div class="note-box ${item.noteOpen ? 'open' : ''}">
+            <textarea class="note-textarea" placeholder="选填：顺手记一句你的想法、疑问，或者想接着深聊的方向…"></textarea>
+          </div>
+        `;
+
+        const textarea = widget.querySelector('.note-textarea');
+        textarea.value = item.note;
+
+        widget.querySelector('[data-action="like"]').addEventListener('click', () => {
+          item.vote = item.vote === 'like' ? null : 'like';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        widget.querySelector('[data-action="dislike"]').addEventListener('click', () => {
+          item.vote = item.vote === 'dislike' ? null : 'dislike';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        widget.querySelector('[data-action="toggle-note"]').addEventListener('click', () => {
+          item.noteOpen = !item.noteOpen;
+          saveState();
+          renderWidget(widget);
+          if (item.noteOpen) {
+            const ta = widget.querySelector('.note-textarea');
+            if (ta) ta.focus();
+          }
+        });
+
+        textarea.addEventListener('input', (e) => {
+          item.note = e.target.value;
+          saveState();
+          const btn = widget.querySelector('[data-action="toggle-note"]');
+          const filled = item.note.trim().length > 0;
+          btn.textContent = filled ? '💭 我的想法（已记）' : '💭 我的想法';
+          renderSummary();
+        });
+      }
+
+      function getActiveRecords() {
+        return widgets
+          .map((w) => {
+            const id = w.dataset.itemId;
+            const title = w.dataset.itemTitle;
+            const item = getItem(id);
+            const note = item.note.trim();
+            if (!item.vote && !note) return null;
+            return { id, title, vote: item.vote, note };
+          })
+          .filter(Boolean);
+      }
+
+      function renderSummary() {
+        const records = getActiveRecords();
+        navBadge.textContent = String(records.length);
+        navBadge.classList.toggle('empty', records.length === 0);
+
+        if (records.length === 0) {
+          summaryContent.innerHTML = '<p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>';
+          return;
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'summary-list';
+
+        records.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'summary-row';
+          const parts = [];
+          if (rec.vote === 'like') parts.push('<span class="summary-pill pill-like">👍 多来点</span>');
+          if (rec.vote === 'dislike') parts.push('<span class="summary-pill pill-dislike">✕ 少推点</span>');
+          if (rec.note) parts.push('<span class="summary-pill pill-note">💭 想法</span>');
+
+          const titleEl = document.createElement('strong');
+          titleEl.textContent = rec.title;
+
+          li.innerHTML = parts.join('');
+          li.appendChild(titleEl);
+
+          if (rec.note) {
+            const noteDiv = document.createElement('div');
+            noteDiv.style.marginTop = '6px';
+            noteDiv.style.color = '#374151';
+            noteDiv.textContent = '「' + rec.note + '」';
+            li.appendChild(noteDiv);
+          }
+
+          ul.appendChild(li);
+        });
+
+        summaryContent.innerHTML = '';
+        summaryContent.appendChild(ul);
+      }
+
+      function buildFeedbackText() {
+        const records = getActiveRecords();
+        if (records.length === 0) return '';
+        const lines = ['【2026-12-28 每日简报反馈】'];
+        records.forEach((rec, idx) => {
+          const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+          let line = `${idx + 1}. [${tag}] ${rec.title}`;
+          if (rec.note) line += ` —— 我的想法：${rec.note}`;
+          lines.push(line);
+        });
+        return lines.join('\n');
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('已复制反馈，直接粘贴发给我即可'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制反馈，直接粘贴发给我即可');
+        } catch (e) {
+          showToast('复制失败，请手动选中下方记录复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.addEventListener('click', () => {
+        const text = buildFeedbackText();
+        if (!text) {
+          showToast('先点一个 👍 / ✕ 或写一句想法再复制');
+          return;
+        }
+        copyText(text);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state = {};
+        saveState();
+        widgets.forEach(renderWidget);
+        renderSummary();
+        showToast('已清空本次反馈记录');
+      });
+
+      state = loadState();
+      widgets.forEach(renderWidget);
+      renderSummary();
+    })();
+  </script>
+  <script src="../issues/manifest.js"></script>
+  <script src="../assets/site-nav.js"></script>
+</body>
+</html>

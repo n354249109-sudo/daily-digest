@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-issue-date="2026-12-29">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>省下 80% 额度的双工具心法，与街边零食店的真实回本账：每日破茧简报（2026-12-29）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F7F9FA;
+      --band: #F1F5F4;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #5B6472;
+      --hair: #E2E6EC;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-text: #115E59;
+      --neg: #B91C1C;
+      --neg-soft: #FEF2F2;
+      --pad-x: clamp(20px, 8vw, 96px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 96px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Quick-Jump Directory */
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 calc(-1 * var(--pad-x)) 36px;
+      padding: 12px var(--pad-x);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mute);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .toc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .toc-badge.empty {
+      background: var(--hair);
+      color: var(--mute);
+    }
+
+    /* Hero */
+    header.hero {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .deck {
+      margin: 0 0 14px;
+      font-size: 17.5px;
+      line-height: 1.75;
+      color: var(--ink2);
+      max-width: 64ch;
+    }
+
+    .meta-inline {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mute);
+    }
+
+    /* Guide Cards */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .guide-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border: 1px solid var(--hair);
+      border-radius: 10px;
+      background: var(--surface);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .guide-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .guide-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .sec {
+      margin-top: 64px;
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: clamp(23px, 2.8vw, 32px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    a.ext {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a.ext:hover {
+      color: var(--ink);
+    }
+
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      color: var(--accent-text);
+      background: var(--band);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    thead th {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mute);
+      padding: 10px 14px 10px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    tbody td {
+      padding: 15px 14px 15px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .article-block {
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .article-block:first-of-type {
+      margin-top: 12px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    .stat-card {
+      padding: 16px 18px;
+      border: 1px solid var(--hair);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .stat-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent-text);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+
+    ol.steps {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      position: relative;
+      padding: 14px 0 14px 38px;
+      border-top: 1px solid var(--hair);
+      color: var(--ink2);
+    }
+
+    ol.steps li:last-child {
+      border-bottom: 1px solid var(--hair);
+    }
+
+    ol.steps li::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      position: absolute;
+      left: 0;
+      top: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .col-box {
+      padding: 20px;
+      border: 1px solid var(--hair);
+      border-radius: 10px;
+      background: var(--paper);
+    }
+
+    .band-box {
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--band);
+      border: 1px solid var(--hair);
+    }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #D5DFDD;
+    }
+
+    figure {
+      margin: 24px 0 28px;
+      padding: 20px 22px;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .fig-title {
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.55;
+    }
+
+    svg.chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    svg.chart .bar-row {
+      transition: opacity 0.15s ease;
+    }
+
+    svg.chart:hover .bar-row {
+      opacity: 0.45;
+    }
+
+    svg.chart .bar-row:hover {
+      opacity: 1;
+    }
+
+    blockquote.pull {
+      margin: 28px 0 0;
+      padding: 16px 0 16px 20px;
+      border-left: 3px solid var(--accent);
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: 19.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* Interactive Feedback Bar */
+    .feedback-widget {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--hair);
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fb-btn:hover {
+      border-color: #CBD5E1;
+      background: var(--surface);
+    }
+
+    .fb-btn.active-like {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .fb-btn.active-dislike {
+      background: var(--neg-soft);
+      border-color: var(--neg);
+      color: var(--neg);
+      font-weight: 600;
+    }
+
+    .fb-btn.active-note {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #1D4ED8;
+      font-weight: 600;
+    }
+
+    .fb-status {
+      font-size: 12.5px;
+      color: var(--mute);
+      margin-left: 4px;
+    }
+
+    .note-box {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .note-box.open {
+      display: block;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      resize: vertical;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* Summary Panel */
+    .summary-panel {
+      padding: 24px;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-text);
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--mute);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      border-color: #CBD5E1;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid var(--hair);
+      font-size: 14.5px;
+      color: var(--ink2);
+    }
+
+    .summary-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .pill-like {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .pill-dislike {
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .pill-note {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .empty-hint {
+      font-size: 14.5px;
+      color: var(--mute);
+      margin: 4px 0 0;
+    }
+
+    ol.sources {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--mute);
+    }
+
+    ol.sources li {
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media screen and (max-width: 720px) {
+      body {
+        padding: 24px 16px 72px;
+        font-size: 15.5px;
+      }
+      .toc-bar {
+        margin: 0 -16px 24px;
+        padding: 10px 16px;
+      }
+      .two-col, .pros-cons, .stat-row {
+        grid-template-columns: 1fr;
+      }
+      .band-box {
+        padding: 20px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site-nav.css">
+</head>
+<body>
+  <nav class="toc-bar" aria-label="快速目录导航">
+    <div class="toc-inner">
+      <span class="toc-label">快速跳转</span>
+      <a class="toc-link" href="#sec-summary">速览表</a>
+      <a class="toc-link" href="#sec-gemini">Gemini 省额度与表格神技</a>
+      <a class="toc-link" href="#sec-codex">Codex 最小契约法</a>
+      <a class="toc-link" href="#sec-tool">开源本地会议神器</a>
+      <a class="toc-link" href="#sec-retail">量贩零食单店账本</a>
+      <a class="toc-link" href="#sec-feedback">我的记录 <span id="navBadge" class="toc-badge empty">0</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <h1>省下 80% 额度的双工具心法，与街边零食店的真实回本账</h1>
+      <p class="deck">2026 年 12 月 29 日（周二）每日破茧简报。今天聊 3 个不废话的 Gemini / Codex 高赞实战技巧、1 个不用拉机器人进会议室的开源本地工具，以及街边量贩零食店“一年回本神话破灭”背后的单店真账本。</p>
+      <p class="meta-inline">阅读时长约 15–20 分钟 · 无广告 · 全部互动按钮均为选填</p>
+
+      <div class="guide-grid">
+        <a class="guide-item" href="#sec-gemini">
+          <span class="guide-tag">01 · Gemini 技巧</span>
+          <span class="guide-title">拒绝马拉松长对话 + Sheets 批量 3000 格带溯源</span>
+        </a>
+        <a class="guide-item" href="#sec-codex">
+          <span class="guide-tag">02 · Codex 技巧</span>
+          <span class="guide-title">派活不跑偏的“最小契约法”与推理档位省额度</span>
+        </a>
+        <a class="guide-item" href="#sec-tool">
+          <span class="guide-tag">03 · 工具发现</span>
+          <span class="guide-title">Hyprnote：100% 本地运行的开源 AI 会议纪要</span>
+        </a>
+        <a class="guide-item" href="#sec-retail">
+          <span class="guide-tag">04 · 微观商业</span>
+          <span class="guide-title">量贩零食加盟商账本与“新鲜短保”客单翻倍逻辑</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="sec-summary" class="sec">
+      <h2>30 秒速览：今天最值得带走的 3 招</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>工具 / 主题</th>
+              <th>核心痛点</th>
+              <th>今天就能试的动作</th>
+              <th>无广信源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gemini 主窗口</td>
+              <td>一个对话聊三五十轮，越聊越慢、还猛烧 5 小时额度</td>
+              <td>每 15–20 轮让它写“交接摘要”新开窗；静态资料分流到 Notebook / Workspace 侧栏</td>
+              <td><a class="ext" href="https://www.reddit.com/r/GeminiAI/comments/1y4t8cz/i_built_a_complete_beginnerfriendly_google_gemini/" target="_blank" rel="noopener noreferrer">r/GeminiAI 高赞指南</a></td>
+            </tr>
+            <tr>
+              <td>Sheets &amp; Chrome</td>
+              <td>整理几百条竞品或客户名单要手动查半天、怕 AI 瞎编</td>
+              <td>在 Sheets 用 <code>=AI</code> 批量填最多 3000 格（自带网页溯源）；Chrome 里用 <code>/</code> 调一键 Skill</td>
+              <td><a class="ext" href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener noreferrer">Google 2026 年度精选</a></td>
+            </tr>
+            <tr>
+              <td>Codex 派活</td>
+              <td>给它塞了一堆大背景和“千万别干嘛”，结果执行跑偏</td>
+              <td>用“最小契约法”只写 4 项：目标动作、输入文件、输出文件、验收标准；小改用低/中档推理</td>
+              <td><a class="ext" href="https://community.openai.com/t/a-minimal-contract-for-writing-effective-sub-agent-instructions/1378063" target="_blank" rel="noopener noreferrer">OpenAI 开发者社区</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-gemini" class="sec">
+      <h2>Gemini 进阶：拒绝马拉松长对话，顺手解锁表格与浏览器神技</h2>
+
+      <div class="article-block">
+        <h3>1. 别在一个窗口里跑“马拉松”：15–20 轮就换窗，巧用独立额度池</h3>
+        <p>很多重度用户不知道一个底层机制：你在同一个对话框里每发一条新消息，模型都必须把从第 1 条开始的全部历史重新读一遍。据 <a class="ext" href="https://www.reddit.com/r/GeminiAI/comments/1y4t8cz/i_built_a_complete_beginnerfriendly_google_gemini/" target="_blank" rel="noopener noreferrer">r/GeminiAI 社区高赞实战指南</a> 总结，防止越聊越钝、省下大量额度的两个铁律是：</p>
+        <ol class="steps">
+          <li><strong>每 15–20 轮重度对话做一次“交接重启”：</strong>感觉对话变长时，让它生成一段 300 字以内的“交接摘要（保留已锁定结论、当前进度和待办）”，复制进新窗口接着干，响应速度和智商立刻回满。</li>
+          <li><strong>把不该烧主额度的活分流出去：</strong>静态 PDF 资料消化丢给 Gemini Notebook，大段纯文本测试丢给 AI Studio，文档/表格润色直接在 Google Workspace 侧边栏做——这些独立入口不会白白消耗你主界面的 5 小时滚动额度。</li>
+        </ol>
+        <div class="feedback-widget" data-item-id="gemini-reset-pools" data-item-title="Gemini 15-20 轮交接重启 + 独立额度池分流"></div>
+      </div>
+
+      <div class="article-block">
+        <h3>2. Google 12 月 21 日发布的 70 条年度精选里，最适合业务人的 2 个隐藏功能</h3>
+        <p>从 <a class="ext" href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener noreferrer">Google 官方 12 月 21 日精选指南</a> 里挑出两条实打实省时间的办公招数：</p>
+        <div class="two-col">
+          <div class="col-box">
+            <h3>Sheets 批量 3,000 格带溯源链接</h3>
+            <p>在 Google Sheets 里用 <code>=AI</code> 函数和 Fill with Gemini，一次可批量填充、分类或联网调研最多 <strong>3,000 个单元格</strong>，且每个单元格自带可点击的网页来源链接，做客户分层或竞品表时能直接核对真伪。</p>
+          </div>
+          <div class="col-box">
+            <h3>Chrome 斜杠一键调用 Skills</h3>
+            <p>在桌面版 Chrome 里，把你每天看网页反复用的提示词存成 <strong>Skill</strong>，以后打开任何竞品官网、行业报告或商品页，敲一个 <code>/</code> 就能一键跨标签页拉出横向对比或要点提炼，不用来回复制粘贴。</p>
+          </div>
+        </div>
+        <div class="feedback-widget" data-item-id="gemini-sheets-chrome" data-item-title="Sheets =AI 批量 3000 格溯源 + Chrome 斜杠 Skills"></div>
+      </div>
+    </section>
+
+    <section id="sec-codex" class="sec">
+      <h2>Codex 技巧：用“最小契约法”派活，不跑偏还省 5 小时额度</h2>
+      <p>不管你是直接给 Codex 派任务，还是让它启动子代理（Subagent）并行干活，最容易踩的坑就是把全盘业务哲学、后续三步计划和一大串“不要这样做”的负面清单全塞进提示词。结果模型注意力被稀释，反而更容易改错文件。</p>
+      <p>据 <a class="ext" href="https://community.openai.com/t/a-minimal-contract-for-writing-effective-sub-agent-instructions/1378063" target="_blank" rel="noopener noreferrer">OpenAI 开发者社区高赞实操贴（Minimal Contract）</a> 和 <a class="ext" href="https://community.openai.com/t/tips-and-tricks-for-using-codex-and-rate-limits/1373143" target="_blank" rel="noopener noreferrer">Codex 额度技巧汇总</a>，最稳的派活模板只需要 4 行正向指令：</p>
+      <ol class="steps">
+        <li><strong>具体做什么（Task）：</strong>一句话写清本次只做哪一件事（例如“把客户名单表按城市汇总成汇总表”），不掺杂无关背景。</li>
+        <li><strong>读哪个文件（Read from）：</strong>直接 <code>@</code> 或写出精确源文件路径，别让它满盘瞎搜。</li>
+        <li><strong>写到哪里（Save to）：</strong>明确目标文件名和输出格式（Markdown / HTML / CSV）。</li>
+        <li><strong>怎么算合格（Done when）：</strong>给出可验证的验收条件（例如“所有数值保留两位小数、无空行、跑通自检脚本”），日常小改切低/中档推理（Low/Medium），把高档留给跨文件大改。</li>
+      </ol>
+      <div class="feedback-widget" data-item-id="codex-minimal-contract" data-item-title="Codex 最小契约 4 行派活法 + 推理档位省额度"></div>
+    </section>
+
+    <section id="sec-tool" class="sec">
+      <div class="band-box">
+        <h2>AI 工具新发现：Hyprnote——不用拉机器人进会议室的开源本地纪要神器</h2>
+        <p>开客户沟通会或内部复盘时，很多人想用 AI 记纪要，但又极其讨厌云端工具往 Zoom / 腾讯会议里塞一个显眼的“AI 录制机器人”，更担心敏感业务数据上传到第三方云端。</p>
+        <p>YC 孵化、在 <a class="ext" href="https://news.ycombinator.com/item?id=44725306" target="_blank" rel="noopener noreferrer">Hacker News 拿下 270 高赞的开源工具 Hyprnote</a> 给出了一个极清爽的解法：它直接装在电脑本地，同时抓取你的<strong>麦克风 + 系统声音</strong>，全程靠本机 Whisper 和本地小模型转写总结，<strong>零云端上传、零机器人入场、连线下当面聊也能用</strong>。它最聪明的设计在于“人机接力”——开会时你只管随手敲几句凌乱关键词，会后 AI 自动把你的草稿和录音逐句对齐，生成贴合你个人关注点的结构化纪要。</p>
+        <div class="pros-cons">
+          <div>
+            <strong>真实强项：</strong>100% 本地隐私、完全开源免费、不打扰客户，特别适合高频跟大客户开会的业务/运营人。
+          </div>
+          <div>
+            <strong>真实短板：</strong>纯本地运行吃电脑配置（Mac 苹果芯片体验最好，老旧电脑会卡顿），且多人自动区分说话人仍在持续打磨中。
+          </div>
+        </div>
+        <div class="feedback-widget" data-item-id="tool-hyprnote" data-item-title="Hyprnote 本地开源无机器人 AI 会议纪要"></div>
+      </div>
+    </section>
+
+    <section id="sec-retail" class="sec">
+      <h2>普通人够得着的线下商业账本：量贩零食“一年回本”翻篇，单店模型正在怎么重构？</h2>
+      <p>满大街越开越密的量贩零食店，曾是过去两年普通人线下加盟最热门的生意之一。但 <a class="ext" href="https://www.36kr.com/p/4131833334015489" target="_blank" rel="noopener noreferrer">36氪 / 联商网 12 月 28 日刚刚发布的年度深度复盘</a> 拆出了最真实的一线单店账本——全国门店冲到约 7 万家之后，“开店就赚钱”的红利已经彻底结束。</p>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num">80–100万</div>
+          <div class="stat-label">标准单店前期投入（零售端门店平均毛利率约 19%）</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1.5–3年</div>
+          <div class="stat-label">2026 年普遍回本周期（初期“1 年回本”话术已失效）</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3.6万元</div>
+          <div class="stat-label">赵一鸣 2026 年新店补贴（从 2024 年 10 万级大幅收缩）</div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-title">传统量贩客单价滑落至 30 元，主打现制短保的“新鲜零食”把客单拉高到 1.5–2 倍</div>
+        <svg class="chart" viewBox="0 0 680 230" width="100%" role="img" aria-label="量贩零食与新鲜零食客单价对比条形图">
+          <line x1="210" y1="16" x2="210" y2="190" stroke="#E2E6EC" stroke-width="1"/>
+          <line x1="370" y1="16" x2="370" y2="190" stroke="#E2E6EC" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="530" y1="16" x2="530" y2="190" stroke="#E2E6EC" stroke-width="1" stroke-dasharray="3,4"/>
+
+          <g class="bar-row">
+            <title>万辰集团量贩零食 2023 年客单价约 34.35 元（来源：36氪/联商网）</title>
+            <text x="196" y="54" text-anchor="end" font-size="14" fill="#374151">传统量贩（2023）</text>
+            <rect x="210" y="34" width="183" height="28" rx="4" fill="#94A3B8"/>
+            <text x="403" y="54" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#111827">34.4 元</text>
+          </g>
+
+          <g class="bar-row">
+            <title>万辰集团量贩零食 2025 年客单价降至 30.39 元（来源：36氪/联商网）</title>
+            <text x="196" y="110" text-anchor="end" font-size="14" fill="#374151">传统量贩（2025）</text>
+            <rect x="210" y="90" width="162" height="28" rx="4" fill="#475569"/>
+            <text x="382" y="110" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#111827">30.4 元</text>
+          </g>
+
+          <g class="bar-row">
+            <title>主打 30 天内短保现制的新鲜零食复合店，2026 年客单价达 45–60 元（图示为区间中值 52.5 元，来源：36氪/联商网）</title>
+            <text x="196" y="166" text-anchor="end" font-size="14" fill="#115E59" font-weight="700">新鲜短保店（2026）</text>
+            <rect x="210" y="146" width="280" height="28" rx="4" fill="#0F766E"/>
+            <text x="500" y="166" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#115E59">45–60 元</text>
+          </g>
+
+          <text x="210" y="214" font-family="JetBrains Mono, monospace" font-size="12" fill="#5B6472">0 元</text>
+          <text x="370" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5B6472">30 元</text>
+          <text x="530" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5B6472">60 元</text>
+        </svg>
+        <figcaption>单位：元/单｜注：新鲜短保店条形按 45–60 元区间中值 52.5 元绘制。来源：36氪 / 联商网（2026 年 12 月 28 日）。</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div class="col-box">
+          <h3>为什么“开店就赚”失灵了？</h3>
+          <p><strong>1. 贴脸加密分流：</strong>纸面保护距离写着 500–600 米，实际出现 338 米内同品牌贴脸开店；有校园加盟店被附近新店分流后，月营业额从 70 万直接掉到 40 万。</p>
+          <p><strong>2. “瘦身装”透支信任：</strong>部分专供商品把 40g 薯片缩成 35g 卖 2.8 元，看着单件便宜，按克算反而比超市贵，消费者越来越精明。</p>
+        </div>
+        <div class="col-box">
+          <h3>2026 年底跑出来的新解法是什么？</h3>
+          <p><strong>用“高频刚需 + 新鲜体验”破低价内卷：</strong>一边是金粒门、几多全这类 30 天内短保现制店，靠透明厨房+烘焙卤味把客单价拉到 45–60 元；另一边是头部把冷链鲜食（测试门店 GMV 占比已达 4%）和会员复购（万辰注册会员月均消费超 3 次）缝进标准店。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">普通人看任何线下加盟或零售生意，别信首月排队和毛利话术——先算清楚“旁边再开一家同品牌店后还能活吗”，以及“靠什么高频商品让老客每周回来”。</blockquote>
+      <div class="feedback-widget" data-item-id="retail-snack-ledger" data-item-title="量贩零食单店真实账本与新鲜短保破局逻辑"></div>
+    </section>
+
+    <section id="sec-feedback" class="sec">
+      <div class="summary-panel">
+        <div class="summary-header">
+          <div>
+            <h2 style="margin: 0; font-size: 22px;">我的阅读反馈记录（选填）</h2>
+            <p class="empty-hint" style="margin-top: 4px;">上面每条的 👍 / ✕ 和想法会自动保存在本页，点一键复制发回对话，我就会据此持续调优后面的简报。</p>
+          </div>
+          <div class="summary-actions">
+            <button type="button" id="copyFeedbackBtn" class="btn-primary">一键复制反馈发给 Gemini</button>
+            <button type="button" id="clearFeedbackBtn" class="btn-ghost">清空记录</button>
+          </div>
+        </div>
+        <div id="summaryContent"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>参考来源</h2>
+      <ol class="sources">
+        <li><a class="ext" href="https://www.reddit.com/r/GeminiAI/comments/1y4t8cz/i_built_a_complete_beginnerfriendly_google_gemini/" target="_blank" rel="noopener noreferrer">Reddit r/GeminiAI — Complete Google Gemini Ecosystem &amp; Usage Pool Guide (Nov 2026)</a></li>
+        <li><a class="ext" href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener noreferrer">Google Blog — 70 of our most helpful AI tips and prompts of 2026 (Dec 21, 2026)</a></li>
+        <li><a class="ext" href="https://community.openai.com/t/a-minimal-contract-for-writing-effective-sub-agent-instructions/1378063" target="_blank" rel="noopener noreferrer">OpenAI Developer Community — A minimal contract for writing effective sub-agent instructions</a></li>
+        <li><a class="ext" href="https://community.openai.com/t/tips-and-tricks-for-using-codex-and-rate-limits/1373143" target="_blank" rel="noopener noreferrer">OpenAI Developer Community — Tips and Tricks for using Codex and Rate Limits</a></li>
+        <li><a class="ext" href="https://news.ycombinator.com/item?id=44725306" target="_blank" rel="noopener noreferrer">Hacker News — Launch HN: Hyprnote (YC S25) – Open-source local AI meeting notetaker</a></li>
+        <li><a class="ext" href="https://www.36kr.com/p/4131833334015489" target="_blank" rel="noopener noreferrer">36氪 / 联商网 — 2026零食赛道“很忙”，开店就赚的时代翻篇了？（2026 年 12 月 28 日）</a></li>
+      </ol>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'daily_digest_feedback_2026_12_29';
+      const widgets = Array.from(document.querySelectorAll('.feedback-widget'));
+      const navBadge = document.getElementById('navBadge');
+      const summaryContent = document.getElementById('summaryContent');
+      const copyBtn = document.getElementById('copyFeedbackBtn');
+      const clearBtn = document.getElementById('clearFeedbackBtn');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      let state = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (e) {}
+        return {};
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function getItem(id) {
+        if (!state[id]) {
+          state[id] = { vote: null, note: '', noteOpen: false };
+        }
+        return state[id];
+      }
+
+      function renderWidget(widget) {
+        const id = widget.dataset.itemId;
+        const item = getItem(id);
+        const hasNote = item.note.trim().length > 0;
+
+        widget.innerHTML = `
+          <div class="fb-actions">
+            <button type="button" class="fb-btn ${item.vote === 'like' ? 'active-like' : ''}" data-action="like">👍 喜欢（多来点）</button>
+            <button type="button" class="fb-btn ${item.vote === 'dislike' ? 'active-dislike' : ''}" data-action="dislike">✕ 不感兴趣（少推点）</button>
+            <button type="button" class="fb-btn ${item.noteOpen || hasNote ? 'active-note' : ''}" data-action="toggle-note">💭 我的想法${hasNote ? '（已记）' : ''}</button>
+            <span class="fb-status">${item.vote === 'like' ? '已标记喜欢' : item.vote === 'dislike' ? '已标记少推' : ''}</span>
+          </div>
+          <div class="note-box ${item.noteOpen ? 'open' : ''}">
+            <textarea class="note-textarea" placeholder="选填：顺手记一句你的想法、疑问，或者想接着深聊的方向…"></textarea>
+          </div>
+        `;
+
+        const textarea = widget.querySelector('.note-textarea');
+        textarea.value = item.note;
+
+        widget.querySelector('[data-action="like"]').addEventListener('click', () => {
+          item.vote = item.vote === 'like' ? null : 'like';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        widget.querySelector('[data-action="dislike"]').addEventListener('click', () => {
+          item.vote = item.vote === 'dislike' ? null : 'dislike';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        widget.querySelector('[data-action="toggle-note"]').addEventListener('click', () => {
+          item.noteOpen = !item.noteOpen;
+          saveState();
+          renderWidget(widget);
+          if (item.noteOpen) {
+            const ta = widget.querySelector('.note-textarea');
+            if (ta) ta.focus();
+          }
+        });
+
+        textarea.addEventListener('input', (e) => {
+          item.note = e.target.value;
+          saveState();
+          const btn = widget.querySelector('[data-action="toggle-note"]');
+          const filled = item.note.trim().length > 0;
+          btn.textContent = filled ? '💭 我的想法（已记）' : '💭 我的想法';
+          renderSummary();
+        });
+      }
+
+      function getActiveRecords() {
+        return widgets
+          .map((w) => {
+            const id = w.dataset.itemId;
+            const title = w.dataset.itemTitle;
+            const item = getItem(id);
+            const note = item.note.trim();
+            if (!item.vote && !note) return null;
+            return { id, title, vote: item.vote, note };
+          })
+          .filter(Boolean);
+      }
+
+      function renderSummary() {
+        const records = getActiveRecords();
+        navBadge.textContent = String(records.length);
+        navBadge.classList.toggle('empty', records.length === 0);
+
+        if (records.length === 0) {
+          summaryContent.innerHTML = '<p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>';
+          return;
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'summary-list';
+
+        records.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'summary-row';
+          const parts = [];
+          if (rec.vote === 'like') parts.push('<span class="summary-pill pill-like">👍 多来点</span>');
+          if (rec.vote === 'dislike') parts.push('<span class="summary-pill pill-dislike">✕ 少推点</span>');
+          if (rec.note) parts.push('<span class="summary-pill pill-note">💭 想法</span>');
+
+          const titleEl = document.createElement('strong');
+          titleEl.textContent = rec.title;
+
+          li.innerHTML = parts.join('');
+          li.appendChild(titleEl);
+
+          if (rec.note) {
+            const noteDiv = document.createElement('div');
+            noteDiv.style.marginTop = '6px';
+            noteDiv.style.color = '#374151';
+            noteDiv.textContent = '「' + rec.note + '」';
+            li.appendChild(noteDiv);
+          }
+
+          ul.appendChild(li);
+        });
+
+        summaryContent.innerHTML = '';
+        summaryContent.appendChild(ul);
+      }
+
+      function buildFeedbackText() {
+        const records = getActiveRecords();
+        if (records.length === 0) return '';
+        const lines = ['【2026-12-29 每日简报反馈】'];
+        records.forEach((rec, idx) => {
+          const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+          let line = `${idx + 1}. [${tag}] ${rec.title}`;
+          if (rec.note) line += ` —— 我的想法：${rec.note}`;
+          lines.push(line);
+        });
+        return lines.join('\n');
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('已复制反馈，直接粘贴发给我即可'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制反馈，直接粘贴发给我即可');
+        } catch (e) {
+          showToast('复制失败，请手动选中下方记录复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.addEventListener('click', () => {
+        const text = buildFeedbackText();
+        if (!text) {
+          showToast('先点一个 👍 / ✕ 或写一句想法再复制');
+          return;
+        }
+        copyText(text);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state = {};
+        saveState();
+        widgets.forEach(renderWidget);
+        renderSummary();
+        showToast('已清空本次反馈记录');
+      });
+
+      state = loadState();
+      widgets.forEach(renderWidget);
+      renderSummary();
+    })();
+  </script>
+  <script src="../issues/manifest.js"></script>
+  <script src="../assets/site-nav.js"></script>
+</body>
+</html>

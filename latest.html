@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正在打开最新一期简报…</title>
+  <script src="issues/manifest.js"></script>
+  <script>
+    (function () {
+      const m = window.DIGEST_MANIFEST || [];
+      if (m.length > 0 && m[0].file) {
+        window.location.replace(m[0].file);
+      } else {
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+</head>
+<body style="font-family:-apple-system,sans-serif;padding:40px;text-align:center;color:#475569;">
+  正在跳转到最新一期简报…<a href="index.html">点击这里返回目录</a>
+</body>
+</html>
