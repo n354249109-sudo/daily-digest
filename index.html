@@ -455,12 +455,9 @@
             if (rec.note && rec.note.trim()) line += ` —— 我的想法：${rec.note.trim()}`;
             lines.push(line);
           });
-          blocks.push(lines.join('
-'));
+          blocks.push(lines.join('\n'));
         });
-        return { text: blocks.join('
-
-'), total };
+        return { text: blocks.join('\n\n'), total };
       }
 
       const initialFb = buildAllFeedbackText();
