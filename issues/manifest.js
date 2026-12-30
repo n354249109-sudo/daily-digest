@@ -1,6 +1,28 @@
 // 自动维护的期数索引（最新一期放最前）
 window.DIGEST_MANIFEST = [
   {
+    "date": "2026-12-30",
+    "weekday": "周三",
+    "title": "OpenAI 零手写代码“百行地图”法则、本地语音输入横评，及茶饮与烘焙单店生死账",
+    "summary": "6 篇全量一手深拆：OpenAI Harness Engineering 百万行代码教训与百行 AGENTS.md 模板、NotebookLM 音频定制与交互式移动答辩、Gemini 独立版 vs 侧边栏避坑铁律、Mac 离线语音输入四方横评（Handy/VoiceInk/Superwhisper/Wispr Flow）、茶饮买一送一单杯倒贴账本，以及烘焙一年倒闭 9.2 万家的成本复盘。",
+    "readingTime": "25–30 分钟 · 深度版",
+    "tags": [
+      "Codex",
+      "NotebookLM",
+      "Gemini",
+      "本地语音输入",
+      "现制茶饮",
+      "实体烘焙"
+    ],
+    "highlights": [
+      "OpenAI 内部复盘：为什么巨无霸 AGENTS.md 必死，以及如何用百行地图+定时清理摆脱“AI 垃圾”",
+      "Mac 离线语音输入无滤镜横评：Handy（开源免费）与 VoiceInk（$25 买断）值不值得替代云端订阅",
+      "两本残酷线下账本：茶饮买一送一如何把价格锚钉死在 5 折 + 烘焙一年倒闭 9.2 万家的四重夹击"
+    ],
+    "file": "issues/2026-12-30.html",
+    "storageKey": "daily_digest_feedback_2026_12_30"
+  },
+  {
     "date": "2026-12-29",
     "weekday": "周二",
     "title": "深度标杆版：Gemini/Codex 省额度脚手架、上下文工程、Hyprnote 真相，及两份普通人商业账本",

@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-issue-date="2026-12-30">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2026-12-30 深度版：OpenAI 零手写代码驾驭法、NotebookLM 通勤研究流、本地语音输入横评，及茶饮与烘焙单店生死账</title>
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F7F9FA;
+      --band: #F1F5F4;
+      --ink: #111827;
+      --ink2: #334155;
+      --mute: #64748B;
+      --hair: #E2E8F0;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-text: #115E59;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --neg: #B91C1C;
+      --neg-soft: #FEF2F2;
+      --pad-x: clamp(16px, 6vw, 80px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 96px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 calc(-1 * var(--pad-x)) 32px;
+      padding: 10px var(--pad-x);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar { display: none; }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .toc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 12px 0 28px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+
+    .guide-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .guide-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .guide-sub {
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
+
+    .article-sec {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--hair);
+      scroll-margin-top: 118px;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 17.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--ink2);
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--ink2);
+    }
+
+    li { margin-bottom: 8px; }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left: 4px solid #D97706;
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .callout-warn .callout-title { color: var(--warn-text); }
+
+    .prompt-box {
+      margin: 18px 0;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: #EFF6FF;
+      border-bottom: 1px solid #DBEAFE;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .copy-prompt-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #93C5FD;
+      background: #FFFFFF;
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .prompt-body {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      margin: 18px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 540px;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--ink2);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .kpi-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    .fb-widget {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--ink2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .fb-btn.active-like {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .fb-btn.active-dislike {
+      border-color: var(--neg);
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .fb-btn.active-note {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .fb-note-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .fb-note-wrap.open { display: block; }
+
+    .fb-textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .fb-textarea:focus { border-color: var(--accent); }
+
+    .summary-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-ghost {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--mute);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      font-size: 14px;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .pill-like { background: var(--accent-soft); color: var(--accent-text); }
+    .pill-dislike { background: var(--neg-soft); color: var(--neg); }
+    .pill-note { background: #EFF6FF; color: #1D4ED8; }
+
+    .empty-hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .source-list {
+      font-size: 13.5px;
+      color: var(--mute);
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site-nav.css">
+</head>
+<body>
+  <nav class="toc-bar" aria-label="快速目录">
+    <div class="toc-inner">
+      <a class="toc-link" href="#sec-harness">1. Codex 驾驭工程</a>
+      <a class="toc-link" href="#sec-notebooklm">2. NotebookLM 高阶流</a>
+      <a class="toc-link" href="#sec-gemini-field">3. Gemini 避坑铁律</a>
+      <a class="toc-link" href="#sec-voice">4. 本地语音输入横评</a>
+      <a class="toc-link" href="#sec-tea">5. 茶饮买一送一账本</a>
+      <a class="toc-link" href="#sec-bakery">6. 烘焙一年倒9万家</a>
+      <a class="toc-link" href="#sec-feedback">我的反馈 <span class="toc-badge" id="tocFbCount">0</span></a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="kicker">每日破茧简报 · 深度版 · 2026-12-30（周三）</div>
+      <h1>OpenAI 内部零手写代码的“百行地图”法则、本地语音输入横评，以及茶饮与烘焙的两本单店生死账</h1>
+      <p class="lead">
+        本期全文约 1 万字、6 篇全量一手深拆：拆透 OpenAI 内部用 Codex 零手写代码造出百万行产品的真实教训、NotebookLM 通勤语音研究流与 Gemini 跨入口避坑、4 款 Mac 本地语音转文字工具无滤镜横评，以及现制茶饮“买一送一”和烘焙一年倒闭 9.2 万家的残酷单店账本。
+      </p>
+      <div class="meta-strip">
+        <span>⏱ 建议阅读：25–30 分钟（支持按目录分篇读）</span>
+        <span>🧭 覆盖：北美 · 香港 · 中国一线实战信源</span>
+        <span>🚫 零软广 · 零宏观大词 · 零往期重复</span>
+      </div>
+    </header>
+
+    <section class="guide-grid" aria-label="本期导览">
+      <a class="guide-card" href="#sec-harness">
+        <div class="guide-tag">AI 实战 #1 · Codex</div>
+        <div class="guide-title">OpenAI 内部零手写代码百万行复盘：为什么大而全的 AGENTS.md 必死？</div>
+        <div class="guide-sub">3 人 5 个月 1,500 个 PR，靠百行地图与定时清理“AI 垃圾”跑通</div>
+      </a>
+      <a class="guide-card" href="#sec-notebooklm">
+        <div class="guide-tag">AI 实战 #2 · Gemini Notebook</div>
+        <div class="guide-title">把 NotebookLM 变成通勤研究引擎：音频定制与交互式“移动答辩”</div>
+        <div class="guide-sub">避开 300 源质量塌方陷阱，附 12 分钟高管音频简报定制 Prompt</div>
+      </a>
+      <a class="guide-card" href="#sec-gemini-field">
+        <div class="guide-tag">AI 实战 #3 · Gemini 避坑</div>
+        <div class="guide-title">独立版 vs 侧边栏 Gemini：一份省下大量折腾的 2026 实战选型铁律</div>
+        <div class="guide-sub">算力滚动额度怎么省、公式“先解释再改写”法、何时切第二个模型验真</div>
+      </a>
+      <a class="guide-card" href="#sec-voice">
+        <div class="guide-tag">工具深拆 · 语音输入</div>
+        <div class="guide-title">Mac 离线语音输入横评：Handy（开源免费）vs VoiceInk vs Superwhisper</div>
+        <div class="guide-sub">常年靠说话输入的人怎么选？对比隐私、买断价与专有名词翻车对策</div>
+      </a>
+      <a class="guide-card" href="#sec-tea">
+        <div class="guide-tag">微观商业 #1 · 现制茶饮</div>
+        <div class="guide-title">“买一送一”正在成为现制茶饮的智商税：总部拿流量，加盟商扛亏损</div>
+        <div class="guide-sub">一年消失 14 万家店，20 元奶茶买赠后单杯倒贴账本与价格锚塌陷</div>
+      </a>
+      <a class="guide-card" href="#sec-bakery">
+        <div class="guide-tag">微观商业 #2 · 实体烘焙</div>
+        <div class="guide-title">一年倒闭 9.2 万家、开 1 家倒 6 家：烘焙业近 20 年首次利润下滑复盘</div>
+        <div class="guide-sub">蓝风车奶油暴涨 46%、美团小象自营下场，活下来的 4 条供应链新路</div>
+      </a>
+    </section>
+
+    <!-- SECTION 1: OPENAI HARNESS ENGINEERING -->
+    <article class="article-sec" id="sec-harness">
+      <span class="sec-eyebrow">AI 实战深拆 #1 · CODEX</span>
+      <h2>OpenAI 内部零手写代码百万行复盘：为什么“一本大而全的 AGENTS.md”必死？</h2>
+      <p>
+        2026 年 2 月，OpenAI 工程团队成员 Ryan Lopopolo 公开了一篇含金量极高的内部实战复盘——<em>Harness engineering: leveraging Codex in an agent-first world</em>。这篇帖子的硬核之处在于，它不是纸上谈兵的宣传稿，而是他们团队用 <strong>5 个月、0 行人工手写代码</strong>，硬生生靠 Codex 造出一个真实运行、有几百名内部日活用户的百万行级产品的血泪总结。
+      </p>
+      <p>
+        先看几个震撼的一手数字：他们从 2025 年 8 月底的一个空 Git 仓库起步，最初只有 <strong>3 名工程师</strong>（后来扩到 7 人），5 个月内合并了约 <strong>1,500 个 PR</strong>，人均每天产出 3.5 个 PR，累计约 <strong>100 万行代码</strong>（含业务逻辑、测试、CI、监控脚本与文档），总耗时估算只有人工手写的 <strong>1/10</strong>。更关键的是，LangChain 在 2026 年 2 月 17 日做过一次极干净的对照实验：<strong>模型锁死在同一个 <code>gpt-5.2-codex</code> 一动不动，只改进外围的“驾驭系统（Harness）”</strong>，其在 Terminal Bench 2.0 基准上的通过率就从 <strong>52.8% 飙升到 66.5%</strong>，排名直接从 30 名开外冲进全球前 5。
+      </p>
+
+      <h3>一、OpenAI 亲手踩爆的第一个大坑：写一份巨无霸 <code>AGENTS.md</code></h3>
+      <p>
+        现在很多刚上手 Codex 的人（包括不少非程序员用 Codex 管文件夹、做小工具），第一反应就是把所有规矩、偏好、背景、注意事项全塞进一个几千字的 <code>AGENTS.md</code> 里。OpenAI 团队一开始也这么干，结果以 <strong>4 种必然的方式彻底失败</strong>：
+      </p>
+      <ol>
+        <li><strong>挤占稀缺上下文</strong>：一份巨型说明书还没开始干活就把上下文窗口塞掉一大块，真正重要的当前任务和目标文件反而被挤到注意力边缘。</li>
+        <li><strong>全都是重点 = 没有重点</strong>：当你写了 80 条“务必注意”，模型根本分不清主次，最后退化成局部碰运气。</li>
+        <li><strong>腐烂速度快过维护速度</strong>：单一大文件很快变成过期规则的坟场，AI 分不清哪条还有效，人也懒得改，最后新旧规则互相打架。</li>
+        <li><strong>无法机械化校验</strong>：一整坨文字没法检查链接有没有断、日期有没有过期，漂移（drift）是注定的。</li>
+      </ol>
+      <p>
+        OpenAI 最后的解法极简却极有效：<strong>把 <code>AGENTS.md</code> 砍成一张约 100 行的“目录地图（Table of Contents）”，而不是百科全书。</strong>具体规则拆进 <code>docs/</code> 下的独立小文档（架构图、当前执行计划、产品规范、踩坑记录），让 Codex 按需顺着地图去翻。更绝的是那句铁律：<strong>“在 Agent 眼里，它运行时读不到的东西就等于不存在。”</strong>你在微信、飞书、脑子里定过的规矩，只要没写进仓库的 Markdown 文件里，Codex 永远不会知道。
+      </p>
+
+      <h3>二、为什么他们一度每周五花 20% 时间清理“AI 垃圾（AI Slop）”？</h3>
+      <p>
+        这是整篇长文最接地气、最容易被营销号忽略的真相：<strong>Codex 不仅会复制你项目里写得好的模式，也会变本加厉地复制你项目里凑合写的烂模式。</strong>在实验早期，OpenAI 团队因为放任 Codex 高速产出，不得不<strong>每周五腾出整整一天（20% 的工作时间）人工清理 AI 制造的冗余和偏航代码</strong>。
+      </p>
+      <p>
+        后来他们想通了：与其每周五人工扫大街，不如把人类的“品味和底线（Golden Principles）”写成机械化检查规则，再配一个定期跑在后台的 <strong>“文档园丁（doc-gardening）”与重构 Agent</strong>，每天自动扫描偏离规范的地方并提交 1 分钟就能看完合并的小修复。就像内存里的垃圾回收（Garbage Collection）——技术债是高利贷，每天小步还，远比攒一个月爆雷便宜得多。
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：普通人/小项目也能用的「百行地图版 AGENTS.md 模板」</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-agents-map">复制模板</button>
+        </div>
+        <pre class="prompt-body" id="prompt-agents-map"># 项目导航地图（AGENTS.md · 保持在 100 行以内）
+
+## 1. 这是什么项目
+- 一句话目标：[例如：我的个人手机端每日简报静态小站，托管在 GitHub Pages]
+- 唯一真相源：所有决策与约定只以本仓库文件为准，不要猜测仓库外的口头规则。
+
+## 2. 按需查阅的文档索引（未涉及时不要通读）
+- `docs/plan.md`：当前正在推进的改造计划与里程碑
+- `docs/style-rules.md`：手机端排版、字体、配色与交互底线
+- `docs/pitfalls.md`：曾经踩过的坑（如换行符转义、路径末尾空格等），改代码前必看
+
+## 3. 三条不可妥协的黄金底线（Golden Principles）
+1. 只改当前任务明确指定的文件，严禁顺手重构无关文件。
+2. 所有脚本改动必须通过 `node --check` 或本地实测验证，不靠目测猜对错。
+3. 遇到旧文档与实际代码不符，先顺手更新对应 `docs/` 文档再结束任务。</pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 边界提醒：什么时候别学 OpenAI 搞重型脚手架？</div>
+        <p style="margin-bottom:0;">
+          文中也坦诚给出了现实成本账：2026 年 3 月另一项长程实验显示，做一个复古小游戏生成器，单次直跑只花 <strong>20 分钟和 $9</strong>，而上全套规划器+浏览器评测器（Playwright）的重型驾驭系统花了 <strong>6 小时和 $200</strong>（虽然成品完整得多）。如果你只是一次性写个小脚本或改两行 CSS，直接派活就行，别为了一碟醋包一顿饺子；只有当你打算<strong>持续迭代几周以上</strong>的项目（比如你的小站、自动化工具箱、客户交付模板库），建一张“百行地图 + 踩坑备忘”才会在第三周开始爆发复利。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="codex-harness" data-item-title="OpenAI 零手写代码复盘：百行 AGENTS.md 地图与定时防漂移">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 2: NOTEBOOKLM -->
+    <article class="article-sec" id="sec-notebooklm">
+      <span class="sec-eyebrow">AI 实战深拆 #2 · GEMINI NOTEBOOK</span>
+      <h2>把 NotebookLM（Gemini Notebook）从“PDF 问答玩具”升级成通勤研究引擎：2026 五步高阶工作流</h2>
+      <p>
+        我们前两天提过 Gemini Notebook 防幻觉的入门用法，但根据香港技术团队 UD 在 2026 年 5 月发布的深度实战指南（<em>NotebookLM Tips Most People Miss: 5 Power-User Workflows for 2026</em>），<strong>绝大多数人只用到了它不到 20% 的能力</strong>——他们只是扔一个 PDF 进去问几句总结，却错过了藏在两次点击之下的真正杀手锏：<strong>可定制的 80 语种音频播客、5 分钟 PPT 变解说视频、交互式“移动答辩”，以及复合研究循环</strong>。
+      </p>
+
+      <h3>一、30 个浏览器标签页变 12 分钟通勤播客：关键在那个“小齿轮”</h3>
+      <p>
+        NotebookLM 的 <strong>Audio Overview（音频概览）</strong>能把你塞进去的一堆研报、竞品网页和访谈纪要，自动变成两位 AI 主播对谈的 10–25 分钟播客（2026 年已支持 80 种语言，包括中文甚至带粤语风味的中文）。但默认生成的音频往往太客套、前戏太长、什么都沾一点却抓不住重点。
+      </p>
+      <p>
+        绝大多数人漏掉的开关，是 <strong>Audio Overview 旁边的齿轮图标（Customise）</strong>。只要在生成前贴进一段 4 行的定制指令，同一批资料吐出来的音频质量会直接从“泛泛闲聊”跃升到“高管简报”——戴上耳机通勤十来分钟，不用盯着手机小字就能把五份行业报告啃透：
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：NotebookLM 音频概览齿轮定制 Prompt（12 分钟高管/业务简报版）</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-nlm-audio">复制模板</button>
+        </div>
+        <pre class="prompt-body" id="prompt-nlm-audio">你正在为一位 12 分钟后就要开会的忙碌业务负责人做口头简报。
+1. 跳过所有寒暄和背景铺垫，开场 30 秒直接甩出这批资料里最可落地的 3 个核心发现；
+2. 逐条拆解支撑每个发现的具体数字、案例或一手证据，不要说空洞的形容词；
+3. 明确指出不同资料之间互相打架或存疑的地方；
+4. 最后用 1 分钟收尾：点出我们最容易忽略的 1 个隐蔽风险。</pre>
+      </div>
+
+      <h3>二、什么时候用 Video Overviews（视频概览），以及如何做“复利研究大脑”？</h3>
+      <ul>
+        <li><strong>看图表的资料别硬听音频，用 Video Overviews</strong>：如果资料里满是架构图、数据图表、产品截图或别人发来的长 PPT，直接点 <strong>Video Overviews</strong>。它会把原文档里的关键画面抽出来做成同步配音解说视频（同样支持 80 种语言）。香港一线顾问每周最爱用的场景，就是把一份英文/外地团队做的陌生 PPT 扔进去，<strong>5 分钟内生成一份中文配音解说视频</strong>发给团队预习。注意它的边界：视频会直接继承原 PPT 的颜值（原稿丑、视频也丑），只适合当内部对齐草稿，别直接当对外宣传片。</li>
+        <li><strong>Interactive Mode（交互模式）拿来做“移动答辩”</strong>：播放音频播客时，2026 年的交互模式允许你随时点按钮插话（语音或打字都行），两位主播会立刻暂停脚本、严格基于你的资料回答你的追问，答完再无缝接着讲。见大客户或做重要汇报前，把方案和客户资料扔进去开交互模式，听到任何你自己心里发虚的论点就立刻打断追问——走完一趟，核心论据等于被不同角度演练了三遍。</li>
+        <li><strong>别踩“300 个来源上限”的陷阱，用“15–50 源 + 自我反哺法”</strong>：虽然 NotebookLM 允许上传多达 300 个来源，但实测在远未达到上限前质量就会掉崖，因为<strong>它默认把一篇水文博客和一篇顶级研报赋予同等权重</strong>。正确做法是：① 一个 Notebook 只回答一个明确问题，严控在 15–50 份高质量一手资料；② Google Docs/Sheets/Slides 作为来源时支持“刷新（Refresh）”，改了原表就能同步，而 PDF 是静态的；③ <strong>高阶复利招</strong>：先让它生成一份 <em>Briefing Doc（简报文档）</em>，再把这份简报保存回当前 Notebook 当成新来源——让它基于“自己的结构化摘要 + 原始一手材料”二次推理，深度会明显上一个台阶。</li>
+      </ul>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 2026 年 NotebookLM 的 3 个真实硬伤（提前知道少踩坑）</div>
+        <p style="margin-bottom:0;">
+          1）<strong>它不会自己在 Notebook 里联网搜新资料</strong>：没喂给它的事实它要么说不知道，要么偶尔悄悄脑补，关键引用数字务必点开角标核对。<br>
+          2）<strong>长 PDF 里的复杂表格和代码块依然是弱项</strong>：跨页财报大表放 PDF 里容易串行提取错数。避坑解法：把核心数据表贴进 Google Sheets，再把这份 Sheet 加进 Notebook 当来源，准确率高得多。<br>
+          3）<strong>交互模式消耗每日免费音频额度</strong>：免费版每天有音频生成配额，重度高频使用需要 Pro 档位解除上限。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="notebooklm-workflows" data-item-title="NotebookLM 2026 五步高阶工作流与三大硬伤避坑">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法（平时通勤会不会听语音简报）…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 3: GEMINI FIELD GUIDE -->
+    <article class="article-sec" id="sec-gemini-field">
+      <span class="sec-eyebrow">AI 实战深拆 #3 · GEMINI 避坑与跨工具分工</span>
+      <h2>别再把“侧边栏 Gemini”和“独立版 Gemini”混为一谈：2026 资深从业者总结的 5 条实战铁律</h2>
+      <p>
+        同样挂着 “Gemini” 这个名字，为什么很多人觉得“有时神准、有时特别敷衍”？独立技术教练 Darin 在 2026 年 9 月更新的 28 分钟深度实测指南 <em>Gemini: A Practitioner's Field Guide</em> 里一针见血地道出了真相：<strong>你以为你在用同一个产品，其实 Google 把三套权限、模型和交互完全不同的入口都叫了 Gemini</strong>——独立网页/App、Workspace 侧边栏（Docs/Sheets/Gmail/Drive），以及安卓系统级助手。分不清入口分工，就会一直拿螺丝刀去敲钉子。
+      </p>
+
+      <h3>一、一句话分清两个桌面入口，以及最容易中招的 4 个隐蔽坑</h3>
+      <p>
+        Darin 给出了一条极其好记的黄金分工法则：<strong>“想让 Gemini 改眼前这份文件，用 Workspace 侧边栏；想让 Gemini 深度思考，切回独立 App（gemini.google.com）。”</strong>虽然 2026 年 9 月后 Workspace 侧边栏也统一支持了跨应用建表/建文档和调用 Gems，但真正吃深度推理的 <strong>Deep Research、Canvas、Spark 后台代理和手动模型切换器</strong>，依然只存在于独立 App 里。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>高频翻车现象</th>
+              <th>真实底层原因（官方很少明说）</th>
+              <th>10 秒止血解法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>回答突然变敷衍，或写到一半提示额度到顶</td>
+              <td>2026 年 I/O 后改为<strong>按算力消耗计费（每 5 小时刷新 + 周上限）</strong>；超长对话和 Deep Research 烧算力最快，超额后会悄悄回退到轻模型</td>
+              <td>长项目及时开新窗；发现回答变薄时先看一眼模型选择器是不是掉回了默认 Flash</td>
+            </tr>
+            <tr>
+              <td>买了个人 AI Pro/Ultra，但在公司 Docs/Gmail 里用不了</td>
+              <td>个人订阅只绑定 <code>@gmail.com</code> 个人号，<strong>绝不会跨账号继承到企业 Workspace</strong>，企业端只看管理员配额</td>
+              <td>别反复重买会员；要么找 IT 开通，要么在合规前提下用个人号处理个人研究</td>
+            </tr>
+            <tr>
+              <td>刚改完 Google Doc，让侧边栏总结却还是旧内容</td>
+              <td>Workspace 侧边栏读的是<strong>延迟几分钟刷新的缓存索引</strong>，不是毫秒级实时读取</td>
+              <td>改完等 1 分钟刷新侧边栏，或重开文档再总结，别以为它“没看懂”</td>
+            </tr>
+            <tr>
+              <td>直接让它写复杂表格公式，经常报错 <code>#REF!</code> / <code>#VALUE!</code></td>
+              <td>一步跨度太大，模型容易猜错你原有列的嵌套逻辑</td>
+              <td>改用 <strong>“先解释、再改写”两步法</strong>：先贴旧公式让它解释，确认理解对了再让它写变体</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、跨工具交叉验真：什么时候用 Gemini，什么时候必须切第二个模型？</h3>
+      <p>
+        Darin 的结论非常客观不站队：<strong>“只要任务碰到了你的 Google 数据（Drive 跨文件检索、Gmail 长邮件归类、Sheets 算账）或超长 1M 上下文，Gemini 是无可替代的第一选择；但遇到高风险数字、近期热点事实，Gemini 偶尔会出现‘语气极其笃定、附带链接却并不支撑该结论’的过度自信。”</strong>最稳的职业习惯是：对所有要拿去汇报或拍板的关键结论，点开角标看原话，或者把同一段问题丢进另一个模型（如 Codex/ChatGPT）做一次交叉核验——<strong>两个模型给出分歧的地方，恰恰就是你必须亲自深挖的真相所在</strong>。
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：Sheets 复杂公式「先解释、再改写」防翻车两步 Prompt</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-sheets-two-step">复制模板</button>
+        </div>
+        <pre class="prompt-body" id="prompt-sheets-two-step">【第一步（先发这句）】：
+请用大白话拆解下面这条 Google Sheets 公式每一步在算什么、依赖哪些列，以及如果遇到空单元格或文本会怎么表现（先不要改写它）：
+[粘贴你的现有公式]
+
+【第二步（确认它理解无误后再发）】：
+很好。现在基于同一个表结构，帮我改写一条新公式，满足：[写清你的新条件，例如：排除状态为“已流失”的行，且按区域汇总本月实收金额]。同时告诉我哪一列填错格式会导致报错。</pre>
+      </div>
+
+      <div class="fb-widget" data-item-id="gemini-field-guide" data-item-title="Gemini 独立版 vs 侧边栏避坑指南与算力额度铁律">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 4: LOCAL VOICE DICTATION -->
+    <article class="article-sec" id="sec-voice">
+      <span class="sec-eyebrow">AI 工具新发现与硬核横评</span>
+      <h2>Mac 离线语音输入大战：Handy（开源免费）vs VoiceInk vs Superwhisper vs Wispr Flow，怎么选不交订阅税？</h2>
+      <p>
+        2026 年一个非常明显的效率趋势是：<strong>越来越多人给 AI 派活、写长消息、记复盘时不再手敲键盘，而是按住快捷键直接“说”</strong>——说话速度是打字的 3 倍以上，而且能让思绪不被拼写打断。但传统系统自带听写有两个致命痛点：一是一堆“嗯、啊、然后、那个”口水词原样吐出来，还得自己删半天；二是中英混杂和专业工具名（比如各种英文模型名、业务缩写）经常被识别成离谱的谐音字。
+      </p>
+      <p>
+        云端 AI 听写代表 <strong>Wispr Flow</strong> 和 <strong>Superwhisper</strong> 靠“语音转写 + 大模型顺手去口水词并排版”火了一整年，但按月交 $10–$15 订阅费加上所有语音上传云端，让很多重度用户开始寻找本地替代品。2025 底到 2026 年底，Hacker News 上接连冲出两款高口碑本地开源神器：用 Rust + Tauri 写的完全免费跨平台工具 <strong>Handy</strong>（HN 两次上榜分别拿下 237 赞和 247 赞，2026 年 11 月刚发 v0.10.0 大版本），以及在 Mac 圈拿到 6,900+ GitHub Star 的 <strong>VoiceInk</strong>（被 HN 网友盛赞为“本地模型 + 一次性买断才是 AI 软件定价的未来”）。
+      </p>
+
+      <h3>一、四款主流 AI 语音输入工具硬核横评</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>Handy（MIT 开源）</th>
+              <th>VoiceInk（GPLv3 开源）</th>
+              <th>Superwhisper</th>
+              <th>Wispr Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心定位</strong></td>
+              <td>极简、完全免费的跨平台离线快捷键听写</td>
+              <td>专为 macOS 打磨的开源离线听写 + 润色</td>
+              <td>功能最全的 Mac/iOS 场景化 AI 听写</td>
+              <td>开箱即用、中英混说流畅度极高的云端听写</td>
+            </tr>
+            <tr>
+              <td><strong>定价模式（2026）</strong></td>
+              <td><strong>$0 永久免费</strong>（开源免费，无订阅）</td>
+              <td>源码开源；成品包 <strong>$25 一次性买断</strong>（单台设备，无月费）</td>
+              <td>订阅制或较贵的买断版</td>
+              <td>纯订阅制（按月/年付费）</td>
+            </tr>
+            <tr>
+              <td><strong>支持平台</strong></td>
+              <td>macOS / Windows / Linux 全覆盖</td>
+              <td>仅 macOS（另有测试版 iOS）</td>
+              <td>macOS / iOS</td>
+              <td>macOS / Windows / iOS</td>
+            </tr>
+            <tr>
+              <td><strong>本地模型与硬件加速</strong></td>
+              <td>支持 Whisper（Small/Medium/Turbo/Large）及 NVIDIA Parakeet 0.6B；Apple Silicon 自动启用 Metal GPU 加速</td>
+              <td>原生 Swift 编写，深度适配 Apple Silicon 本地 Whisper</td>
+              <td>支持本地模型 + 云端模型自由切换</td>
+              <td>强依赖云端（无纯离线模式）</td>
+            </tr>
+            <tr>
+              <td><strong>去口水词 &amp; 排版润色</strong></td>
+              <td>默认纯转写；可选配 LLM 后处理（可接本地或自定义 API）</td>
+              <td>内置自定义词典与上下文润色模式</td>
+              <td><strong>强项</strong>：可按当前打开的软件自动切换格式（如邮件/聊天/代码）</td>
+              <td><strong>强项</strong>：去口水词、断句和自动纠错体验最丝滑</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、扒开社区真实体验：选离线工具前必须看清的 3 个现实</h3>
+      <ul>
+        <li><strong>现实 1：纯本地小模型对“中英混杂 + 新词”依然不如云端大模型</strong>。如果你说话习惯中英文夹杂（比如“帮我用 Codex 把这个 SCRM 提案改一下”），纯本地 Whisper Small/Medium 还是可能把冷门英文词听歪。解决办法有两个：在 Apple Silicon（16GB+ 内存）上直接下 <strong>Whisper Large / Turbo</strong> 模型；或者在 Handy / VoiceInk 里开启<strong>自定义词典 + 轻量 LLM 后处理</strong>（哪怕接一个按量计费的极便宜 API，每月几毛钱，就能把错别字和口水词全洗干净）。</li>
+        <li><strong>现实 2：“100% 隐私离线”的边界取决于你开不开 LLM 后处理</strong>。Handy 2026 年 11 月的 v0.10.0 评测明确提醒：只要你不开云端 LLM 后处理（或把后处理指向本机 Ollama 跑的模型），你的声音和文字一字节都不会离开电脑；但一旦你在后处理里填了云端 API Key，转写后的文本还是会发给对应模型商。</li>
+        <li><strong>现实 3：怎么按自己的习惯选？</strong><br>
+          — 想<strong>零成本先试水本地听写</strong>（或需要 Mac + Windows 通用）：直接下 <strong>Handy</strong>（<code>handy.computer</code>），装完选好快捷键和 Whisper 模型 3 分钟就能用，2026 年 11 月的 v0.10.0 还新增了音频文件直接导入转写和全模型自动语种识别。<br>
+          — 深度 Mac 用户、讨厌月租订阅但想要比 Handy 更精致的界面和自定义词库：<strong>VoiceInk</strong> 的 $25 买断版是目前 HN 社区口碑最稳的平替。<br>
+          — 懒得折腾模型和词库、只求“开口就出完美排版”且不介意云端和月费：继续用 <strong>Superwhisper</strong> 或 <strong>Wispr Flow</strong>。</li>
+      </ul>
+
+      <div class="fb-widget" data-item-id="local-voice-dictation" data-item-title="Mac 离线语音输入横评：Handy vs VoiceInk vs Superwhisper vs Wispr Flow">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法（平时用哪款语音输入，最烦什么问题）…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 5: TEA CHAIN BOGO LEDGER -->
+    <article class="article-sec" id="sec-tea">
+      <span class="sec-eyebrow">微观商业深度复盘 #1 · 现制茶饮单店账本</span>
+      <h2>“买一送一”正在成为现制茶饮的智商税：总部拿流量、顾客定低锚，加盟商拿到一张成本没打折的账单</h2>
+      <p>
+        2026 年 12 月 5 日，古茗开启买一送一活动，早上 10 点有消费者准点点开小程序，屏幕赫然显示<strong>前方排队 7,525,995 人</strong>——七百五十多万人，几乎等于整个香港的人口。一线店员当天一口气做了不下 2,000 杯，顾客等一杯奶茶要两个多小时；更魔幻的是，部分门店为了自保，明明开着门、店员在里面坐着休息，小程序却直接显示“打烊”或把买一送一的饮品全数下架。
+      </p>
+      <p>
+        36氪 / 超聚焦 2026 年 12 月 8 日的这篇深度调查，把 2026 年新茶饮全行业从古茗、霸王茶姬到蜜雪冰城、瑞幸的集体困境摊开算了一笔极其清醒的账：<strong>当促销从“节日彩蛋”变成“每周固定栏目”，表面上流量爆棚，底层却是单店经济模型被硬生生重定价。</strong>
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">-5.23 万家</div>
+          <div class="kpi-label">窄门餐眼近一年茶饮净增门店（新开 8.93 万，消失超 14 万家）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">33.74 万</div>
+          <div class="kpi-label">霸王茶姬国内单店月均 GMV（从巅峰 57.5 万缩水超四成）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">18–24 月</div>
+          <div class="kpi-label">2026 茶饮加盟现实回本周期（核心商圈超 28 个月，曾神话 5.5 个月）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">18.59%</div>
+          <div class="kpi-label">艾媒调研中“促销”在消费者选茶饮时的权重（排在末位）</div>
+        </div>
+      </div>
+
+      <h3>一、把“买一送一”落到加盟商账本上：卖得越多，为什么越容易倒贴？</h3>
+      <p>
+        总部发一张海报、配一句“感恩回馈”只需要几分钟，但流量砸进门店，每一杯都是真金白银的原料和人工。根据红餐产业研究院披露的餐饮门店成本结构：<strong>食材原料占 30%–45%、人工占 20%–30%、能耗占 8%–15%</strong>。买一送一意味着消费者只付 1 杯的钱，但门店的原料、包材、人工和水电全部按 2 杯扣除。
+      </p>
+      <p>
+        报道里拆了一个极其扎眼的真实案例：2026 年 10 月霸王茶姬某次买一送一活动期间，据加盟商向媒体透露，标价 20 元左右的“伯牙绝弦”单杯原料成本就在 <strong>8 元左右</strong>，而品牌方每杯补贴约 <strong>3 元</strong>（品牌方事后否认“成本由加盟商承担”，但未公开具体补贴细则）。按这个口径算一笔小学生都能算清的账：收顾客 20 元，给出去两杯原料成本 16 元，还没扣房租、水电、人工和外卖平台抽佣，单笔毛利已经被压到贴地飞行，遇到补贴不到位或损耗失控，直接就是卖一单亏一单。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>头部品牌</th>
+              <th>2025–2026 公开业绩与单店压力信号</th>
+              <th>背后折射的真实瓶颈</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>蜜雪冰城</strong></td>
+              <td>2026 上半年门店逼近 <strong>6.4 万家</strong>，营收仅微增 2.3%，<strong>利润同比下滑 14.7%</strong>（上市以来首次半年报利润负增长）；新开店从去年超 1.3 万家腰斩至不足 6,000 家</td>
+              <td>密度见顶后，靠开店摊薄成本的飞轮明显减速</td>
+            </tr>
+            <tr>
+              <td><strong>古茗</strong></td>
+              <td>2026 上半年门店增 28.4%，营收增 31.9%，但<strong>单店 GMV 仅微增 3.4%</strong>；开店数从 4,409 家降到 2,015 家（仓配成本压到 GMV 1% 以下仍是底牌）</td>
+              <td>供应链再强，也难靠自然需求拉起老店高增长</td>
+            </tr>
+            <tr>
+              <td><strong>霸王茶姬</strong></td>
+              <td>2025 全年净收入仅增 4%（129.1 亿），<strong>归母净利腰斩 53.5%</strong>（11.71 亿）；国内单店月均 GMV 从 57.5 万跌至 33.74 万，且同一条步行街加密分流</td>
+              <td>不跟促销就掉单量，跟了促销则伤品牌溢价与加盟商信心</td>
+            </tr>
+            <tr>
+              <td><strong>瑞幸 / 奈雪</strong></td>
+              <td>瑞幸 2025Q4 净利跌 39%，全年配送费从 28 亿暴涨至 <strong>68.79 亿</strong>（每赚 100 元近 13 元花在配送）；奈雪 2026 上半年营收 18.93 亿（-13.1%）为六小龙中唯一亏损</td>
+              <td>外卖补贴和低价战正在系统性吞噬利润率</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、比短期亏钱更可怕的后果：价格锚被永久钉死在 5 折</h3>
+      <p>
+        CIC 灼识董事总经理张辰恺的一句话点透了本质：<strong>标价 20 块的奶茶，买一送一等于 10 块成交。成交一次，消费者心里“它值 20 块”的共识就松一块砖；成交一万次，价格锚点就被永久钉死在了 10 块。</strong>
+      </p>
+      <p>
+        2026 年前 9 个月，19 个主流茶饮咖啡品牌狂推了 <strong>145 次 IP 联名（平均每 1.9 天一次）</strong>，消费者早就审美疲劳；于是品牌只能掏出最不需要创意的“买一送一”。但艾媒咨询调研显示，消费者真正选品牌看的是<strong>品牌知名度（53.15%）</strong>和<strong>食材新鲜度（46.08%）</strong>，促销只占 <strong>18.59%</strong>。结果陷入死循环：高频买赠不仅没换来品牌好感，反而因为爆单导致店员崩溃离职（一人当三人用、连上厕所都没空）、少加小料、排队两小时，消费者记住的只有“不打折不买”和“服务稀烂”。
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">💡 给业务运营与私域操盘手的 3 条实战警示</div>
+        <p style="margin-bottom:0;">
+          1）<strong>永远不要用“全场无门槛对折”去救存量复购</strong>：一旦把用户训练成“没券绝不原价买”，你就亲手毁掉了自己的定价权。要做促销，宁可用“新品尝鲜价”“时段闲时券（避开高峰防服务崩盘）”或“满额赠高毛利周边/小食”，绝不直接腰斩核心爆品单价。<br>
+          2）<strong>看任何加盟/分销政策，算清“谁掏补贴、谁扛人工”</strong>：总部冲短期 GMV 报表时，最容易把隐性履约成本甩给末端门店或渠道商——如果渠道端不赚钱，他们一定会用“假打烊、下架活动品”反向消极对抗。<br>
+          3）<strong>做活动先算履约峰值上限</strong>：超负荷 3 倍的爆单不会带来口碑，只会用 1 天的混乱毁掉 3 个月攒下的回头客。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="tea-bogo-ledger" data-item-title="现制茶饮买一送一单店账本与价格锚塌陷复盘">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 6: BAKERY SHAKEOUT -->
+    <article class="article-sec" id="sec-bakery">
+      <span class="sec-eyebrow">微观商业深度复盘 #2 · 实体烘焙生死账</span>
+      <h2>一年倒闭 9.2 万家（开 1 家倒 6 家）：烘焙业近 20 年首次利润下滑，谁在“炼狱之年”杀出来了？</h2>
+      <p>
+        如果你身边有朋友攒了几十万积蓄，正梦想着“辞职开一家香喷喷的文艺面包店/甜品店”，请一定把虎嗅 / 餐企老板内参 2026 年 6 月的这组硬核数据转给他看：<strong>截至 2026 年 5 月 13 日，近一年中国烘焙行业新开门店仅 4,385 家，净增门店却是 -88,006 家——实际倒闭约 9.2 万家，每新开 1 家店就有超过 6 家店倒闭。</strong>
+      </p>
+      <p>
+        倒下的不只是小白创业者：开业超 20 年的北京最后一家面包新语撤出王府井（巅峰全国 400+ 店缩至约 170 家）；南通老牌“乐焙滋”、天津“法颂”、东莞“顶东面包花园”接连闭店；曾拿过千万融资的“热氣饼店”被曝大规模关店，<strong>有加盟商一口气开了 3 家全倒闭，累计亏损高达 160 万元</strong>。中焙糖协 2026 年初通报：<strong>2025 年前三季度中国糕点面包行业利润总额出现下滑——这是近二十年来的首次。</strong>
+      </p>
+
+      <h3>一、一面大倒闭，一面“50 元贵价面包”横行：烘焙店到底死在哪四把刀下？</h3>
+      <p>
+        看起来极其割裂：一边是 9.2 万家店死掉，另一边北京、上海大众点评 TOP10 面包店平均客单价飙破 <strong>50 元</strong>（一线高端烘焙客单破 45 元，比 2020 年大涨 62%），巴掌大一片生吐司卖 30 元，可颂 28 元起。为什么卖这么贵，全行业利润反而在跌？拆开成本结构就全明白了：
+      </p>
+      <ol>
+        <li><strong>第一把刀：“高毛利、高固定成本、极低净利”的脆弱结构</strong>。烘焙店看着面粉黄油毛利高，但核心商圈房租 + 专业烘焙师高人工 + 昂贵烤箱冷链设备全是刚性固定开支；再加上现烤面包当日卖不完就得报废的高损耗，客流只要下滑 15%，门店现金流立刻击穿盈亏线。</li>
+        <li><strong>第二把刀：2026 年初进口原料突发“价格暴击”</strong>。受 2025 年 12 月商务部对原产欧盟乳制品实施临时反补贴措施影响，进口淡奶油 4 周内四连跳：<strong>英国蓝风车淡奶油从 610 元/箱暴涨至 890 元/箱（涨幅 46%）</strong>，法国铁塔从 536 元涨到 620 元。一个 8 寸奶油蛋糕，<strong>光奶油一项成本就超过 68 元</strong>，加上水果、蛋糕胚和包装盒，纯物料成本逼近 <strong>120 元</strong>——中小甜品店根本不敢贸然大幅涨价，只能生吞亏损。</li>
+        <li><strong>第三把刀：平台亲自下场变成你的直接对手</strong>。2026 年 2 月，美团小象超市正式推出自有烘焙品牌<strong>“小象烘焙”</strong>，主打“现烤烘焙·只售当天”，依托前置仓内厨房纯线上售卖——曾经只负责抽佣导流的平台，直接变成零房租溢价的“隔壁杀手”。</li>
+        <li><strong>第四把刀：商超 9.9 元平价爆款 + 茶饮咖啡跨界抢早餐</strong>。山姆的麻薯、瑞士卷单品月销数千万个，胖东来自营“德丽可思蛋糕”常年排队，大润发/沃尔玛/永辉持续铺开“9.9 元烘焙系列”——当超市用极低价把“日常吃饱、品质稳定”的基本盘拿走，街边传统烘焙店瞬间两头悬空：拼性价比拼不过山姆/永辉，拼打卡颜值拼不过商场网红店。</li>
+      </ol>
+
+      <h3>二、9 万家倒下之后，2026 年活下来并赚到钱的 4 条新路径</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>破局方向</th>
+              <th>2026 真实样本与数据</th>
+              <th>为什么能活下来（底层逻辑）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 冷冻烘焙工业化</strong></td>
+              <td>2025 年冷冻烘焙市场规模预计达 <strong>250 亿元、增速 26.4%</strong>，其中商超渠道占 37.7%</td>
+              <td>用中央工厂半成品的确定性，干掉传统烘焙“依赖高薪老师傅、出品不稳、报废率高”三大死穴；利润正加速向上游供应链转移</td>
+            </tr>
+            <tr>
+              <td><strong>2. 本土风味“去进口化”</strong></td>
+              <td>云南黑松露、潮汕咸甘草橄榄、四川青花椒、江浙梅干菜融入欧包与中式点心</td>
+              <td>既摆脱了对英国蓝风车/法国铁塔等进口乳品的成本卡脖子，又做出大厂难以同质化复制的差异化溢价</td>
+            </tr>
+            <tr>
+              <td><strong>3. 跨界拉长全时段（主食化）</strong></td>
+              <td>“石头先生的烤炉”在同商圈开出“石头先生的汉堡”；巴黎贝甜推现制三明治；中老年与宝妈买全麦吐司/贝果当正餐</td>
+              <td>把低频“下午茶甜点”改造成高频“早餐/午餐主食”，同一份高昂房租复用三个用餐时段</td>
+            </tr>
+            <tr>
+              <td><strong>4. 彻底分层定位</strong></td>
+              <td>超市打平价刚需、社区店做私域定制锁客、商场精品店做高溢价体验</td>
+              <td><strong>中间层死亡</strong>：既不便宜、又没情绪价值、也没私域黏性的平庸街边店被彻底出清</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 普通人观察实体生意的 2 个核心视角</div>
+        <p style="margin-bottom:0;">
+          1）<strong>警惕“高毛利幻觉”，先算“固定成本占比”</strong>：实体创业最容易死的不是毛利低的行业，而是<strong>“毛利看着 60%，但房租+专业人工+当日报废锁死 55%”</strong>的高杠杆品类。一旦行业从 15% 增速降到 8.8% 的存量期，高固定成本就是定时炸弹。<br>
+          2）<strong>看供应链上游比看门店招牌更赚钱</strong>：当烘焙“去专门化”渗透进商超、便利店、咖啡馆和茶饮店时，开街边烘焙店越来越卷，但给这些渠道供货的<strong>冷冻烘焙半成品（+26.4% 增速）</strong>和<strong>本土特色馅料供应链</strong>反而成了隐形赢家。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="bakery-shakeout" data-item-title="烘焙行业一年倒闭 9.2 万家复盘与 4 条供应链新路">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- FEEDBACK SUMMARY -->
+    <section class="article-sec" id="sec-feedback">
+      <h2>我的阅读反馈记录（选填）</h2>
+      <div class="summary-box">
+        <div id="summaryContent">
+          <p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="copyFeedbackBtn">一键复制本期反馈</button>
+          <button type="button" class="btn-ghost" id="clearFeedbackBtn">清空本期记录</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="article-sec" id="sec-sources" style="border-bottom:none;">
+      <h2>一手参考来源</h2>
+      <ol class="source-list">
+        <li>OpenAI Engineering (2026-02-11): <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">Harness engineering: leveraging Codex in an agent-first world</a></li>
+        <li>NxCode Engineering Guide (2026): <a href="https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026" target="_blank" rel="noopener">Harness Engineering Guide: How to Build an AI Agent Harness</a></li>
+        <li>UD Technology Team (2026-05-07): <a href="https://www.ud.hk/blogs/insight/article/2026-05-07-notebooklm-power-workflows" target="_blank" rel="noopener">NotebookLM Tips Most People Miss: 5 Power-User Workflows for 2026</a></li>
+        <li>Learn With Darin (Sept 2026): <a href="https://learn.techwithdarin.com/guides/gemini/" target="_blank" rel="noopener">Gemini: A Practitioner's Field Guide</a></li>
+        <li>Medium / GitHub Review (2026-11-08): <a href="https://medium.com/@abhinav.dobhal/handy-puts-offline-speech-to-text-behind-one-shortcut-and-its-written-in-rust-2fc27011f71d" target="_blank" rel="noopener">Handy: Offline Speech-to-Text Built in Rust and Tauri (v0.10.0)</a></li>
+        <li>LibHunt / Hacker News Aggregation (2026): <a href="https://www.libhunt.com/compare-annotate-subs-vs-VoiceInk" target="_blank" rel="noopener">VoiceInk &amp; Handy Local Dictation HN Discussions</a></li>
+        <li>36氪 / 超聚焦 (2026-12-08): <a href="https://m.36kr.com/p/4103475419584388" target="_blank" rel="noopener">买一送一正在成为现制茶饮的“智商税”</a></li>
+        <li>虎嗅 / 餐企老板内参 (2026-06-02): <a href="https://www.huxiu.com/article/4863817.html" target="_blank" rel="noopener">一年倒了 9 万家，烘焙店老板还在硬撑</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'daily_digest_feedback_2026_12_30';
+      const widgets = Array.from(document.querySelectorAll('.fb-widget'));
+      const summaryContent = document.getElementById('summaryContent');
+      const copyBtn = document.getElementById('copyFeedbackBtn');
+      const clearBtn = document.getElementById('clearFeedbackBtn');
+      const tocFbCount = document.getElementById('tocFbCount');
+      const toastEl = document.getElementById('toast');
+      let state = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('复制失败，请手动选中复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = document.getElementById(targetId);
+          if (el) copyText(el.textContent.trim(), '已复制模板，直接粘贴使用即可');
+        });
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function renderWidget(widget) {
+        const id = widget.getAttribute('data-item-id');
+        const rec = state[id] || {};
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.classList.toggle('active-like', rec.vote === 'like');
+        dislikeBtn.classList.toggle('active-dislike', rec.vote === 'dislike');
+        noteBtn.classList.toggle('active-note', Boolean(rec.note && rec.note.trim()));
+        if (textarea.value !== (rec.note || '')) textarea.value = rec.note || '';
+        if (rec.note && rec.note.trim()) noteWrap.classList.add('open');
+      }
+
+      function getActiveRecords() {
+        return widgets
+          .map((w) => {
+            const id = w.getAttribute('data-item-id');
+            const title = w.getAttribute('data-item-title');
+            const rec = state[id] || {};
+            return { id, title, vote: rec.vote || '', note: (rec.note || '').trim() };
+          })
+          .filter((r) => r.vote || r.note);
+      }
+
+      function renderSummary() {
+        const records = getActiveRecords();
+        tocFbCount.textContent = String(records.length);
+        if (records.length === 0) {
+          summaryContent.innerHTML = '<p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>';
+          return;
+        }
+        const ul = document.createElement('ul');
+        ul.className = 'summary-list';
+        records.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'summary-row';
+          const parts = [];
+          if (rec.vote === 'like') parts.push('<span class="summary-pill pill-like">👍 多来点</span>');
+          if (rec.vote === 'dislike') parts.push('<span class="summary-pill pill-dislike">✕ 少推点</span>');
+          if (rec.note) parts.push('<span class="summary-pill pill-note">💭 想法</span>');
+          const strong = document.createElement('strong');
+          strong.textContent = rec.title;
+          li.innerHTML = parts.join('');
+          li.appendChild(strong);
+          if (rec.note) {
+            const noteDiv = document.createElement('div');
+            noteDiv.style.marginTop = '6px';
+            noteDiv.style.color = '#334155';
+            noteDiv.textContent = '「' + rec.note + '」';
+            li.appendChild(noteDiv);
+          }
+          ul.appendChild(li);
+        });
+        summaryContent.innerHTML = '';
+        summaryContent.appendChild(ul);
+      }
+
+      widgets.forEach((widget) => {
+        const id = widget.getAttribute('data-item-id');
+        const title = widget.getAttribute('data-item-title');
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'like' ? '' : 'like';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        dislikeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'dislike' ? '' : 'dislike';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        noteBtn.addEventListener('click', () => {
+          noteWrap.classList.toggle('open');
+          if (noteWrap.classList.contains('open')) textarea.focus();
+        });
+
+        textarea.addEventListener('input', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].note = textarea.value;
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const records = getActiveRecords();
+        if (records.length === 0) {
+          showToast('先点一个 👍 / ✕ 或写一句想法再复制');
+          return;
+        }
+        const lines = ['【2026-12-30 深度版简报反馈】'];
+        records.forEach((rec, idx) => {
+          const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+          let line = `${idx + 1}. [${tag}] ${rec.title}`;
+          if (rec.note) line += ` —— 我的想法：${rec.note}`;
+          lines.push(line);
+        });
+        copyText(lines.join('\n'), '已复制本期反馈，直接粘贴发给我即可');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state = {};
+        saveState();
+        widgets.forEach(renderWidget);
+        renderSummary();
+        showToast('已清空本期反馈记录');
+      });
+
+      state = loadState();
+      widgets.forEach(renderWidget);
+      renderSummary();
+    })();
+  </script>
+  <script src="../issues/manifest.js"></script>
+  <script src="../assets/site-nav.js"></script>
+</body>
+</html>
