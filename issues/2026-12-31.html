@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-issue-date="2026-12-31">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2026-12-31 深度版：Codex 双轴沙盒、Gemini CLI 批处理、PDF 解析横评，及袁记与硬折扣超市账本</title>
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F7F9FA;
+      --band: #F1F5F4;
+      --ink: #111827;
+      --ink2: #334155;
+      --mute: #64748B;
+      --hair: #E2E8F0;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-text: #115E59;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --neg: #B91C1C;
+      --neg-soft: #FEF2F2;
+      --pad-x: clamp(16px, 6vw, 80px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 96px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 calc(-1 * var(--pad-x)) 32px;
+      padding: 10px var(--pad-x);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar { display: none; }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .toc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 12px 0 28px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+
+    .guide-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .guide-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .guide-sub {
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
+
+    .article-sec {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--hair);
+      scroll-margin-top: 118px;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 17.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--ink2);
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--ink2);
+    }
+
+    li { margin-bottom: 8px; }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left: 4px solid #D97706;
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .callout-warn .callout-title { color: var(--warn-text); }
+
+    .prompt-box {
+      margin: 18px 0;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: #EFF6FF;
+      border-bottom: 1px solid #DBEAFE;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .copy-prompt-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #93C5FD;
+      background: #FFFFFF;
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .prompt-body {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      margin: 18px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 540px;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--ink2);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .kpi-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    .fb-widget {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--ink2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .fb-btn.active-like {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .fb-btn.active-dislike {
+      border-color: var(--neg);
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .fb-btn.active-note {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .fb-note-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .fb-note-wrap.open { display: block; }
+
+    .fb-textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .fb-textarea:focus { border-color: var(--accent); }
+
+    .summary-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-ghost {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--mute);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      font-size: 14px;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .pill-like { background: var(--accent-soft); color: var(--accent-text); }
+    .pill-dislike { background: var(--neg-soft); color: var(--neg); }
+    .pill-note { background: #EFF6FF; color: #1D4ED8; }
+
+    .empty-hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .source-list {
+      font-size: 13.5px;
+      color: var(--mute);
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site-nav.css">
+</head>
+<body>
+
+  <nav class="toc-bar" aria-label="快速目录">
+    <div class="toc-inner">
+      <a class="toc-link" href="#sec-codex-cfg">1. Codex 权限沙盒</a>
+      <a class="toc-link" href="#sec-gemini-cli">2. Gemini CLI 批处理</a>
+      <a class="toc-link" href="#sec-sdd">3. 规格驱动防返工</a>
+      <a class="toc-link" href="#sec-pdf-bench">4. PDF解析神器横评</a>
+      <a class="toc-link" href="#sec-yuanji">5. 袁记加盟两本账</a>
+      <a class="toc-link" href="#sec-harddiscount">6. 穷鬼超市巷战账</a>
+      <a class="toc-link" href="#sec-feedback">我的反馈 <span class="toc-badge" id="tocFbCount">0</span></a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="kicker">每日破茧简报 · 深度版 · 2026-12-31（周四）</div>
+      <h1>Codex 双轴沙盒防翻车、Gemini CLI 免费批处理、开源 PDF 解析横评，以及袁记加盟与“穷鬼超市”两本真实账本</h1>
+      <p class="lead">
+        2026 年收官日深度版（全文约 1 万字、6 篇全量一手深拆）：带你把 Codex CLI 的 <code>config.toml</code> 信任边界和 Gemini CLI 的免费批处理流水线彻底配顺；用规格驱动法（SDD）终结 AI 写方案/写代码反复返工；无滤镜横评 Docling / Marker / MinerU 三大开源 PDF 转 Markdown 神器；最后用招股书和一线门店数据，算清餐饮加盟“总部工厂 vs 门店周转”与硬折扣社区超市“日销 13 万净利 2%”两本残酷商业账。
+      </p>
+      <div class="meta-strip">
+        <span>⏱ 建议阅读：25–30 分钟（支持按目录分篇读）</span>
+        <span>🧭 覆盖：北美 · 欧洲 · 中国一线工程与商业信源</span>
+        <span>🚫 零软广 · 零宏观大词 · 零往期重复</span>
+      </div>
+    </header>
+
+    <section class="guide-grid" aria-label="本期导览">
+      <a class="guide-card" href="#sec-codex-cfg">
+        <div class="guide-tag">AI 实战 #1 · Codex CLI</div>
+        <div class="guide-title">别再用 --yolo 裸奔：用 config.toml 双轴沙盒与独立 Profile 管住 Codex</div>
+        <div class="guide-sub">拆透 v0.174.0 七层配置优先级、Sol/Astra 成本差与 codex exec 无头脚本</div>
+      </a>
+      <a class="guide-card" href="#sec-gemini-cli">
+        <div class="guide-tag">AI 实战 #2 · Gemini CLI</div>
+        <div class="guide-title">前 Google 工程总监亲授：Gemini CLI 的 @ 锚定、/restore 后悔药与批处理流</div>
+        <div class="guide-sub">用免费 1,000 次/天额度做本地发票提表、文件归类与自定义斜杠命令</div>
+      </a>
+      <a class="guide-card" href="#sec-sdd">
+        <div class="guide-tag">AI 实战 #3 · 规格驱动</div>
+        <div class="guide-title">终结 Vibe Coding 返工：三层规格驱动工作流（SDD）与“规格漂移”避坑</div>
+        <div class="guide-sub">先锁验收标准再让 AI 干活，附代码/业务方案通用的三层规格 Prompt 模板</div>
+      </a>
+      <a class="guide-card" href="#sec-pdf-bench">
+        <div class="guide-tag">工具深拆 · 文档解析</div>
+        <div class="guide-title">开源 PDF 转 Markdown 硬核横评：Docling vs Marker vs MinerU</div>
+        <div class="guide-sub">比完中文表格和算力账才发现：真正卡死落地的不是准确率，而是开源协议</div>
+      </a>
+      <a class="guide-card" href="#sec-yuanji">
+        <div class="guide-tag">微观商业 #1 · 餐饮加盟</div>
+        <div class="guide-title">总部净利 14.1%、直营毛利 -10.1%：袁记云饺招股书撕开的加盟两本账</div>
+        <div class="guide-sub">80 平米标准店 33 个月回本 vs 餐饮 16.9 个月平均寿命，普通人避坑清单</div>
+      </a>
+      <a class="guide-card" href="#sec-harddiscount">
+        <div class="guide-tag">微观商业 #2 · 社区零售</div>
+        <div class="guide-title">“穷鬼超市”社区巷战：毛利压到 10%–20%，日销 13 万净利却只有 2%–3%</div>
+        <div class="guide-sub">拆解奥乐齐、超盒算NB、快乐猴单店模型，看小店如何靠三层毛利结构活下来</div>
+      </a>
+    </section>
+
+    <!-- SECTION 1: CODEX CLI CONFIG & EXEC -->
+    <article class="article-sec" id="sec-codex-cfg">
+      <span class="sec-eyebrow">AI 实战深拆 #1 · CODEX CLI 工程化</span>
+      <h2>别再用 <code>--yolo</code> 裸奔：用 <code>config.toml</code> 双轴沙盒与独立 Profile 管住 Codex</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">7 层</div>
+          <div class="kpi-label">配置覆盖优先级（CLI 标志最高，内置默认最低）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">4 倍</div>
+          <div class="kpi-label">GPT-6.2 Astra ($8/$40) 与 Sol ($2/$10) 的 API 价差</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">500K</div>
+          <div class="kpi-label">GPT-6.2 Sol 在 Codex 内的默认上下文窗口</div>
+        </div>
+      </div>
+
+      <p>
+        昨天我们拆了 OpenAI 内部如何用“百行 <code>AGENTS.md</code> 地图”防止 Codex 写出失控代码；但很多人在本地真正把 <strong>Codex CLI</strong> 跑起来之后，很快会掉进第二个高频坑：<strong>权限配置一团糟。</strong>要么一路狂点“允许”点到手软，最后烦躁之下直接敲下 <code>codex --yolo</code>（完全关闭沙盒与审批）让 AI 裸奔，结果一条误删命令或乱装依赖把本地环境搞崩；要么照着半年前的旧博客抄了一堆 <code>approval_policy = "untrusted"</code> 或 <code>[profiles.review]</code> 塞进配置文件，却发现根本不生效。
+      </p>
+      <p>
+        结合 Nimbalyst 在 2026 年 12 月 4 日针对 <strong>Codex CLI v0.174.0</strong> 的完整实测指南，以及 Majestic Labs 资深工程团队的 <code>config.toml</code> 架构拆解，今天我们把 Codex CLI 最实用、却最容易配错的“安全与效率平衡术”彻底讲透。
+      </p>
+
+      <h3>一、底层机制：把“能干什么”和“何时问你”彻底拆开</h3>
+      <p>
+        很多人的配置混乱，源于把两个独立开关混为一谈。Codex CLI 的底层安全模型其实是<strong>双轴控制</strong>：
+      </p>
+      <ul>
+        <li><strong>第一轴：<code>sandbox_mode</code>（物理边界，决定 AI 技术上能碰什么）</strong>。只有三个档位：<code>read-only</code>（只读不改，适合审阅和排查）、<code>workspace-write</code>（只能改当前工作目录，且<strong>默认断网</strong>，防止脚本偷偷外传密钥或乱拉包）、<code>danger-full-access</code>（无限制，仅限随时可销毁的容器）。</li>
+        <li><strong>第二轴：<code>approval_policy</code>（审批节奏，决定 AI 什么时候停下来问你）</strong>。最新版已淘汰旧教程里的 <code>"untrusted"</code> 与 <code>"on-failure"</code>，收敛为 <code>on-request</code>（沙盒内正常干活，只有越界时才弹窗问你）、<code>never</code>（全静默，仅限受控自动化脚本）以及细粒度 <code>granular</code> 规则。</li>
+      </ul>
+      <p>
+        另外要牢记 Codex 的<strong>信任防线与 7 层覆盖顺序</strong>：从高到低依次是命令行参数（<code>-c</code>） &gt; 项目级 <code>.codex/config.toml</code> &gt; <code>--profile</code> 指定的独立配置文件 &gt; 用户级 <code>~/.codex/config.toml</code> &gt; 工作区云端策略 &gt; 系统级配置 &gt; 默认值。当你刚克隆一个陌生仓库时，Codex 在你明确“信任该项目”前会<strong>强制忽略仓库里的 <code>.codex/</code> 配置和钩子</strong>，防止恶意仓库偷跑命令。如果某项配置感觉没生效，别盲猜，直接敲 <code>/status</code>——v0.174.0 新增了分页状态面板，会把当前生效的权限、模型和实时额度清清楚楚列出来。
+      </p>
+
+      <h3>二、省额度又稳的实战打法：日常 Sol、硬骨头 Astra、独立 Profile 切档</h3>
+      <p>
+        OpenAI 在 2026 年 11 月 17 日推出的两款主力模型价差非常明显：<strong>GPT-6.2 Sol</strong> 默认给 500,000 token 窗口，API 价格是 $2/百万输入、$10/百万输出，适合 80% 的日常改动、文档整理和常规排错；<strong>GPT-6.2 Astra</strong> 默认窗口 272,000 token，API 价格高达 $8/百万输入、$40/百万输出（整整贵 4 倍），只该留给跨模块疑难杂症或架构重构。哪怕你是用 ChatGPT Plus/Pro 订阅登录，Astra 消耗周额度的速度也远快于 Sol。
+      </p>
+      <p>
+        高手的做法不是每次手动切模型，而是放弃把所有模式塞进一个主文件，改用<strong>独立 Profile 文件</strong>（如 <code>~/.codex/review.config.toml</code> 专门只读审稿、<code>~/.codex/ci.config.toml</code> 专门批处理），配合 <code>codex exec</code> 非交互无头模式，需要联网装包时仅对单次命令临时放行网络。
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：Codex CLI 安全基线配置 + 只读审阅 Profile + 无头批处理命令</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-codex-cfg">复制配置</button>
+        </div>
+        <pre class="prompt-body" id="prompt-codex-cfg"># 1) 日常安全基线：~/.codex/config.toml
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+# 2) 独立只读审阅档：~/.codex/review.config.toml
+# 用法：codex --profile review "检查这次改动有没有漏掉边界条件"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "high"
+approval_policy = "on-request"
+sandbox_mode = "read-only"
+
+# 3) 仅单次任务临时开网（装依赖/跑测试后自动恢复断网）
+codex --sandbox workspace-write \
+  -c sandbox_workspace_write.network_access=true \
+  "安装缺失依赖并跑通全部单元测试"
+
+# 4) 无头批处理（默认只读，输出标准 JSON 方便接入脚本）
+codex exec --sandbox read-only --json \
+  "扫描当前仓库，列出 5 个风险最高的文件及原因" | jq</pre>
+      </div>
+
+      <h3>三、改前 vs 改后效果对比</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>改前（默认摸索 / 动辄 --yolo）</th>
+              <th>改后（双轴基线 + 独立 Profile）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>安全风险</strong></td>
+              <td>AI 误删非目标文件、偷偷连外网拉未知依赖，改完才发现回滚困难</td>
+              <td>默认 <code>workspace-write</code> + 断网，审稿切 <code>read-only</code>，出事概率趋近于零</td>
+            </tr>
+            <tr>
+              <td><strong>额度消耗</strong></td>
+              <td>全程开最强模型和高推理深度，周中就把 Plus/Pro 额度烧穿</td>
+              <td>日常默认 Sol + medium，仅在 <code>--profile review</code> 切 Astra，额度续航翻倍</td>
+            </tr>
+            <tr>
+              <td><strong>审阅效率</strong></td>
+              <td>改动混在长聊天记录里，容易漏看被顺手改坏的文件</td>
+              <td>v0.174.0 支持 <code>/diff</code> 并排对照 + <code>/review</code> 独立自检，像审同事 PR 一样清爽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 边界条件：什么时候别盲目开多线程子代理？</div>
+        <p style="margin-bottom:0;">
+          虽然配置文件支持 <code>[agents] max_threads = 4</code> 扇出子代理，但 Majestic Labs 的实测提醒非常实在：<strong>子代理只适合“只读类”并发任务</strong>（同时查文档、找测试缺口、做代码审计）。一旦你让多个子代理并行<strong>修改代码或文档</strong>，极易产生文件冲突和逻辑打架，最后人工收拾残局的时间比自己写还长。另外，旧教程里的 <code>--full-auto</code> 已处于弃用兼容状态，新脚本一律显式写清 <code>--sandbox</code>，别图省事。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="codex-config-sandbox" data-item-title="Codex CLI 双轴沙盒、独立 Profile 与 codex exec 实战">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 2: GEMINI CLI WORKFLOW -->
+    <article class="article-sec" id="sec-gemini-cli">
+      <span class="sec-eyebrow">AI 实战深拆 #2 · GEMINI CLI 免费批处理</span>
+      <h2>前 Google 工程总监亲授：Gemini CLI 的 <code>@</code> 锚定、<code>/restore</code> 后悔药与无头批处理流</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">1,000 次/天</div>
+          <div class="kpi-label">个人 Google 账号免费登录即享的每日请求额度</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">1M Token</div>
+          <div class="kpi-label">单次上下文容量，支持代码/文档/截图多模态直读</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">1 秒回滚</div>
+          <div class="kpi-label">开启 --checkpointing 后用 /restore 撤回误改</div>
+        </div>
+      </div>
+
+      <p>
+        很多人以为终端里的 CLI 工具只是程序员写代码用的，结果白白浪费了 Google 放出来的最大福利：<strong>开源的 Gemini CLI（<code>npm install -g @google/gemini-cli</code>）用个人 Google 账号登录就完全免费</strong>，每天白送约 <strong>1,000 次请求（每分钟 60 次）</strong>的 Gemini 2.5 Pro 额度，而且天生多模态——不仅能读文本和代码，还能直接看懂你本地文件夹里的 PNG 截图、发票照片和设计稿。
+      </p>
+      <p>
+        在 Google 干了 14 年、曾任 Google Cloud AI 总监的工程老兵 <strong>Addy Osmani</strong>，把 Gemini CLI 创作者 Taylor Mullen 和一线重度玩家的用法整理成了 29 条实战手记。剔除花哨彩蛋，对普通人和业务岗真正能立刻省出几小时的，是下面这<strong>四板斧</strong>。
+      </p>
+
+      <h3>一、痛点与底层机制：为什么口头派活总翻车，而 <code>@</code> + <code>/restore</code> 稳如老狗？</h3>
+      <p>
+        在命令行里用 AI，最常见的两个灾难：第一是<strong>口头描述文件名</strong>（“帮我把下载目录里那几张发票整理一下”），AI 经常找不到准确文件或自己脑补字段；第二是<strong>批量改文件改崩了没法撤回</strong>，尤其是非代码文件夹（比如你的资料库、合同库、下载文件夹）根本没有初始化 Git。
+      </p>
+      <p>
+        Gemini CLI 的底层设计恰好对准了这两个死穴：
+      </p>
+      <ol>
+        <li><strong><code>@</code> 显式上下文锚定（支持多模态）</strong>：在提示词里直接写 <code>@./invoices/</code> 或 <code>@./screenshot.png</code>，工具会直接把文件原文或图片编码塞进 1M 上下文里，并自动遵守 <code>.gitignore</code> 与 <code>.geminiignore</code> 跳过无关垃圾目录，彻底杜绝 AI“假装看过文件”。</li>
+        <li><strong><code>--checkpointing</code> + <code>/restore</code> 轻量后悔药</strong>：开启检查点后，每次 Gemini 准备改写你硬盘上的文件前，都会自动拍一张快照。改歪了？敲 <code>/restore</code> 列出时间戳，输入编号就能把<strong>硬盘文件连同对话记忆</strong>一起时间倒流回改动之前。</li>
+        <li><strong><code>.gemini/commands/*.toml</code> 自定义斜杠命令</strong>：把你每周重复敲的 300 字长指令存成一个 TOML 文件，以后在终端里敲一句 <code>/audit:invoice</code> 就自动触发，还能提交进仓库让团队共享。</li>
+        <li><strong><code>gemini -p</code> 无头模式 + 管道</strong>：不进交互界面，直接和 Unix 管道、定时任务（cron）串联，比如 <code>gemini -p "总结日志报错" &lt; error.log</code>，把 AI 变成一条安静干活的后台命令。</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：Gemini CLI 安全配置 + 发票截图批量提表斜杠命令 + 无头演练脚本</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-gemini-cli">复制模板</button>
+        </div>
+        <pre class="prompt-body" id="prompt-gemini-cli"># 1) 开启后悔药与安全确认：~/.gemini/settings.json
+{
+  "autoAccept": false,
+  "checkpointing": { "enabled": true },
+  "usageStatisticsEnabled": true
+}
+
+# 2) 创建自定义斜杠命令：~/.gemini/commands/audit/invoice.toml
+# 以后只需在终端输入：/audit:invoice @./2026-12-invoices/
+description = "读取文件夹内所有发票截图/PDF，提取关键字段输出 Markdown 对账表"
+prompt = """
+你是严谨的财务助理。请逐一读取用户通过 @ 提供的所有图片或文档：
+1. 提取字段：文件名、开票日期、销售方名称、含税金额、发票号码。
+2. 任何模糊或看不清的数字，严禁猜测，统一标注为 [需人工核对]。
+3. 最后按开票日期升序输出标准 Markdown 表格，并汇总总金额。
+输入材料：{{args}}
+"""
+
+# 3) 整理凌乱文件夹前的安全演练（先看计划，绝不直接删改）
+gemini -p "扫描 @./Downloads/ 所有文件，按文档/图片/安装包分类；只输出建议执行的 mkdir 和 mv 命令清单，严禁执行删除或移动。"
+
+# 4) 查本轮 Token 消耗与缓存命中率（API Key 模式下自动省钱）
+# 在交互界面直接输入：/stats   长对话快满时输入：/compress</pre>
+      </div>
+
+      <h3>二、两个极易忽略的隐藏省钱/隐私细节</h3>
+      <p>
+        Addy Osmani 在第 20 条里专门点破了一个官方文档里藏得很深的差别：<strong>Token Caching（自动上下文缓存，重复读大文件时大幅降价提速）目前只在使用 Gemini API Key 或 Vertex AI 鉴权时生效，个人免费 OAuth 登录不支持缓存。</strong>同时，付费 API Key 下的提示词明确不用于模型训练；如果你要处理公司敏感合同、客户台账或财务明细，务必用付费 API Key（设置环境变量 <code>GEMINI_API_KEY</code>），或者搭配 <code>--sandbox</code> 在 Docker 容器里隔离运行，并用 <code>/stats</code> 随时盯住缓存命中情况。
+      </p>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 边界提醒：什么时候别开 <code>--yolo</code>（<code>Ctrl+Y</code>）？</div>
+        <p style="margin-bottom:0;">
+          虽然 <code>gemini -y</code> 可以跳过每一次确认提示，但 Addy 原话提醒得非常直白：<strong><code>/restore</code> 只能回滚本地文件系统和对话状态，撤回不了任何外部副作用</strong>（例如跑过的数据库迁移、发出去的 API 请求、已经推到远端的改动）。如果你只是做只读提取或整理个人下载文件夹，先跑一遍只打印命令的 Dry-Run；真要自动执行，也只在配置里对安全命令（如 <code>git</code>、<code>npm test</code>）单独加白名单，绝不对整台主力机开全局 YOLO。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="gemini-cli-workflow" data-item-title="Gemini CLI @锚定、/restore后悔药与无头批处理工作流">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 3: SPEC-DRIVEN DEVELOPMENT -->
+    <article class="article-sec" id="sec-sdd">
+      <span class="sec-eyebrow">AI 实战深拆 #3 · 规格驱动工作流（SDD）</span>
+      <h2>终结 Vibe Coding 返工噩梦：三层规格驱动法（SDD）与“规格漂移”避坑</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">3 层</div>
+          <div class="kpi-label">需求验收 → 技术/结构设计 → 可独立审阅的任务拆解</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">4 步命令</div>
+          <div class="kpi-label">/specify → /plan → /tasks → /implement</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">1 个致命坑</div>
+          <div class="kpi-label">规格漂移（改了成品却没改规格，半年后文档成毒药）</div>
+        </div>
+      </div>
+
+      <p>
+        2026 年最让人崩溃的 AI 使用体验，莫过于 <strong>Vibe Coding（凭感觉对话式生成）的后半程</strong>：你用一句话让 AI 帮你做个小工具或写一份大客户交付方案，10 秒钟后它吐出一堆“看着很完整、甚至能跑起来”的东西；但仔细一核对，发现它擅自做了三四个错误假设——数据结构不对、漏掉了关键边界、或者把不需要的复杂功能全塞了进来。接下来你花两个小时跟它来回“修补”，结果改 A 坏 B，越改越乱。
+      </p>
+      <p>
+        CODERCOPS 在 2026 年 9 月的工程实践指南里总结了今年越来越多一线团队收敛到的解法：<strong>规格驱动开发（Spec-Driven Development，简称 SDD）</strong>。这套方法不只适用于写代码，对任何需要和 AI 协作交付复杂方案、SOP、数据看板的业务岗同样立竿见影。
+      </p>
+
+      <h3>一、底层机制：把“规格书”当源代码，把“AI 成品”当编译产物</h3>
+      <p>
+        Vibe Coding 为什么容易返工？因为你在聊天窗里把<strong>“想清楚要什么”</strong>和<strong>“让 AI 动手干活”</strong>混在了一起。一旦 AI 开始狂吐上千行代码或几千字长文，人类审阅成本瞬间暴涨，根本抓不住藏在第 300 行的错误假设。
+      </p>
+      <p>
+        SDD 的核心反转极其干脆：<strong>先写、先审、先锁死一份三层规格书（Spec），未签字确认前严禁 AI 生成最终成品</strong>：
+      </p>
+      <ol>
+        <li><strong>第一层：Requirements（需求与验收标准）</strong>——用大白话写清“做成什么样才算合格”以及“明确不做哪些东西（Non-goals）”，业务方和客户都能直接看懂并拍板。</li>
+        <li><strong>第二层：Technical / Structural Design（结构设计）</strong>——涉及哪些模块/文件、核心数据字段或核心论点是什么、依赖哪些外部输入，把架构分歧消灭在动手之前。</li>
+        <li><strong>第三层：Task Breakdown（原子化任务清单）</strong>——拆成可以逐个执行、逐个验收的小单元，AI 一次只做一格，做完一格你验一格，彻底告别“一次性糊一坨大的”。</li>
+      </ol>
+
+      <h3>二、2026 三大主流 SDD 工具格局：别被平台绑死</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>工具方案</th>
+              <th>核心形态</th>
+              <th>生态锁定</th>
+              <th>最适合谁</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub Spec Kit</strong></td>
+              <td>MIT 开源 CLI + 模板（<code>/specify</code>→<code>/plan</code>→<code>/tasks</code>→<code>/implement</code>）</td>
+              <td><strong>零锁定</strong>，可套在 Codex / Gemini CLI / Claude Code / Cursor 上</td>
+              <td>已有顺手 AI 工具的个人或团队（缺点：纪律靠自觉，赶时间容易跳过）</td>
+            </tr>
+            <tr>
+              <td><strong>AWS Kiro</strong></td>
+              <td>基于 VS Code 分叉的完整 IDE，原生内置规格引导流</td>
+              <td>深度绑定 AWS 生态与计费</td>
+              <td>基础设施本就在 AWS 上、希望 IDE 强制走流程的团队</td>
+            </tr>
+            <tr>
+              <td><strong>BMAD-METHOD</strong></td>
+              <td>开源多角色模拟（分析师→产品→架构→开发接力）</td>
+              <td>零锁定（开源）</td>
+              <td>需要严格角色分工与完整过程文档的中大型项目</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        如果你不想装任何新框架，直接把下面这份<strong>“轻量三层规格书 Prompt”</strong>丢给 Codex、Gemini 或任何对话模型，就能拿到 SDD 80% 的威力。
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：代码与业务方案通用的「先锁规格、再动手」三层 Prompt 模板</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-sdd-spec">复制模板</button>
+        </div>
+        <pre class="prompt-body" id="prompt-sdd-spec">在生成任何最终代码或正文成品之前，请严格按「规格驱动（SDD）」模式先与我对齐。当前阶段严禁直接写完整成品。
+
+【任务背景】：[一句话写清你要做什么]
+【目标受众/使用场景】：[给谁用、在什么环境下跑]
+
+请先输出一份精简的 `SPEC.md`，必须包含以下三层：
+1. 需求与验收标准（Requirements）：
+   - 列出 3–5 条可客观验证的验收条件（满足即算通过）。
+   - 明确列出「本期明确不做（Non-goals）」的 3 件事，防止过度设计。
+   - 列出你目前需要向我确认的隐含假设（最多 3 个关键问题）。
+2. 结构设计（Design）：
+   - 列出改动涉及的文件/章节骨架、核心数据字段或逻辑流向。
+3. 原子任务拆解（Tasks）：
+   - 将执行拆成 3–6 个可独立验证的小步骤（T1, T2...）。
+
+输出 `SPEC.md` 后停下来等我确认或修改；等我回复「规格确认，开始 T1」后，再逐一执行。</pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 两个没人提醒的真实大坑：过度流程 &amp; “规格漂移”</div>
+        <p style="margin-bottom:0;">
+          1）<strong>什么时候千万别用 SDD？</strong>写一次性小脚本、周末做个自己玩的原型、或者写规格书比直接写完还费时间的微改动——老老实实直接对话迭代更快，为了形式感强上流程纯粹是给自己加戏。<br>
+          2）<strong>最致命的隐形杀手叫“规格漂移（Spec Drift）”</strong>：很多人把规格书当成“开工前的仪式”，开工后遇到边界问题临时改了代码或方案，却忘了同步更新 <code>SPEC.md</code>。三个月后，那份过期规格书比没有文档更毒——不管是新同事还是下一次启动的 AI，都会信以为真，顺着过时的地图一头撞墙。铁律只有一条：<strong>改成品的同一笔提交/同一轮对话里，必须顺手更新规格书。</strong>
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="sdd-workflow" data-item-title="规格驱动开发（SDD）三层拆解法与规格漂移避坑">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 4: TOOL DISCOVERY - DOCLING VS MARKER VS MINERU -->
+    <article class="article-sec" id="sec-pdf-bench">
+      <span class="sec-eyebrow">AI 工具新发现与硬核横评 · 文档解析</span>
+      <h2>给 AI 喂 PDF 总把表格切碎？2026 三大开源文档解析神器（Docling / Marker / MinerU）无滤镜横评</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">90%</div>
+          <div class="kpi-label">知识库/RAG 幻觉根源其实出在第一步 PDF 解析切块</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">$0.0002/页</div>
+          <div class="kpi-label">MinerU2.5 在租用 A100 ($1.5/h) 上的满载单页算力成本</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">$200 万</div>
+          <div class="kpi-label">Marker 权重协议 RAIL-M 的商业免费营收/融资红线</div>
+        </div>
+      </div>
+
+      <p>
+        不管你是给个人知识库喂行业研报、把几百页招股书丢进大模型分析，还是在公司搭企业 RAG 问答系统，迟早都会撞上一堵厚墙：<strong>PDF 看着漂漂亮亮，一转成文本喂给 AI 就变成灾难</strong>——双栏排版被横着读串行、跨页财务表格被普通文本提取压成一团乱码、公式直接消失。保险与企业文档 AI 架构师 <strong>Aditya Mangal</strong> 在 2026 年 7 月做了一次不看官方宣传图、只看底层架构、真实硬件账单和法律协议的硬核实测，把今年 GitHub 星标全部破万的三大开源解析神器——<strong>Docling（IBM / Linux Foundation）</strong>、<strong>Marker（Datalab）</strong>、<strong>MinerU（上海 AI Lab / OpenDataLab）</strong>——扒了个底朝天。
+      </p>
+
+      <h3>一、三款工具的底层哲学：没有“全能冠军”，只有你愿意妥协哪一项</h3>
+      <ul>
+        <li><strong>Docling（v2.111，IBM Research 出品，2026 年初捐赠给 Linux Foundation）</strong>：赌的是<strong>全格式覆盖 + 零合规门槛 + 纯 CPU 友好</strong>。它不只吃 PDF，还通吃 DOCX、PPTX、XLSX、HTML、EPUB、邮件甚至音频；遇到原生电子版 PDF 直接读文本层不瞎跑 OCR，又快又准；财务表格走 IBM 自研的 <code>TableFormer</code>；最值钱的是输出无损层级对象 <code>DoclingDocument</code>，天生为 RAG 结构化分块而生（社区甚至已经有了不依赖 Python/PyTorch 的 Rust 移植版 <code>docling.rs</code>）。</li>
+        <li><strong>Marker（v1.10.2，Datalab / Surya OCR 2）</strong>：赌的是<strong>大规模批处理极限速度</strong>。基于 650M 参数的 Surya 视觉语言模型，在 H100 上批处理吞吐可达惊人的 <strong>~122 页/秒</strong>，并且留了一手绝活 <code>--use_llm</code>——遇到跨三页的变态表格或复选框表单，自动外调大模型精修。</li>
+        <li><strong>MinerU（v3.4.3，上海 AI Lab OpenDataLab）</strong>：赌的是<strong>硬骨头准确率与中文/CJK 统治力</strong>。提供双后端：纯 CPU 可跑的经典 <code>pipeline</code>，以及 1.2B 参数的 <strong>MinerU2.5</strong> 视觉语言模型。它的聪明在于“先粗后细”两阶段——先拿低清缩略图判版面，再只对关键区域裁切原图精读，用 1.2B 小身板在 OmniDocBench v1.5 拿下了表格 TEDS <strong>88.22</strong>、公式 CDM <strong>88.46</strong>、阅读顺序编辑距离 <strong>0.044</strong> 的顶尖成绩，支持 109 种语言，中文体验断层领先。</li>
+      </ul>
+
+      <h3>二、硬核四维对比表（附社区真实差评与协议暗雷）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>Docling（IBM / LF）</th>
+              <th>Marker（Datalab）</th>
+              <th>MinerU（上海 AI Lab）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>开源协议（决定生死）</strong></td>
+              <td><strong>全栈 MIT</strong>（商用零风险，法务秒批）</td>
+              <td><strong>GPL-3.0 代码 + RAIL-M 权重</strong>（公司营收/融资超约 $2M 须买商业授权）</td>
+              <td>较宽松开源，但含附加条款，企业商用前需法务快速过一遍</td>
+            </tr>
+            <tr>
+              <td><strong>硬件门槛与算力账</strong></td>
+              <td><strong>纯 CPU 即可流畅跑</strong>，边际成本几乎只有电费</td>
+              <td>单 Worker 占 3–5GB 显存；大批量上 H100 最省，闲置时单位成本飙升</td>
+              <td>CPU 可跑 pipeline；高精度 MinerU2.5 需 <strong>≥8GB 显存 GPU</strong>，A100 约 2.1 页/秒（~$0.0002/页）</td>
+            </tr>
+            <tr>
+              <td><strong>核心强项</strong></td>
+              <td>全办公格式通吃、财务表格稳、原生 RAG 结构分块、运维最轻</td>
+              <td>大批量吞吐天花板、双栏与小字排版强、<code>--use_llm</code> 兜底复杂页</td>
+              <td><strong>中文/CJK 绝对第一</strong>、合并单元格复杂表格第一、学术公式 LaTeX 第一</td>
+            </tr>
+            <tr>
+              <td><strong>社区真实差评与短板</strong></td>
+              <td>复杂高等数学公式/大矩阵明显弱于 MinerU；未参加主流公开刷榜</td>
+              <td><strong>老旧模糊扫描件崩盘</strong>（olmOCR-Bench 仅 51.9 分）；商用协议劝退大量公司</td>
+              <td>完整安装包体积约 <strong>20GB</strong>，双后端+CUDA 维护重，小团队折腾环境耗时</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三、为什么 90% 的人换了神器依然幻觉？因为切块把表格拦腰斩断了</h3>
+      <p>
+        Aditya 在实战中最扎心的一条发现是：很多团队花两周挑出准确率最高的解析器，转成 Markdown 后却直接丢进一个“每 512 个 token 硬切一刀”的切分器里——结果一张财务损益表被切成两半，检索时大模型只看到下半张表，于是开始一本正经地胡编表头和数字。<strong>真正拉升问答质量的，不是换更贵的向量模型，而是“按文档结构切块 + 绝不切碎整张表格 + 把章节路径写进元数据”。</strong>
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：普通人/业务岗 5 分钟跑通 Docling 结构化解析（纯 CPU 零显卡）</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-docling-rag">复制代码</button>
+        </div>
+        <pre class="prompt-body" id="prompt-docling-rag"># 1) 安装（支持 Mac/Windows/Linux 纯 CPU 运行）
+pip install docling
+
+# 2) 转干净 Markdown + 结构化分块（绝不切碎表格，保留章节路径）
+from docling.document_converter import DocumentConverter
+from docling.chunking import HybridChunker
+
+conv = DocumentConverter()
+doc = conv.convert("2026_annual_report.pdf").document  # 也支持 .docx / .pptx / .xlsx
+
+# 直接导出给大模型阅读的干净 Markdown
+with open("report_clean.md", "w", encoding="utf-8") as f:
+    f.write(doc.export_to_markdown())
+
+# 若接入知识库/RAG：按章节与表格原子切块
+chunker = HybridChunker(max_tokens=512)
+chunks = [
+    {"text": ch.text, "meta": ch.meta.export_json_dict()}
+    for ch in chunker.chunk(doc)
+]
+print(f"生成 {len(chunks)} 个保留完整表格的结构化切片")</pre>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🧭 3 步选型决策树：别信 README 榜单，按你的文档决定</div>
+        <p style="margin-bottom:0;">
+          1）<strong>无显卡 / 办公格式杂（PPT+Word+PDF 都有）/ 企业商用怕法务卡壳</strong> → 无脑默认 <strong>Docling</strong>，一下午上线，总拥有成本最低。<br>
+          2）<strong>中文研报、扫描合同、复杂合并表格、学术公式为主，且手里有 8GB+ 显卡（或租云 GPU）</strong> → 选 <strong>MinerU2.5</strong>，效果差距肉眼可见。<br>
+          3）<strong>个人研究者或早期小团队，要批量处理几万页清晰英文 PDF 且有大显卡</strong> → 选 <strong>Marker</strong>（商用前务必核对 $2M 协议红线）。生产环境最高阶的玩法是做<strong>降级链</strong>：80% 简单文件走免费 CPU 管线，只把置信度低的 20% 难啃扫描件升级给 GPU 视觉模型。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="pdf-parser-bench" data-item-title="开源 PDF 解析神器硬核横评：Docling vs Marker vs MinerU">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 5: MICRO-BUSINESS 1 - YUANJI FRANCHISE LEDGER -->
+    <article class="article-sec" id="sec-yuanji">
+      <span class="sec-eyebrow">微观商业深度复盘 #1 · 餐饮加盟真相</span>
+      <h2>总部净利 14.1%、直营毛利却跌到 -10.1%：袁记云饺招股书撕开的餐饮加盟“两本账”</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">95.1%</div>
+          <div class="kpi-label">总部营收来自向加盟商卖馅料面皮（26.57 亿 / 27.95 亿）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">-10.1%</div>
+          <div class="kpi-label">2026 前 5 月袁记 23 家直营店食品销售毛利率（连亏 4 期）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">33 个月+</div>
+          <div class="kpi-label">券商测算 80㎡ 标准店回本周期（对比行业平均寿命 16.9 个月）</div>
+        </div>
+      </div>
+
+      <p>
+        很多手握几十万积蓄的普通人想做实体副业，第一反应往往是“加盟一个家喻户晓、街边排队、看着就稳的社区现包品牌”。2026 年 12 月 7 日，<strong>袁记食品（03364.HK）</strong>成为今年唯一成功在港交所敲钟的内地餐饮企业。但 36氪 / 铁骥ViewPoint 在 12 月 20 日逐行翻开它的招股书后，却抖出了一本让所有想加盟的普通人背脊发凉的<strong>“两本账”</strong>——<strong>总部是一台印钞机，门店却是另一回事。</strong>
+      </p>
+
+      <h3>一、反直觉第一刀：你以为加盟的是餐厅，总部做的其实是“冷冻食品工厂”</h3>
+      <p>
+        为什么 2026 年老乡鸡、巴奴、钱大妈排队递表全卡在门外，只有袁记一家顺利过关？核心不在饺子有多好吃，而在<strong>账本结构</strong>。传统餐饮靠收银台一笔笔收零钱，监管最难查流水真伪；而招股书白纸黑字写着：袁记 2025 年总营收 <strong>27.95 亿元</strong>中，<strong>26.57 亿元（占比 95.1%）</strong>来自于向全国 4,750 多家注册加盟商销售冷冻馅料、面皮和调味料，加盟服务费只有 1.32 亿元（4.7%）。每一笔都是公司对实名加盟商的 B2B 供货，有物流、有发票、有银行流水，三单咬合——审核官手里拿的压根不是餐厅财报，而是<strong>食品加工厂的出货单</strong>。
+      </p>
+      <p>
+        更直白的数据藏在袁记自己开的 <strong>23 家直营店</strong>里：招股书披露，2023 年至 2025 年，直营店食品销售毛利率分别为 <strong>-7.5%、-19.6%、-4.2%</strong>，到了 2026 年前 5 个月依然是 <strong>-10.1%</strong>——<strong>连续四个报告期全部处于零线以下！</strong>换句话说，连品牌总部自己下场开店卖饺子都是亏钱的，真正撑起总部 <strong>14.1% 经调整净利率</strong>的，是把馅料源源不断卖给 4,750 个下场承担房租、人工和外卖扣点的加盟商。
+      </p>
+
+      <h3>二、加盟商的单店真实账本：当回本周期超过行业平均寿命一倍</h3>
+      <p>
+        把招股书、官方招商手册和券商测算摊在同一张表上，普通人想入局的真实风险一目了然：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>核查科目</th>
+              <th>一手披露/测算数据</th>
+              <th>普通人必须看懂的潜台词</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>入场资金门槛</strong></td>
+              <td>启动资金 25–50 万 + <strong>50 万流动资金证明</strong>；加盟费按城市 1–8 万</td>
+              <td>绝不是“十几万就能干”的轻资产小生意，前期压款较重</td>
+            </tr>
+            <tr>
+              <td><strong>80㎡ 堂食前期投入</strong></td>
+              <td>装修 + 设备 + 首批货款约 <strong>30 万元（不含房租与押金）</strong></td>
+              <td>加上一二线押三付一房租，实际落地轻松冲上 40–50 万</td>
+            </tr>
+            <tr>
+              <td><strong>单店日均 GMV 趋势</strong></td>
+              <td>2023 年 <strong>5,394 元</strong> → 2025 年 <strong>4,688 元</strong> → 2026 前 5 月 <strong>4,627 元</strong></td>
+              <td>三年单店日销累计下滑约 <strong>14%</strong>，加密开店+竞争分流已现疲态</td>
+            </tr>
+            <tr>
+              <td><strong>回本周期 vs 存活寿命</strong></td>
+              <td>经济店约 <strong>20 个月</strong>，标准店 <strong>33 个月以上</strong>；2024 国内餐饮平均寿命仅 <strong>16.9 个月</strong></td>
+              <td>标准店回本时间是行业平均存活期的近 <strong>2 倍</strong>，容错率极低</td>
+            </tr>
+            <tr>
+              <td><strong>加盟商续约率</strong></td>
+              <td>2023 年 <strong>89.3%</strong> → 2026 前 5 月降至 <strong>84.4%</strong></td>
+              <td>近 <strong>1/6</strong> 到期加盟商选择离场，招股书直言受人工、外卖费率与配送费挤压</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三、同样是“卖货给加盟商”，为什么钱大妈折戟、周期红利也骗不了市场？</h3>
+      <p>
+        招股书里还藏着两个极有启发性的商业常识：第一，<strong>猪肉价格下行掩盖了真实赚钱难度</strong>。统计局数据显示，2025 年猪肉价格同比降 6.1%，2026 年前 8 个月同比跌幅扩大到 13.2%，直接把袁记总部毛利率从 2024 年的 23% 顶到了 28.4%，外加 2,580 万元理财与公允价值收益，账面利润暴增 164%——但资本市场一眼看穿了周期水分，只给了 7 倍多滚动市盈率（上市市值约 28 亿人民币，反而比一年前 B+ 轮 35 亿投后估值倒挂了 7 亿）。
+      </p>
+      <p>
+        第二，<strong>账本好查只是入场券，门店能不能转起来才是命门</strong>。同样九成以上收入靠向加盟商供货的钱大妈，三年开了 908 家店、却关了 916 家店，背着 15.79 亿元对赌赎回负债至今卡在门外。每一家关掉的店背后，都是一个把半辈子积蓄押进去、却没赚到周转的加盟商。
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🛡️ 普通人考察任何加盟项目前的 4 条保命排雷动作</div>
+        <p style="margin-bottom:0;">
+          1）<strong>必查“直营店盈亏”</strong>：如果总部自己都不敢开直营店，或者直营店毛利是负的，说明单店赚钱极难，总部赚的纯粹是卖原料和装修的差价。<br>
+          2）<strong>算清“回本周期 ÷ 行业寿命”</strong>：在 2026 年房租人工刚性、外卖扣点走高的环境下，凡是实际回本超过 18 个月的餐饮加盟店，一旦遇到周边新开两家竞品，大概率在回本前就被迫关门。<br>
+          3）<strong>别听招商经理吹“单店峰值”，去盯“续约率”和“日均流水同比”</strong>：蹲点 3 家开了 1 年以上的老加盟店（别看总部安排的样板店），直接数工作日午晚高峰出单号。<br>
+          4）<strong>把总部的“原料周期红利”和你的“经营利润”分开算</strong>：猪价跌了总部毛利涨 5 个点，但你的供货结算价未必同步降，算账必须按最差毛利和最高外卖占比倒推。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="yuanji-franchise-ledger" data-item-title="袁记云饺招股书撕开的餐饮加盟两本账">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 6: MICRO-BUSINESS 2 - HARD DISCOUNT SUPERMARKETS -->
+    <article class="article-sec" id="sec-harddiscount">
+      <span class="sec-eyebrow">微观商业深度复盘 #2 · 硬折扣社区零售</span>
+      <h2>“穷鬼超市”社区巷战：毛利压到 10%–20%，日销 13 万净利却只有 2%–3%，小店怎么活？</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">8% vs 42%</div>
+          <div class="kpi-label">中国硬折扣渗透率仅 8%（德国 42%、日本 31%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">13 万 / 天</div>
+          <div class="kpi-label">奥乐齐成熟单店日销（综合毛利约 20%，净利约 2%–3%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">&gt;90%</div>
+          <div class="kpi-label">奥乐齐自有品牌占比（对比国内改造商超普遍仅 40%–50%）</div>
+        </div>
+      </div>
+
+      <p>
+        如果你住在长三角或珠三角的成熟社区，2026 年底大概已经感受到了家门口的火药味：9.9 元的白牌精酿、十几块的烤鸡、比传统超市便宜两三成的日用品——<strong>“穷鬼超市”（硬折扣社区超市）正式从远程试水打成了贴身巷战。</strong>虎嗅 / 斑马消费在 2026 年 11 月 15 日的深度追踪里，把奥乐齐、超盒算NB、美团快乐猴、京东折扣超市以及传统商超改造派四路人马的底牌和单店账本全掀开了。
+      </p>
+      <p>
+        不管你是在社区开夫妻超市/生鲜店的小老板，还是想看懂线下消费为什么集体变抠的职场人，这场渗透率刚到 <strong>8%</strong>（德国 42%、日本 31%）的贴身肉搏，都藏着极硬核的商业规律。
+      </p>
+
+      <h3>一、四路玩家单店模型硬核对比：为什么只降价不重构供应链必死？</h3>
+      <p>
+        硬折扣行业听起来很简单——“三低一高”（低 SKU、低毛利、低费用、高周转）。但真正落到单店盈亏表上，四路玩家的成色天差地别：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>玩家派系</th>
+              <th>2026 年末规模与打法</th>
+              <th>SKU 与自有品牌占比</th>
+              <th>单店盈利与核心短板</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>奥乐齐（外资原生）</strong></td>
+              <td>在华 131 店冲 150+，2026 提速至年增 60 店，杀入合肥/芜湖</td>
+              <td>约 2,000 SKU；<strong>自有品牌 &gt;90%</strong>（9.9 元以下 600+ 款）</td>
+              <td>成熟店日销约 <strong>13 万</strong>，综合毛利 ~20%，扣总部费用净利约 <strong>2%–3%</strong>（全球成熟市场约 5%）</td>
+            </tr>
+            <tr>
+              <td><strong>超盒算NB（盒马系）</strong></td>
+              <td>年内新开 ~200 家，总数近 <strong>700 家</strong>，单城密集布点缩仓配半径</td>
+              <td>约 1,500 SKU；自有品牌 <strong>~60%</strong> + <strong>30%–40% 本地化特色货</strong></td>
+              <td>成熟单店水平已逼近奥乐齐，靠高密度开店压低冷链物流与生鲜损耗</td>
+            </tr>
+            <tr>
+              <td><strong>美团快乐猴（平台系）</strong></td>
+              <td>开业 14 个月破百家，覆盖 18 城，<strong>店仓一体</strong>接美团骑手</td>
+              <td>自有品牌“猴牌”约 <strong>50%</strong>（目标冲 80%）</td>
+              <td>单店账本并入平台即时零售大盘算账，线下到店+线上外卖双吃</td>
+            </tr>
+            <tr>
+              <td><strong>苏果/物美改造 &amp; 乐尔乐</strong></td>
+              <td>老店改平价店（1,000–2,300㎡）；乐尔乐靠加盟超 <strong>8,000 家</strong></td>
+              <td>改造店自有品牌仅 40%–50%；乐尔乐偏万级 SKU 标品分销</td>
+              <td>行业平均硬折扣毛利仅 <strong>10%–15%</strong>；采购体系未重构，缺自有品牌极易被价格战打穿</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、最反直觉的一笔账：日销 13 万的明星店，为什么扣完费只剩 2% 净利？</h3>
+      <p>
+        很多外行一听“单店日销 13 万元（年销近 4,700 万）”，第一反应是躺赚暴利。但联商网援引的行业测算泼了一盆冷水：国内硬折扣毛利率普遍被压在 <strong>10%–15%</strong>，哪怕是自有品牌做到 90% 以上的奥乐齐，综合毛利率也就 <strong>20% 左右</strong>；在全球成熟市场奥乐齐净利率能做到 5% 上下，到了中国因为生鲜占比更重（冷链+损耗高）以及同城价格战，扣除总部费用后<strong>净利率只剩约 2%</strong>。
+      </p>
+      <p>
+        这就是为什么中国硬折扣的真正开创者——前奥乐齐德国高管 2016 年在上海创办的<strong>比宜德</strong>，一路狂开超 200 家店，却在 2023 年底因资金链断裂轰然倒塌。<strong>在 2% 净利率的刀尖上跳舞，只要生鲜损耗率多出 2 个百分点，或者单城门店密度不够导致冷链物流贵了 1.5%，整家店瞬间从赚钱变流血。</strong>
+      </p>
+
+      <h3>三、真正救命的秘密武器：奥乐齐的“三层毛利结构”与超盒算的“本地化 30%”</h3>
+      <p>
+        既然单靠便宜会亏死，跑通模型的人到底靠什么活下来？奥乐齐中国 CEO 陈佳把门店生死拆成三步：<strong>愿不愿意进店（靠低价）→ 愿不愿意掏钱 → 愿不愿意复购（靠品质稳定）</strong>。落到货架上，是一套极其克制的<strong>三层毛利结构</strong>：
+      </p>
+      <ul>
+        <li><strong>底层引流层（低毛利/微利）</strong>：高频短保生鲜 + 9.9 元超值日用品，只负责把周边家庭每周拉进店 3 次，不指望它赚大钱。</li>
+        <li><strong>中层基本盘（稳毛利）</strong>：粮油调味、乳品、家庭日常消耗品，靠极简 SKU 把单品采购量打到极致，拿到比传统商超更低的出厂价。</li>
+        <li><strong>顶层利润层（高毛利）</strong>：<strong>3R 食品（即食/即热/即烹熟食、烘焙）与美妆个护</strong>，顺手放进菜篮子里的 19.9 元烤鸡和自有品牌个护，才是整家店真正贡献净利润的发动机。</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">💡 普通实体小店 / 创业者能直接抄走的 3 个生存动作</div>
+        <p style="margin-bottom:0;">
+          1）<strong>绝不和硬折扣巨头拼“标品绝对低价”</strong>：你进货量拼不过奥乐齐和盒马，拿可乐、大米、抽纸去打价格战等于自杀；把标品当成不亏本的便民配套，利润必须靠巨头顾不过来的品类赚。<br>
+          2）<strong>直接复用“三层毛利 + 30% 本地化”</strong>：哪怕你是 60 平米的社区小店，也可以用 3–5 款每日平价刚需品引流，把 30% 货架留给<strong>本地人认账的特色手工熟食、现制半成品或高毛利细分日杂</strong>——连拥有全国供应链的超盒算NB，都特意在各地留了 30%–40% 的本地化选品。<br>
+          3）<strong>把“损耗率”和“库存周转天数”贴在收银台后面每天盯</strong>：硬折扣已经把整个社区零售的毛利天花板拉低了，未来小店赚的不是“加价差”，而是<strong>少压货、少报废、高复购</strong>挤出来的现金流。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="hard-discount-war" data-item-title="硬折扣穷鬼超市社区巷战单店账本与小店突围">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- FEEDBACK SUMMARY -->
+    <section class="article-sec" id="sec-feedback">
+      <h2>我的阅读反馈记录（选填）</h2>
+      <div class="summary-box">
+        <div id="summaryContent">
+          <p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="copyFeedbackBtn">一键复制本期反馈</button>
+          <button type="button" class="btn-ghost" id="clearFeedbackBtn">清空本期记录</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="article-sec" id="sec-sources" style="border-bottom:none;">
+      <h2>一手参考来源</h2>
+      <ol class="source-list">
+        <li>Nimbalyst / Karl Wirth (2026-12-04): <a href="https://nimbalyst.com/blog/openai-codex-cli-guide/" target="_blank" rel="noopener">OpenAI Codex CLI: The Complete 2026 Guide (v0.174.0)</a></li>
+        <li>Majestic Labs / David Paluy (2026-07-19): <a href="https://majesticlabs.dev/blog/202607/codex-cli-configuration-guide" target="_blank" rel="noopener">Codex CLI config.toml Guide 2026</a></li>
+        <li>Addy Osmani (2026-01-01): <a href="https://addyosmani.com/blog/gemini-cli/" target="_blank" rel="noopener">Gemini CLI Tips and Tricks (29 Pro-Tips)</a></li>
+        <li>CODERCOPS / Anurag Verma (2026-09-01): <a href="https://blog.codercops.com/blog/spec-driven-development-guide-2026" target="_blank" rel="noopener">Spec-Driven Development in 2026: A Practical Guide</a></li>
+        <li>Aditya Mangal (2026-07-17): <a href="https://adityamangal98.medium.com/docling-vs-marker-vs-mineru-the-ultimate-open-source-pdf-parser-benchmark-2026-which-is-best-a36ecbb6c6b1" target="_blank" rel="noopener">Docling vs Marker vs MinerU: The Ultimate Open-Source PDF Parser Benchmark (2026)</a></li>
+        <li>36氪 / 铁骥ViewPoint (2026-12-20): <a href="https://m.36kr.com/p/4117495673673351" target="_blank" rel="noopener">袁记之后，餐饮公司按什么定价？（引自袁记食品 03364.HK 招股书）</a></li>
+        <li>虎嗅网 / 斑马消费 (2026-11-15): <a href="https://www.huxiu.com/article/4905767.html" target="_blank" rel="noopener">“穷鬼超市”，开启巷战</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'daily_digest_feedback_2026_12_31';
+      const widgets = Array.from(document.querySelectorAll('.fb-widget'));
+      const summaryContent = document.getElementById('summaryContent');
+      const copyBtn = document.getElementById('copyFeedbackBtn');
+      const clearBtn = document.getElementById('clearFeedbackBtn');
+      const tocFbCount = document.getElementById('tocFbCount');
+      const toastEl = document.getElementById('toast');
+      let state = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('复制失败，请手动选中复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = document.getElementById(targetId);
+          if (el) copyText(el.textContent.trim(), '已复制模板，直接粘贴使用即可');
+        });
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function renderWidget(widget) {
+        const id = widget.getAttribute('data-item-id');
+        const rec = state[id] || {};
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.classList.toggle('active-like', rec.vote === 'like');
+        dislikeBtn.classList.toggle('active-dislike', rec.vote === 'dislike');
+        noteBtn.classList.toggle('active-note', Boolean(rec.note && rec.note.trim()));
+        if (textarea.value !== (rec.note || '')) textarea.value = rec.note || '';
+        if (rec.note && rec.note.trim()) noteWrap.classList.add('open');
+      }
+
+      function getActiveRecords() {
+        return widgets
+          .map((w) => {
+            const id = w.getAttribute('data-item-id');
+            const title = w.getAttribute('data-item-title');
+            const rec = state[id] || {};
+            return { id, title, vote: rec.vote || '', note: (rec.note || '').trim() };
+          })
+          .filter((r) => r.vote || r.note);
+      }
+
+      function renderSummary() {
+        const records = getActiveRecords();
+        tocFbCount.textContent = String(records.length);
+        if (records.length === 0) {
+          summaryContent.innerHTML = '<p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>';
+          return;
+        }
+        const ul = document.createElement('ul');
+        ul.className = 'summary-list';
+        records.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'summary-row';
+          const parts = [];
+          if (rec.vote === 'like') parts.push('<span class="summary-pill pill-like">👍 多来点</span>');
+          if (rec.vote === 'dislike') parts.push('<span class="summary-pill pill-dislike">✕ 少推点</span>');
+          if (rec.note) parts.push('<span class="summary-pill pill-note">💭 想法</span>');
+          const strong = document.createElement('strong');
+          strong.textContent = rec.title;
+          li.innerHTML = parts.join('');
+          li.appendChild(strong);
+          if (rec.note) {
+            const noteDiv = document.createElement('div');
+            noteDiv.style.marginTop = '6px';
+            noteDiv.style.color = '#334155';
+            noteDiv.textContent = '「' + rec.note + '」';
+            li.appendChild(noteDiv);
+          }
+          ul.appendChild(li);
+        });
+        summaryContent.innerHTML = '';
+        summaryContent.appendChild(ul);
+      }
+
+      widgets.forEach((widget) => {
+        const id = widget.getAttribute('data-item-id');
+        const title = widget.getAttribute('data-item-title');
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'like' ? '' : 'like';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        dislikeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'dislike' ? '' : 'dislike';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        noteBtn.addEventListener('click', () => {
+          noteWrap.classList.toggle('open');
+          if (noteWrap.classList.contains('open')) textarea.focus();
+        });
+
+        textarea.addEventListener('input', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].note = textarea.value;
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const records = getActiveRecords();
+        if (records.length === 0) {
+          showToast('先点一个 👍 / ✕ 或写一句想法再复制');
+          return;
+        }
+        const lines = ['【2026-12-31 深度版简报反馈】'];
+        records.forEach((rec, idx) => {
+          const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+          let line = `${idx + 1}. [${tag}] ${rec.title}`;
+          if (rec.note) line += ` —— 我的想法：${rec.note}`;
+          lines.push(line);
+        });
+        copyText(lines.join('\n'), '已复制本期反馈，直接粘贴发给我即可');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state = {};
+        saveState();
+        widgets.forEach(renderWidget);
+        renderSummary();
+        showToast('已清空本期反馈记录');
+      });
+
+      state = loadState();
+      widgets.forEach(renderWidget);
+      renderSummary();
+    })();
+  </script>
+  <script src="../issues/manifest.js"></script>
+  <script src="../assets/site-nav.js"></script>
+</body>
+</html>

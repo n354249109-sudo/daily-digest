@@ -1,6 +1,28 @@
 // 自动维护的期数索引（最新一期放最前）
 window.DIGEST_MANIFEST = [
   {
+    "date": "2026-12-31",
+    "weekday": "周四",
+    "title": "Codex 双轴沙盒、Gemini CLI 免费批处理、开源 PDF 解析横评，及袁记加盟与“穷鬼超市”账本",
+    "summary": "6 篇全量一手深拆：Codex CLI v0.174.0 双轴沙盒与独立 Profile 配置模板、前 Google 工程总监亲授 Gemini CLI @锚定与 /restore 后悔药、规格驱动开发（SDD）防返工模板、Docling/Marker/MinerU 三大开源 PDF 转 Markdown 神器横评、袁记云饺总部净利 14.1% 与直营毛利 -10.1% 两本账，以及奥乐齐/超盒算NB/快乐猴社区硬折扣巷战单店模型。",
+    "readingTime": "25–30 分钟 · 深度版",
+    "tags": [
+      "Codex CLI",
+      "Gemini CLI",
+      "规格驱动",
+      "PDF解析横评",
+      "餐饮加盟账本",
+      "硬折扣超市"
+    ],
+    "highlights": [
+      "Codex CLI 双轴沙盒与 Gemini CLI 免费 1,000 次/天批处理：附安全基线、独立 Profile 与发票提表模板",
+      "Docling vs Marker vs MinerU 无滤镜横评：揭开开源协议红线与 RAG 不切碎表格的结构化分块代码",
+      "两本残酷线下账本：袁记标准店 33 个月回本 vs 16.9 个月平均寿命 + 硬折扣超市日销 13 万净利仅 2%–3%"
+    ],
+    "file": "issues/2026-12-31.html",
+    "storageKey": "daily_digest_feedback_2026_12_31"
+  },
+  {
     "date": "2026-12-30",
     "weekday": "周三",
     "title": "OpenAI 零手写代码“百行地图”法则、本地语音输入横评，及茶饮与烘焙单店生死账",
