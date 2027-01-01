@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-issue-date="2027-01-01">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2027-01-01 深度版：Codex MCP 瘦身、Gemini 升级 Skills、DuckDB 百万行横评，及自助麻将馆与五星酒店账本</title>
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F7F9FA;
+      --band: #F1F5F4;
+      --ink: #111827;
+      --ink2: #334155;
+      --mute: #64748B;
+      --hair: #E2E8F0;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-text: #115E59;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --neg: #B91C1C;
+      --neg-soft: #FEF2F2;
+      --pad-x: clamp(16px, 6vw, 80px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 96px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 calc(-1 * var(--pad-x)) 32px;
+      padding: 10px var(--pad-x);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar { display: none; }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .toc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 12px 0 28px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+
+    .guide-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .guide-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .guide-sub {
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
+
+    .article-sec {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--hair);
+      scroll-margin-top: 118px;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 17.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--ink2);
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--ink2);
+    }
+
+    li { margin-bottom: 8px; }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left: 4px solid #D97706;
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .callout-warn .callout-title { color: var(--warn-text); }
+
+    .prompt-box {
+      margin: 18px 0;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: #EFF6FF;
+      border-bottom: 1px solid #DBEAFE;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .copy-prompt-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #93C5FD;
+      background: #FFFFFF;
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .prompt-body {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      margin: 18px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 540px;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--ink2);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .kpi-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    .fb-widget {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--ink2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .fb-btn.active-like {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .fb-btn.active-dislike {
+      border-color: var(--neg);
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .fb-btn.active-note {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .fb-note-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .fb-note-wrap.open { display: block; }
+
+    .fb-textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .fb-textarea:focus { border-color: var(--accent); }
+
+    .summary-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-ghost {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--mute);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      font-size: 14px;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .pill-like { background: var(--accent-soft); color: var(--accent-text); }
+    .pill-dislike { background: var(--neg-soft); color: var(--neg); }
+    .pill-note { background: #EFF6FF; color: #1D4ED8; }
+
+    .empty-hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .source-list {
+      font-size: 13.5px;
+      color: var(--mute);
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site-nav.css">
+</head>
+<body>
+
+  <nav class="toc-bar" aria-label="快速目录">
+    <div class="toc-inner">
+      <a class="toc-link" href="#sec-codex-mcp">1. Codex MCP 避坑</a>
+      <a class="toc-link" href="#sec-gemini-skills">2. Gemini 升级 Skills</a>
+      <a class="toc-link" href="#sec-review-fatigue">3. AI 审阅防过载</a>
+      <a class="toc-link" href="#sec-duckdb">4. DuckDB 百万行横评</a>
+      <a class="toc-link" href="#sec-mahjong">5. 自助麻将馆账本</a>
+      <a class="toc-link" href="#sec-hotel">6. 五星酒店外卖账</a>
+      <a class="toc-link" href="#sec-feedback">我的反馈 <span class="toc-badge" id="tocFbCount">0</span></a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="kicker">每日破茧简报 · 2027 新年首刊 · 2027-01-01（周五）</div>
+      <h1>Codex MCP 上下文瘦身、Gemini Gems 正式升级 Skills、DuckDB 百万行本地横评，以及自助麻将馆与五星酒店外卖两本一线账本</h1>
+      <p class="lead">
+        2027 年第一期深度版（全文约 1 万字、6 篇全量一手深拆）：拆清为什么给 Codex 乱装 10 个 MCP 反而变蠢、手把手带你完成 Gemini Gems 到跨平台 <code>SKILL.md</code> 的迁移避坑、用 <code>REVIEW.md</code> 和三步审阅法化解“AI 产出比人读得快 10 倍”的审阅过载；深度横评 DuckDB / Polars / Pandas 三大本地数据引擎；最后翻开深圳与县城自助麻将馆“单月电费八九千”以及五星酒店被 20 元外卖逼出“两页免责协议”的两本服务业真实账本。
+      </p>
+      <div class="meta-strip">
+        <span>⏱ 建议阅读：25–30 分钟（支持按目录分篇读）</span>
+        <span>🧭 覆盖：北美 · 欧洲 · 中国一线工程与服务业信源</span>
+        <span>🚫 零软广 · 零宏观大词 · 零往期重复</span>
+      </div>
+    </header>
+
+    <section class="guide-grid" aria-label="本期导览">
+      <a class="guide-card" href="#sec-codex-mcp">
+        <div class="guide-tag">AI 实战 #1 · Codex MCP</div>
+        <div class="guide-title">别把 10 个 MCP 全塞进 Codex：3–6 个黄金工具栈与上下文瘦身法</div>
+        <div class="guide-sub">避开 Filesystem 冗余、Figma 35 万 token 爆窗与高危漏洞 CVE-2026-27825</div>
+      </a>
+      <a class="guide-card" href="#sec-gemini-skills">
+        <div class="guide-tag">AI 实战 #2 · Gemini Skills</div>
+        <div class="guide-title">Gemini Gems 退场升级为 Skills：跨平台 SKILL.md 导入与迁移暗雷</div>
+        <div class="guide-sub">100MB 附件裁剪规则、Canvas/Deep Research 暂不兼容提醒与业务模板</div>
+      </a>
+      <a class="guide-card" href="#sec-review-fatigue">
+        <div class="guide-tag">AI 实战 #3 · 审阅防过载</div>
+        <div class="guide-title">AI 写得比你审得快 10 倍？9 条防烧脑法则与 REVIEW.md 风险分级模板</div>
+        <div class="guide-sub">警惕“AI 自己写的测试替自己的 Bug 背书”，附范围→静默失败→逻辑审阅序</div>
+      </a>
+      <a class="guide-card" href="#sec-duckdb">
+        <div class="guide-tag">工具深拆 · 本地数据分析</div>
+        <div class="guide-title">百万行表格告别卡死：DuckDB vs Polars vs Pandas 2026 笔记本实测</div>
+        <div class="guide-sub">16GB Mac 跑 6,000 万行数据从 120 秒降到 9 秒，附零拷贝 SQL 落地脚本</div>
+      </a>
+      <a class="guide-card" href="#sec-mahjong">
+        <div class="guide-tag">微观商业 #1 · 无人副业</div>
+        <div class="guide-title">“月入两三万的副业”？深圳与县城自助麻将馆的真实退场账本</div>
+        <div class="guide-sub">平台+品牌先抽 12%、空调电费单月干到八九千，看清低门槛副业的残酷周期</div>
+      </a>
+      <a class="guide-card" href="#sec-hotel">
+        <div class="guide-tag">微观商业 #2 · 高端服务业</div>
+        <div class="guide-title">一份 20 元外卖把 1,500 元五星酒店折腾麻了：餐饮交叉补贴模型的坍塌</div>
+        <div class="guide-sub">从两页双语免责协议到沈阳万豪 12 元盖饭，看传统高星服务边界如何重构</div>
+      </a>
+    </section>
+
+    <!-- SECTION 1: CODEX MCP SERVERS -->
+    <article class="article-sec" id="sec-codex-mcp">
+      <span class="sec-eyebrow">AI 实战深拆 #1 · CODEX MCP 工具治理</span>
+      <h2>别把 10 个 MCP 全塞进 Codex：3–6 个“黄金工具栈”、<code>enabled_tools</code> 裁剪与安全红线</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">3–6 个</div>
+          <div class="kpi-label">实测最佳 MCP 连接数量（超过 10 个工具选错率明显上升）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">351,000</div>
+          <div class="kpi-label">Figma MCP 单次设计上下文返回最高可达的 Token 惊人体积</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">CVSS 9.1</div>
+          <div class="kpi-label">社区版 Atlassian MCP 曝出的远程代码执行高危漏洞 CVE-2026-27825</div>
+        </div>
+      </div>
+
+      <p>
+        很多刚给 <strong>OpenAI Codex</strong> 接上 MCP（Model Context Protocol）的用户，都会陷入一种“集邮式快感”：照着网上的“必装 10 大 MCP 榜单”，一口气把 Filesystem、GitHub、Sequential Thinking、Exa、Brave、Tavily、Figma、Postgres 全装进 <code>~/.codex/config.toml</code>。结果用了一周发现：<strong>Codex 不仅变慢了、额度烧得飞快，还经常在简单任务里调用错工具，甚至反复卡死。</strong>
+      </p>
+      <p>
+        综合 Nimbalyst（2026-09-15）和 Bright Data（2026-12-22）对 Codex 生态主流 MCP 的实测与排雷，今天我们把 MCP 的底层上下文税、最容易装错的“三大冗余/高危坑”以及一套开箱即用的精简配置模板彻底讲透。
+      </p>
+
+      <h3>一、底层机制：为什么多装 5 个不常用的 MCP，会让 Codex 每一轮都变蠢？</h3>
+      <p>
+        很多人误以为 MCP 只是“装在硬盘上的插件，不用就不占资源”。真相恰恰相反：<strong>你配置的每一个 MCP Server，它暴露的所有工具名称、参数定义和说明文本，都会在每一轮对话启动时被全量塞进模型的上下文里。</strong>
+      </p>
+      <p>
+        而且不同 MCP 的“上下文税”极不均衡：比如 <strong>Context7</strong>（按版本查最新开源库文档，专治 AI 编造过期 API）只暴露 <strong>2 个工具</strong>，上下文极轻；但官方 <strong>GitHub MCP</strong> 一口气暴露了几十个覆盖 Issue、PR、Actions、代码搜索的工具，哪怕你平时只用它看 PR，它每轮都在吃你的 Token 预算并分散注意力。更极端的是 <strong>Figma MCP</strong>——官方文档记录到单次设计上下文响应就能超过 <strong>351,000 tokens</strong>，如果不配 <code>output_token_limit</code>，一次调用就能把整个对话窗直接撑爆。
+      </p>
+      <p>
+        另一个高频踩坑是<strong>功能重叠与安全盲区</strong>：
+      </p>
+      <ul>
+        <li><strong>Filesystem MCP 纯属多余</strong>：Codex 自身已经内置了受沙盒和审批策略严格保护的文件读写与命令工具，硬装 Filesystem MCP 既占工具槽位又绕开原生边界。</li>
+        <li><strong>搜索类 MCP 只装一个</strong>：同时装 Exa + Brave + Tavily，是导致 Codex 反复纠结、挑错搜索工具的头号元凶。</li>
+        <li><strong>绝不盲装非官方社区 MCP</strong>：Bright Data 在 12 月底的排雷中特别点名了社区版 Atlassian MCP 存在 <strong>CVE-2026-27825</strong>（任意文件写入导致远程代码执行，危急度 9.1 分）与 SSRF 漏洞，要接必须用厂商官方托管的 OAuth 端点（如 GitHub、Sentry、Linear 官方远程服务）。</li>
+      </ul>
+
+      <h3>二、可直接照抄的 Codex MCP 精简配置（含工具裁剪与只读锁）</h3>
+      <p>
+        Codex 的 CLI、IDE 插件和桌面端共享同一份 <code>~/.codex/config.toml</code>（一行 TOML 写错三个端一起挂，建议优先用 <code>codex mcp add</code> 命令写入，再用 <code>/mcp</code> 确认生效）。下面这份模板只保留最高性价比组合，并用 <code>enabled_tools</code> 把巨型工具集砍瘦：
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：Codex 精简 MCP 黄金起步包（含 enabled_tools 裁剪与数据库只读锁）</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-codex-mcp">复制配置</button>
+        </div>
+        <pre class="prompt-body" id="prompt-codex-mcp"># 1) 命令行一键添加最高性价比 3 件套（OAuth 登录不落明文密钥）
+codex mcp add github --url https://api.githubcopilot.com/mcp
+codex mcp login github
+
+codex mcp add context7 -- npx -y @upstash/context7-mcp
+codex mcp add playwright -- npx @playwright/mcp@latest
+
+# 2) 在 ~/.codex/config.toml 中裁剪 GitHub 工具集，防止上下文膨胀
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp"
+# 只暴露你真正在用的几个工具，隐藏其余几十个冷门工具
+enabled_tools = [
+  "get_issue",
+  "list_issues",
+  "get_pull_request",
+  "create_pull_request",
+  "get_pull_request_comments"
+]
+startup_timeout_sec = 20
+
+# 3) 若接入数据库，强制使用只读账号（绝不给写权限 DSN）
+# codex mcp add postgres -- npx -y @modelcontextprotocol/server-postgres postgresql://readonly@localhost/mydb
+
+# 4) 进阶反杀玩法：把 Codex 自己变成 MCP 供其他 Agent 调用
+# codex mcp-server</pre>
+      </div>
+
+      <h3>三、改前 vs 改后效果对比</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>改前（照榜单一口气装 10 个 MCP）</th>
+              <th>改后（3–6 个核心栈 + enabled_tools 裁剪）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>工具调用准确率</strong></td>
+              <td>搜索/文件工具互相打架，频繁调错接口或漏看版本文档</td>
+              <td>每个场景唯一入口（查库用 Context7、验页面用 Playwright 无障碍树）</td>
+            </tr>
+            <tr>
+              <td><strong>Token 与速度</strong></td>
+              <td>几十个工具定义每轮白烧预算，Figma 等大响应直接顶爆窗口</td>
+              <td>只暴露必需工具，响应提速，周额度明显更耐烧</td>
+            </tr>
+            <tr>
+              <td><strong>安全爆炸半径</strong></td>
+              <td>配置文件里塞明文 Token + 数据库给读写权限，一次误操作酿大祸</td>
+              <td>优先官方 OAuth / 环境变量传参 + 数据库只读 DSN，风险彻底封口</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 边界提醒：什么时候别装 Sequential Thinking？</div>
+        <p style="margin-bottom:0;">
+          很多早期教程把 Sequential Thinking 列为“必装”，但 Nimbalyst 实测指出：2026 年的 GPT-6.2 系列模型本身已经内置可调推理深度的分步规划能力，给它外挂 Sequential Thinking 的边际收益极小。另外，记住一条极简卫生习惯：<strong>每个月底跑一次 <code>codex mcp list</code>，过去 30 天一次都没调过的 MCP 直接删掉</strong>，工具越少，Agent 越准。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="codex-mcp-stack" data-item-title="Codex MCP 3-6个黄金工具栈、enabled_tools裁剪与安全红线">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 2: GEMINI GEMS TO SKILLS -->
+    <article class="article-sec" id="sec-gemini-skills">
+      <span class="sec-eyebrow">AI 实战深拆 #2 · GEMINI 生态重磅升级</span>
+      <h2>Gemini Gems 正式退场升级为 Skills：<code>SKILL.md</code> 跨平台导入、100MB 知识库与迁移避坑</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">100 MB</div>
+          <div class="kpi-label">单个 Skill 附件总容量上限（超限自动从最大文件开始丢弃）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">100 个</div>
+          <div class="kpi-label">可同时保持激活状态的 Skill 数量上限（免费个人号 18+ 可用）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">SKILL.md</div>
+          <div class="kpi-label">支持直接上传跨平台标准技能文件，告别重复造轮子</div>
+        </div>
+      </div>
+
+      <p>
+        如果你平时在用个人 Google 账号的 Gemini，最近打开左侧栏可能会愣一下：<strong>熟悉的 Gem Manager（自定义助手 Gems）不见了！</strong>根据 Google 官方变更公告及 AI Toolbox 在 2026 年 12 月 25 日的最新实测验证，Google 已在 2026 年 11 月 17 日把个人账号（18+）的 Gems 转为只读，并于 <strong>12 月 17 日至 25 日正式下线 Gems，全面升级为全新的「Skills」体系</strong>（企业/教育 Workspace 账号的 Gems 会保留至至少 2027 年 3 月 / 6 月）。
+      </p>
+      <p>
+        这绝不是简单的改名。这次升级把 Gemini 从“必须切进独立小窗口才能用自定义助手”，变成了<strong>“在任何普通对话里输入 <code>/</code>（逐步切换为 <code>@</code>）就能随时召唤、甚至让 Gemini 根据意图自动触发的模块化能力包”</strong>，但迁移过程中也藏着三个极易踩爆的坑。
+      </p>
+
+      <h3>一、Gems vs Skills 底层机制变化与 3 大迁移暗雷</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>核心维度</th>
+              <th>旧版 Gems（2026-11-17 前）</th>
+              <th>新版 Skills（2027 当前生效）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>入口与触发方式</strong></td>
+              <td>必须先点进 Gem 管理器，再开专属窗口</td>
+              <td>侧边栏 <strong>Customize → Skills</strong>；任意对话敲 <code>/</code>（或 <code>@</code>）召唤，也可自动触发</td>
+            </tr>
+            <tr>
+              <td><strong>跨平台迁移能力</strong></td>
+              <td>封闭格式，只能手工复制粘贴</td>
+              <td><strong>原生支持上传 <code>SKILL.md</code> 或含该文件的 zip 包</strong>，可复用其他平台技能</td>
+            </tr>
+            <tr>
+              <td><strong>知识库附件规则</strong></td>
+              <td>单次绑定，格式较宽</td>
+              <td>总计 <strong>100 MB</strong>（支持 docx/pdf/xlsx/pptx/图片/md/txt）；<strong>不支持 .doc/.xls/.ppt、音视频、zip 和 GitHub 文件</strong></td>
+            </tr>
+            <tr>
+              <td><strong>最大短板（必看）</strong></td>
+              <td>可绑定 Canvas、Deep Research 等默认工具；有专属历史记录页</td>
+              <td><strong>Canvas、Deep Research、生视频/音乐等多数默认工具暂不兼容 Skills</strong>；取消了按 Skill 归类的历史聊天页</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>三个立刻要检查的坑：</strong>第一，老 Gem 自动转换过来的 Skill 默认标着 <code>Needs review</code>，且原附件超过 100 MB 时系统会<strong>自动从体积最大的文件开始静默删除</strong>，旧版 <code>.doc/.xls/.ppt</code> 也会直接丢失，务必第一时间打开 Customize → Skills 逐一核对并点击保存；第二，个人版 Gemini App 与 Workspace 应用之间的 Skills 目前<strong>不同步</strong>；第三，因为去掉了“按 Gem 聚合的历史对话列表”，高频用 Skill 产出的结果容易淹没在长聊天流里，建议在 Skill 指令末尾强制要求输出带固定前缀的标题（如 <code>[项目周报]</code>），方便搜索回捞。
+      </p>
+
+      <h3>二、一份真正好用的 <code>SKILL.md</code> 怎么写？（附可直接上传的业务模板）</h3>
+      <p>
+        新版 Skills 最值得夸的设计是 <strong>Description（触发描述）与 Instructions（执行指令）分离</strong>：Gemini 会读你的 Description 来判断“什么时候该自动启用这个技能”，因此 Description 必须写清<strong>触发场景</strong>，而不是泛泛夸它多厉害；同时遵循“五段式边界法”（角色 + 任务 + 背景约束 + 输出格式 + 防幻觉核查）。下面这份 <code>SKILL.md</code> 你可以直接保存成文件，上传到 Gemini 的 Skills 标签页（同时也能在 Codex / Claude 生态复用）：
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制保存为 SKILL.md：高管/大客户会议纪要防幻觉提炼技能</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-gemini-skill">复制 SKILL.md</button>
+        </div>
+        <pre class="prompt-body" id="prompt-gemini-skill">---
+name: meeting-decision-extractor
+description: 当用户粘贴零散会议速记、语音转写稿或客户沟通纪要，需要整理成可发给团队或客户的项目推进单时使用。
+---
+# 执行指令
+你是严谨的运营项目经理。请严格依据用户提供的原始记录，整理一份内部/客户推进简报：
+
+1. **开头 3 条核心结论**（每条不超过 40 字，直奔拍板结果）。
+2. 按以下 4 个固定板块输出：
+   - **已拍板决策（Decisions）**
+   - **待确认问题（Open Questions）**
+   - **潜在风险（Risks）**
+   - **下一步行动（Next Actions）**：仅在原记录明确提到负责人时才写负责人，否则标注「[待认领]」；日期必须与原文一字不差。
+3. **防幻觉红线**：
+   - 严禁脑补原文未提及的数据、承诺或排期。
+   - 任何表述模糊、前后矛盾的条目，一律归入「待确认问题」，并附上原话摘录。
+   - 严禁使用“赋能、抓手、闭环、生态”等空洞大词。</pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 边界提醒：什么时候暂时别把工作流塞进 Skill？</div>
+        <p style="margin-bottom:0;">
+          如果你的高频任务强依赖 <strong>Deep Research（多步联网深研）</strong> 或 <strong>Canvas（实时协同改长文/跑网页）</strong>，当前阶段别指望 Skill 自动拉起这些工具——实测显示目前多数默认工具尚未打通 Skills，你仍需在普通对话里手动点开 <code>+</code> 菜单勾选 Canvas 或 Deep Research，再把核心提示词贴进去。另外，如果某个 Skill 只是偶尔用一次，记得点 More → Deactivate，避免它在不相关对话里被 Gemini 自动误触发。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="gemini-gems-to-skills" data-item-title="Gemini Gems升级Skills：SKILL.md跨平台导入与迁移避坑">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 3: REVIEWING AI OUTPUT WITHOUT BURNING OUT -->
+    <article class="article-sec" id="sec-review-fatigue">
+      <span class="sec-eyebrow">AI 实战深拆 #3 · 审阅防过载</span>
+      <h2>AI 写得比你审得快 10 倍怎么办？9 条防烧脑法则与 <code>REVIEW.md</code> 风险分级模板</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">仅 +5%</div>
+          <div class="kpi-label">HN 算账：若写代码仅占 10% 时间，生成速度翻倍整体只快 5%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">3 步序</div>
+          <div class="kpi-label">最高效审阅顺序：先查范围 → 再查静默失败 → 最后看逻辑</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">最多 5 条</div>
+          <div class="kpi-label">在 REVIEW.md 里限制 AI 初审最多挑 5 个细节毛病，防噪音淹没</div>
+        </div>
+      </div>
+
+      <p>
+        2026 年在 Hacker News 和工程圈引发 300+ 条共鸣长讨论的最大痛点，不再是“AI 写不出来”，而是<strong>“审阅过载（Review Fatigue）”</strong>：Agent 10 分钟就能吐出需要人类仔细读 1 小时的代码改动或长篇方案，如果你同时开 3 个并发窗口，待审队列瞬间积压成山。人的本能反应是什么？<strong>扫一眼、看它“测试全绿”或“排版挺漂亮”，随手点个“通过”（橡皮图章）</strong>——结果真正的逻辑错位、权限漏口、越界修改全在上线或发给客户后集中爆雷。
+      </p>
+      <p>
+        Nimbalyst 在 2026 年 12 月 5 日发布的《不烧脑审阅 AI 产出的 9 条实战法则》把这笔人类注意力账算得极透，其中不仅包含代码审阅，对业务岗审阅 AI 写的万字方案、合同和表格同样直击要害。
+      </p>
+
+      <h3>一、最阴险的陷阱：“测试全绿”为什么反而可能是最大骗局？</h3>
+      <p>
+        在 2026 年 10 月 Ars Technica 那场 300+ 评论的 HN 讨论里，一位资深工程师吐露了一个让人头皮发麻的一线事故共性：<strong>今年他们复盘的几乎每一次严重线上故障，背后都有同一条推手——“AI 自己生成的测试用例，正好把有 Bug 的错误行为断言成了‘正确’”。</strong>换句话说，AI 既当运动员又当裁判，测试跑绿了只证明代码和它自己编的错误假设自洽，压根不代表符合真实业务！
+      </p>
+      <p>
+        另一个被反复验证的数学现实是：<strong>人类审阅速度并没有随着 AI 生成速度一起翻倍。</strong>如果你同时并发 5 个 Agent 窗口，每一个跑完的窗口都是你欠下的一笔“审阅债”。欠债一多，质量必然崩盘。
+      </p>
+
+      <h3>二、把审阅负担砍掉 70% 的 4 个核心实操动作</h3>
+      <ol>
+        <li><strong>按“审阅产能”反向封顶并发数，一件事一个干净会话</strong>：你能认真审完几个，就最多开几个窗口；队列没清完，绝不启动新任务。如果一个改动你无法用一句话说清，说明派的活太大，必须拆小。</li>
+        <li><strong>严格按「范围 → 静默失败 → 逻辑」三步读 Diff</strong>：别一上来就逐行死磕细节。第一步先看<strong>改动文件清单</strong>（有没有顺手碰了不该改的文件？本来该改 3 个文件结果动了 20 个，直接打回）；第二步专盯<strong>静默失败</strong>（被删掉的校验、被吞掉的报错、被改动的配置或免责条款）；前两步过关了，第三步再细看核心逻辑。</li>
+        <li><strong>“红绿测试法”+ 必读断言</strong>：要求 AI 先写一个当前必然失败的红灯测试，你确认测试条件没写歪，再让它写代码把红灯变绿。绝不让 AI 写完代码后再补测试凑数。</li>
+        <li><strong>按风险分级配给注意力，用 <code>REVIEW.md</code> 让 AI 先过第一遍粗筛</strong>：Claude Code 2.1.334（2026-12-01）与 GitHub 托管审阅已原生支持目录级 <code>REVIEW.md</code>（你在高危目录如 <code>services/billing/</code> 单独放一份更严的规则），把格式和常规低级错交给 AI 初审，人只逐行精读高危区（鉴权、支付、删改数据、对外承诺与核心数字）。</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：高信噪比 REVIEW.md 模板（代码与业务方案双栖可用）</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-review-md">复制 REVIEW.md</button>
+        </div>
+        <pre class="prompt-body" id="prompt-review-md"># AI 初审指令（REVIEW.md）
+每次初审最多报告 5 条真正影响结果的问题；禁止为了显得认真而硬凑无关痛痒的修辞建议。
+
+## 必查高危项（发现即标红拦截）
+1. **越界改动**：是否修改了本次任务目标之外的文件、配置或历史结论。
+2. **静默降级**：是否删除了原有校验、异常捕获、免责限制或边界条件。
+3. **数据/权限红线**：涉及金额计算、权限隔离、数据覆盖/删除、对外报价承诺的改动，必须逐行核对并列出依据。
+4. **自证陷阱**：测试断言或核对标准是否只是复述了刚写的错误逻辑，而非对照原始需求。
+
+## 明确忽略（不要汇报噪音）
+- 已有自动工具处理的缩进、标点或排版微调。
+- 仅用于展示的纯静态示例或生成目录。</pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 边界提醒：什么时候别偷懒跳过人工精读？</div>
+        <p style="margin-bottom:0;">
+          记住风险分级表：<strong>低风险区（文案润色、页面配色微调、内部一次性小脚本）</strong>可以扫一眼就过；但凡碰到<strong>高风险区（身份鉴权、资金结算、数据库迁移、批量删改文件、对外发出的报价/合同）</strong>，AI 初审永远只能当“第二双眼睛”，不能替代你逐行精读。而且审阅要趁热——隔一天再审，你连当初为什么派这个活都忘了，重建上下文的痛苦比自己重写还大。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="ai-review-fatigue" data-item-title="AI 审阅防过载 9 法则与 REVIEW.md 风险分级模板">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 4: TOOL DISCOVERY - DUCKDB VS POLARS VS PANDAS -->
+    <article class="article-sec" id="sec-duckdb">
+      <span class="sec-eyebrow">AI 工具新发现与硬核横评 · 本地数据分析神器</span>
+      <h2>百万行 CSV/Excel 彻底告别卡死：DuckDB vs Polars vs Pandas 2026 笔记本实测与零拷贝工作流</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">4.4s vs 95s</div>
+          <div class="kpi-label">6,000 万行分组聚合：DuckDB 比 Pandas 快 21 倍（16GB M3 Mac）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">1.4GB vs 8.5GB</div>
+          <div class="kpi-label">同一任务峰值内存：DuckDB 仅占 1.4GB，彻底告别 OOM 崩溃</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">$0 / 零服务器</div>
+          <div class="kpi-label">MIT 开源，一行 pip install duckdb 直接在本地跑 1TB 级分析</div>
+        </div>
+      </div>
+
+      <p>
+        无论是运营拉取一年的订单明细、财务核对几十万行流水，还是数据分析师处理几 GB 的埋点日志，只要超过 50 万行，Excel 就会直接卡死，传统 Python 里的 Pandas 在 16GB 笔记本上也动辄飙到 12GB 内存直接崩溃（OOM）。
+      </p>
+      <p>
+        PipeCode 在 2026 年 6 月 14 日于一台普通 <strong>16GB 内存、8 核 M3 MacBook Pro</strong> 上，用 10GB TPC-H 标准数据集（主表 <code>lineitem</code> 6,000 万行、<code>orders</code> 1,500 万行）对三大本地引擎——<strong>DuckDB（0.10+）</strong>、<strong>Polars（1.5）</strong> 与 <strong>Pandas（2.2）</strong>——做了一次极干净的同机横评。看完实测数字你会发现：<strong>对普通人和业务岗来说，2026 年最被低估的效率核武器，就是“本地 DuckDB + 让 AI 帮你写 SQL”。</strong>
+      </p>
+
+      <h3>一、为什么 DuckDB 被称为“分析界的 SQLite”？</h3>
+      <p>
+        不需要装 MySQL、不需要买云数仓、不需要折腾 Docker。<code>pip install duckdb</code>（或直接下载几十 MB 的单文件 CLI）装完就能用，且完全离线、数据 100% 留在你本机硬盘，极其适合敏感商业数据。它的快来自三个底层设计：<strong>列式向量化引擎</strong>（每次批处理 2,048 行吃满 CPU 缓存）、<strong>自动下推过滤</strong>（50 列表你只查 3 列，剩下 47 列连硬盘都不读）以及<strong>原生磁盘溢出（Out-of-Core Spill）</strong>——就算数据比你电脑内存大 5 倍，它也能自动借用硬盘缓冲算完，不会像 Pandas 一样直接炸掉进程。
+      </p>
+      <p>
+        更逆天的是它的<strong>“跨格式一锅炖”能力</strong>：你可以在同一条 SQL 里，直接把本地一个 Parquet 日志文件、一张刚导出的 CSV 客户表、再加上内存里的一个 DataFrame 直接 <code>JOIN</code> 在一起算完！
+      </p>
+
+      <h3>二、16GB 笔记本同机实测硬核对比表（6,000 万行级别）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>实测场景 / 维度</th>
+              <th>DuckDB（嵌入式列式 SQL）</th>
+              <th>Polars（Rust + 惰性执行）</th>
+              <th>Pandas 2.2（传统急切模式）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>6,000 万行分组聚合</strong></td>
+              <td><strong>4.4 秒 / 1.4 GB 内存</strong>（8 核跑满）</td>
+              <td>5.2 秒 / 1.6 GB 内存（8 核）</td>
+              <td>95 秒 / 8.5 GB 内存（单核）</td>
+            </tr>
+            <tr>
+              <td><strong>6,000 万 ⋈ 1,500 万大表关联</strong></td>
+              <td><strong>9.0 秒 / 2.8 GB 内存</strong></td>
+              <td>12 秒 / 3.1 GB 内存</td>
+              <td>120 秒 / <strong>12 GB（濒临 OOM 崩盘）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>6,000 万行窗口函数排名</strong></td>
+              <td><strong>7.5 秒 / 2.0 GB 内存</strong></td>
+              <td>14 秒 / 2.4 GB 内存</td>
+              <td>200 秒 / 10 GB 内存</td>
+            </tr>
+            <tr>
+              <td><strong>上手门槛与 AI 配合度</strong></td>
+              <td><strong>极低</strong>：标准 ANSI SQL，几乎所有大模型写 SQL 准确率都最高</td>
+              <td>中等：需学 <code>pl.col()</code> 表达链，编译期即可查出列名拼写错误</td>
+              <td>生态最老牌：画图（matplotlib）和机器学习（sklearn）原生直连</td>
+            </tr>
+            <tr>
+              <td><strong>社区真实吐槽与踩坑点</strong></td>
+              <td>SQL 字符串要等到运行才报错；高基数分组（如按 10 亿用户聚合）仍会频繁落盘变慢</td>
+              <td>时间序列 <code>group_by_dynamic</code> 语法比 Pandas 繁琐；老旧 ML 库需多转一步</td>
+              <td><strong>“NaN 税”暗坑</strong>：整数列只要混进一个空值就静默转 <code>float64</code>，19 位客户/订单 ID 会丢精度！</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三、普通人/业务岗的 3 分钟落地工作流（附零拷贝组合脚本）</h3>
+      <p>
+        三者其实不是你死我活，而是通过 <strong>Apache Arrow 零拷贝内存</strong>无缝接力：用 <strong>DuckDB</strong> 在几秒内把几个 GB 的原始大表清洗、关联、聚合成几百行汇总表，再零拷贝转给 <strong>Pandas</strong> 画图或导出清爽的 Excel 报表。不会写 SQL？把 CSV 的前 3 行表头粘给 Gemini / Codex，让它直接生成 DuckDB SQL 粘贴运行即可：
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📋 可直接复制：DuckDB 本地秒算超大 CSV/多表关联并零拷贝出图脚本</span>
+          <button type="button" class="copy-prompt-btn" data-copy-target="prompt-duckdb-flow">复制代码</button>
+        </div>
+        <pre class="prompt-body" id="prompt-duckdb-flow"># pip install duckdb pandas openpyxl
+import duckdb
+
+# 1) 直接跨文件 SQL：把整个文件夹的月度订单 CSV + 门店维表一锅炖，不爆内存
+summary_df = duckdb.sql("""
+    SELECT
+        s.city,
+        strftime(o.order_date, '%Y-%m') AS month,
+        COUNT(DISTINCT o.order_id) AS order_cnt,
+        ROUND(SUM(o.gmv), 2) AS total_gmv,
+        ROUND(SUM(o.gmv) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS aov
+    FROM read_csv_auto('./raw_orders_*.csv') AS o
+    LEFT JOIN read_csv_auto('./stores.csv') AS s
+        ON o.store_id = s.store_id
+    WHERE o.status = 'completed'
+    GROUP BY s.city, month
+    ORDER BY month DESC, total_gmv DESC
+""").df()  # 聚合后的小表零拷贝交给 Pandas 导出或画图
+
+print(summary_df.head(10))
+summary_df.to_excel("monthly_city_report.xlsx", index=False)</pre>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🧭 60 秒选型口诀：什么时候根本不用折腾 DuckDB？</div>
+        <p style="margin-bottom:0;">
+          1）<strong>数据小于 1GB、且要接画图/时间序列重采样/机器学习</strong> → 直接留守 <strong>Pandas</strong>（记得开 <code>pd.options.future.infer_string = True</code> 并用 <code>Int64[pyarrow]</code> 避开大整数丢精度坑），0.2 秒和 0.3 秒体感没区别。<br>
+          2）<strong>需要写进自动化批处理脚本、追求类型安全和多线程流式 ETL</strong> → 选 <strong>Polars（lazy + streaming）</strong>。<br>
+          3）<strong>临时查超大 CSV/Parquet、多格式跨表关联、或业务岗靠 AI 写 SQL 出报表</strong> → 无脑上 <strong>DuckDB</strong>，几分钟就能把半小时的折腾变成 5 秒。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="duckdb-polars-pandas" data-item-title="DuckDB vs Polars vs Pandas 2026 本地百万行实测横评">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 5: MICRO-BUSINESS 1 - SELF-SERVICE MAHJONG PARLORS -->
+    <article class="article-sec" id="sec-mahjong">
+      <span class="sec-eyebrow">微观商业深度复盘 #1 · “轻资产无人副业”真相</span>
+      <h2>“月入两三万的副业”？深圳与县城自助麻将馆真实账本：平台+品牌抽走 12%，电费单月干到八九千</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">2.1 万+家</div>
+          <div class="kpi-label">头部三家自助棋牌品牌全国签约店（“四个朋友”占 1.4 万+）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">12% 抽成</div>
+          <div class="kpi-label">美团/抖音团购抽 7% + 加盟品牌抽流水 5%，九成流水逃不掉</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">8,000–9,000 元</div>
+          <div class="kpi-label">深圳横岗店旺季单月商业电费（月租 1 万，4 万流水几乎白干）</div>
+        </div>
+      </div>
+
+      <p>
+        这两年社交媒体上最能戳中打工人的“睡后收入”故事之一，就是<strong>24 小时自助棋牌室 / 自助台球厅</strong>：不用守店、扫码开门、人工几乎为零，招商广告动辄打包票“投入十几二十万、月入两三万、一年回本”。但虎嗅 / 深圳微时光在 2026 年 12 月 21 日深度走访了深圳和粤西、揭阳县城的多位一线店主后，摊开了一份令人清醒的真实退场账本：<strong>这门生意根本不是“躺赚副业”，而是低门槛供给过剩 + 商业电费暗雷 + 平台抽成的三重绞肉机。</strong>
+      </p>
+
+      <h3>一、扩张有多疯狂？没有区域保护，500 米内扎堆开出 5 家店</h3>
+      <p>
+        看一组惊人的供给膨胀速度：头部品牌“四个朋友”在 2024 年 8 月突破 5,000 家，2025 年 5 月破 10,000 家，到了 <strong>2026 年 3 月全国签约门店直接飙到 14,000+ 家</strong>，加上九雀、麻和友，头部三家已超 <strong>2.1 万家</strong>，还没算大量自营杂牌店。
+      </p>
+      <p>
+        深圳罗湖莲塘的加盟店主梁栋亲历了最残酷的一幕：<strong>品牌方根本没有严格的区域保护，两个月内他店附近一公里一口气新开了两家同品牌店</strong>，10 月初他直接挂贴转让退场。而在揭阳惠来县城，三年前投了 30 多万开出当地第一家自助麻将馆（10 个包间）的林家茵，第一年晚上基本天天满房，到了 2026 年<strong>方圆一公里挤进了近 10 家、500 米内就有四五家</strong>，客群全是同一批年轻人，周末一天只剩五六桌，周中惨的时候一天只有一两桌，只能咬牙熬到 2027 年春节捞最后一波就关店。
+      </p>
+
+      <h3>二、三位一线店主的真实单店账本对比（深圳自营 vs 县城加盟 vs 县城重租）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>店主样本</th>
+              <th>前期投入与成本结构</th>
+              <th>价格战与流水变化</th>
+              <th>真实盈亏与回本现状</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>小刘（深圳城中村 6 家自营店）</strong></td>
+              <td>不加盟，自建小程序年服务器费仅 <strong>2,000 元</strong>；花最长 1 年“捡漏”低租金铺位；横岗店月租 1 万，但<strong>夏季商业电费曾飙到 8,000–9,000 元</strong></td>
+              <td>6 张台球桌首年月收 ~2.6 万 → 2026 跌至 <strong>1.8–2.2 万</strong>；周边卷到台球 <strong>9.9 元/2 小时</strong>、棋牌 <strong>39 元/4 小时</strong></td>
+              <td>部分月份利润仅 <strong>1,000 元左右</strong>；6 家店加起来仍不足以让 3 个合伙人当主业，靠副业心态硬撑等洗牌</td>
+            </tr>
+            <tr>
+              <td><strong>庄华岩（粤西县城加盟“四个朋友”）</strong></td>
+              <td>前期投入 <strong>17 万+</strong>；<strong>用自家房子免房租 + 家人顺手打扫零人工</strong>；但美团/抖音各抽 7% + 品牌抽 5%</td>
+              <td>半年内 500 米新开 3 家，价格从 58 元/4h 被打到 <strong>39.9 元/4h（白天 35 元）</strong>，同行甚至喊出 29.9 元</td>
+              <td>年营收预计仅 <strong>6–7 万</strong>，免房租免人工也要 <strong>3 年回本</strong>；若正常付房租人工，<strong>5 年都回不了本</strong></td>
+            </tr>
+            <tr>
+              <td><strong>林家茵（揭阳县城自营 10 包间）</strong></td>
+              <td>前期投入 <strong>30 万+</strong>；商业电价 1.2 元/度 + 11 台高能耗空调，<strong>8 月单月电费近 4,300 元</strong>，不含房租月支出超 1 万元</td>
+              <td>价格从 59 元被迫降到 49 元/4h；仅春节、暑假、国庆旺，其余淡季严重亏损</td>
+              <td>2026 下半年多月流水盖不住成本，转让无人接盘，计划 2027 春节后关店止损</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三、两个外行绝对想不到的隐形利润黑洞</h3>
+      <p>
+        1）<strong>平台与品牌的“双层抽血”+ 团购信息差</strong>：三位店主共同证实，<strong>90% 左右的流水都来自美团和抖音团购</strong>（哪怕回头客第二次也去买团购券）。美团和抖音各抽 <strong>7%</strong>，如果加盟了品牌再按营业额抽 <strong>5%</strong>——还没算房租电费，12% 的毛利直接没了。至于品牌宣称的“总部帮引流”，庄华岩实测后的评价只有四个字：“都是瞎扯”。唯一多赚的一点点钱，反而是品牌强制线下扫码价（58 元）比美团价（39 元）贵近 20 元带来的“不知情顾客信息差”（约占月收入 10%）。
+      </p>
+      <p>
+        2）<strong>“无人省了人工，却死在商业空调电费上”</strong>：自助空间 24 小时开空调、开新风、开灯，很多新手装修时为了省几千块买了高能耗空调，加上城中村/写字楼二房东随意加价收 1.2 元+/度商业电费，到了 7–8 月旺季，电费直接追平甚至逼近房租（4,300 元到 9,000 元/月），直接把最赚钱的暑期利润吃干抹净。
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🛡️ 普通人避开“伪睡后副业”的 3 条铁律</div>
+        <p style="margin-bottom:0;">
+          1）<strong>凡是“投入 20 万以内 + 标准化极高 + 无需手艺”的业态，红利期绝不超过 18 个月</strong>：因为你看得懂、门槛低，意味着你赚到钱的第三个月，对面 500 米就会冒出三家一模一样的店把价格打到地板。<br>
+          2）<strong>算账别只算房租，必须核死“商业水电单价 + 旺季满载能耗 + 平台抽佣”</strong>：签租赁合同前，必须书面锁死电费计价标准，宁可前期多花 1 万买一级能效变频空调，也别被电费每月吸干。<br>
+          3）<strong>县城年轻人生意极度依赖“春节+暑假”两波返乡潮</strong>：千万别拿春节或五一五天的峰值流水乘以 12 个月去算回本，必须按“淡季一天一两桌、靠旺季补贴淡季”的真实年度曲线倒推现金流。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="self-service-mahjong" data-item-title="深圳与县城自助麻将馆真实退场账本与隐形黑洞">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 6: MICRO-BUSINESS 2 - 5-STAR HOTELS & 20 RMB TAKEOUT -->
+    <article class="article-sec" id="sec-hotel">
+      <span class="sec-eyebrow">微观商业深度复盘 #2 · 高端服务业商业模型裂缝</span>
+      <h2>一份 20 元外卖，如何把 1,500 元一晚的五星酒店折腾麻了？揭开高星餐饮账本与客群断层</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">1,500 元 vs 20 元</div>
+          <div class="kpi-label">住一晚千元级五星酒店，却为一份 20 元热汤面爆发激烈冲突</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">两页双语</div>
+          <div class="kpi-label">部分国际奢牌要求住客签字放弃索赔并担连带责任才送外卖上楼</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">12 元盖饭</div>
+          <div class="kpi-label">沈阳万豪放下身段推出 12 元盖饭外卖，高星餐饮保卫战全面打响</div>
+        </div>
+      </div>
+
+      <p>
+        杭州某老牌国际五星酒店的前厅经理老 K，最近在复盘一件看似荒唐的小事：一位住着 <strong>1,500 元/晚</strong>客房的客人，点了份 <strong>20 元的热汤面外卖</strong>，要求前台用机器人送上楼。新来的前台按集团规定婉拒并请她去大堂外卖柜自取，客人当场发飙：“几百块的亚朵都能送到房门口，你们一晚 1,500 连外卖都不送，机器人是摆设吗？”前台委屈巴巴送上去后，第二天晨会又被老 K 训了一顿。
+      </p>
+      <p>
+        虎嗅 / 旅界在 2026 年 12 月 2 日的深度报道里一针见血地指出：表面上吵的是“机器人送不送外卖”，背后撕开的，其实是<strong>传统五星级酒店延续几十年的“高价餐饮交叉补贴模型”正在全面坍塌</strong>，以及高星服务业面对新客群时的剧烈撕裂。
+      </p>
+
+      <h3>一、翻开五星酒店的经营账本：为什么亚朵乐意送，五星酒店却死扛？</h3>
+      <p>
+        很多住客不理解：既然酒店花钱买了送物机器人，送牙刷、矿泉水、酒店自营餐食都行，为什么偏偏死卡 20 元外来外卖？老 K 亮出的表层理由有三个：重油重辣外卖洒在机舱里，下一次给贵宾送浴巾满舱都是异味；高峰期机器人霸占客梯，高卡常旅客投诉乘梯被挤到墙角；以及极少数客人吃坏肚子反手讹诈酒店，逼得部分国际集团甚至搬出<strong>整整两大页中英双语《免责与赔偿协议》</strong>，让住客“签字画押放弃索赔权”才交接夜宵（本质上是用繁琐流程劝退客人）。
+      </p>
+      <p>
+        但真正让管理层如坐针毡的，是<strong>账本深处的固定成本死结</strong>：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>中高端精选酒店（亚朵 / 维也纳等）</th>
+              <th>传统千元级五星酒店</th>
+              <th>顶奢酒店（数千元/晚，如嘉佩乐）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>餐饮固定包袱</strong></td>
+              <td><strong>极轻</strong>（无重型正餐厨房与庞大厨师团队）</td>
+              <td><strong>极重</strong>（必须养全套中/西厨房、行政总厨与宴会服务队）</td>
+              <td>重，但靠极高房价与高净值客群自然消化</td>
+            </tr>
+            <tr>
+              <td><strong>2026 核心客群变化</strong></td>
+              <td>高频商旅 + 务实休闲客，客群预期高度统一</td>
+              <td><strong>剧烈断层</strong>：大促囤券的年轻休闲客替代了不看价格的公费商务客</td>
+              <td>高净值私密客群，对安全与私密性要求压倒便利性</td>
+            </tr>
+            <tr>
+              <td><strong>外卖/餐饮策略</strong></td>
+              <td>全面拥抱机器人送门；<strong>星巴克 × 亚朵</strong>推联合配餐机器人，把外部消费纳入住宿体验</td>
+              <td><strong>进退失据</strong>：房内汉堡近 200 元+服务费卖不动，沈阳万豪被迫推 12 元盖饭、大厨街头卖 38 元小龙虾</td>
+              <td>充沛人房比，理直气壮坚持纯人工管家，明确对场外快餐说不</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、最致命的体验反噬：防线没守住餐饮，反倒加速了“五星祛魅”</h3>
+      <p>
+        传统五星酒店的餐饮定价，原本是为“能报销、不在乎价格”的商务客群设计的；但 2026 年各大平台内卷大促后，房间里住满了<strong>精打细算囤券入住的年轻中产</strong>——他们愿意为泳池、大床和拍照出片付房费溢价，但绝不会在房间里点一份近 <strong>200 元还要加收服务费</strong>的牛肉汉堡。
+      </p>
+      <p>
+        残酷的结果是：用“拒送外卖 + 两页免责协议”筑起的壁垒，既没能把点 20 元汤面的客人逼去吃 200 元客房餐，反而制造了极强的服务落差——住客在四星亚朵足不出户等机器人敲门，转头花三倍房价住五星却要换衣服下楼找外卖柜，还要看前台脸色。今年 3 月罗永浩入住<strong>广州卓美亚</strong>时，仅仅因为酒店派专人把外卖送上了楼，就公开“双手双脚点赞”，瞬间把同行架在了火上烤。
+      </p>
+      <p>
+        现在千元级五星酒店的分化已经开始：隔壁竞品已经决定下个月试行<strong>高峰期专人跑腿机制</strong>，给夹在中间两头受气的礼宾和前台减负；而亚朵和星巴克的“联合会员 + 联合配餐机器人”更是指出了另一条路——<strong>既然拦不住外部消费进门，不如主动把它做成合作分润和会员体验的一部分。</strong>
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">💡 留给所有高端服务业与运营操盘手的 3 条硬核启示</div>
+        <p style="margin-bottom:0;">
+          1）<strong>千万别用“增加客户麻烦”的摩擦成本去保护旧利润池</strong>：两页免责协议守不住 200 元客房餐，只会把你花大价钱买来的会员复购率和口碑一起烧掉。<br>
+          2）<strong>客群结构一变，服务 SOP 和私域分层必须跟着重写</strong>：大促囤券客和核心商旅高卡客本就是两类需求截然不同的人，硬用一套“一刀切”旧规矩去管，只会让基层一线沦为受气包。<br>
+          3）<strong>把“防御”改成“协同变现”</strong>：与其和外卖骑手在大堂斗智斗勇，不如学习“亚朵 × 星巴克”或高端社区的精选合作品牌机制——把住客高频刚需的外部平价好物纳入自有会员触点，哪怕只赚一点联名佣金或提升 5% 复购，也比空耗厨房和得罪客人划算得多。
+        </p>
+      </div>
+
+      <div class="fb-widget" data-item-id="five-star-hotel-takeout" data-item-title="20元外卖与五星酒店餐饮账本坍塌：服务边界重构">
+        <div class="fb-actions">
+          <button type="button" class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+          <button type="button" class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+          <button type="button" class="fb-btn" data-action="note">💭 我的想法</button>
+        </div>
+        <div class="fb-note-wrap">
+          <textarea class="fb-textarea" placeholder="写一句你的想法…"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <!-- FEEDBACK SUMMARY -->
+    <section class="article-sec" id="sec-feedback">
+      <h2>我的阅读反馈记录（选填）</h2>
+      <div class="summary-box">
+        <div id="summaryContent">
+          <p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="copyFeedbackBtn">一键复制本期反馈</button>
+          <button type="button" class="btn-ghost" id="clearFeedbackBtn">清空本期记录</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="article-sec" id="sec-sources" style="border-bottom:none;">
+      <h2>一手参考来源</h2>
+      <ol class="source-list">
+        <li>Nimbalyst / Karl Wirth (2026-09-15): <a href="https://nimbalyst.com/blog/best-codex-mcp-servers/" target="_blank" rel="noopener">Best MCP Servers for Codex in 2026 (Ranked and Tested)</a></li>
+        <li>Bright Data (2026-12-22): <a href="https://brightdata.com/blog/ai/best-mcp-servers-for-codex" target="_blank" rel="noopener">The 10 Best MCP Servers for OpenAI Codex in 2026</a></li>
+        <li>AI Toolbox / Adi Leviim (Updated 2026-12-25): <a href="https://www.ai-toolbox.co/gemini-management-and-productivity/how-to-use-gemini-gems-create-custom-2026" target="_blank" rel="noopener">Gemini Gems Are Now Skills: How to Create a Skill (2026)</a></li>
+        <li>Nimbalyst / Karl Wirth (2026-12-05): <a href="https://nimbalyst.com/blog/reviewing-ai-agent-code-without-burning-out/" target="_blank" rel="noopener">Reviewing AI Agent Code Without Burning Out: 9 Practices</a></li>
+        <li>PipeCode / Gowtham Potureddi (2026-06-14): <a href="https://pipecode.ai/blogs/polars-vs-pandas-vs-duckdb-benchmarked" target="_blank" rel="noopener">Polars vs Pandas vs DuckDB Benchmarked: Speed, Memory &amp; API Trade-offs</a></li>
+        <li>虎嗅网 / 深圳微时光 (2026-12-21): <a href="https://www.huxiu.com/article/4915451.html" target="_blank" rel="noopener">“月入两三万的副业”？开自助麻将馆的深圳人，亏本离场</a></li>
+        <li>虎嗅网 / 旅界 (2026-12-02): <a href="https://www.huxiu.com/article/4910446.html" target="_blank" rel="noopener">20元外卖，把五星酒店折腾麻了</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'daily_digest_feedback_2027_01_01';
+      const widgets = Array.from(document.querySelectorAll('.fb-widget'));
+      const summaryContent = document.getElementById('summaryContent');
+      const copyBtn = document.getElementById('copyFeedbackBtn');
+      const clearBtn = document.getElementById('clearFeedbackBtn');
+      const tocFbCount = document.getElementById('tocFbCount');
+      const toastEl = document.getElementById('toast');
+      let state = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('复制失败，请手动选中复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = document.getElementById(targetId);
+          if (el) copyText(el.textContent.trim(), '已复制模板，直接粘贴使用即可');
+        });
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function renderWidget(widget) {
+        const id = widget.getAttribute('data-item-id');
+        const rec = state[id] || {};
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.classList.toggle('active-like', rec.vote === 'like');
+        dislikeBtn.classList.toggle('active-dislike', rec.vote === 'dislike');
+        noteBtn.classList.toggle('active-note', Boolean(rec.note && rec.note.trim()));
+        if (textarea.value !== (rec.note || '')) textarea.value = rec.note || '';
+        if (rec.note && rec.note.trim()) noteWrap.classList.add('open');
+      }
+
+      function getActiveRecords() {
+        return widgets
+          .map((w) => {
+            const id = w.getAttribute('data-item-id');
+            const title = w.getAttribute('data-item-title');
+            const rec = state[id] || {};
+            return { id, title, vote: rec.vote || '', note: (rec.note || '').trim() };
+          })
+          .filter((r) => r.vote || r.note);
+      }
+
+      function renderSummary() {
+        const records = getActiveRecords();
+        tocFbCount.textContent = String(records.length);
+        if (records.length === 0) {
+          summaryContent.innerHTML = '<p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>';
+          return;
+        }
+        const ul = document.createElement('ul');
+        ul.className = 'summary-list';
+        records.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'summary-row';
+          const parts = [];
+          if (rec.vote === 'like') parts.push('<span class="summary-pill pill-like">👍 多来点</span>');
+          if (rec.vote === 'dislike') parts.push('<span class="summary-pill pill-dislike">✕ 少推点</span>');
+          if (rec.note) parts.push('<span class="summary-pill pill-note">💭 想法</span>');
+          const strong = document.createElement('strong');
+          strong.textContent = rec.title;
+          li.innerHTML = parts.join('');
+          li.appendChild(strong);
+          if (rec.note) {
+            const noteDiv = document.createElement('div');
+            noteDiv.style.marginTop = '6px';
+            noteDiv.style.color = '#334155';
+            noteDiv.textContent = '「' + rec.note + '」';
+            li.appendChild(noteDiv);
+          }
+          ul.appendChild(li);
+        });
+        summaryContent.innerHTML = '';
+        summaryContent.appendChild(ul);
+      }
+
+      widgets.forEach((widget) => {
+        const id = widget.getAttribute('data-item-id');
+        const title = widget.getAttribute('data-item-title');
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'like' ? '' : 'like';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        dislikeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'dislike' ? '' : 'dislike';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        noteBtn.addEventListener('click', () => {
+          noteWrap.classList.toggle('open');
+          if (noteWrap.classList.contains('open')) textarea.focus();
+        });
+
+        textarea.addEventListener('input', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].note = textarea.value;
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const records = getActiveRecords();
+        if (records.length === 0) {
+          showToast('先点一个 👍 / ✕ 或写一句想法再复制');
+          return;
+        }
+        const lines = ['【2027-01-01 深度版简报反馈】'];
+        records.forEach((rec, idx) => {
+          const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+          let line = `${idx + 1}. [${tag}] ${rec.title}`;
+          if (rec.note) line += ` —— 我的想法：${rec.note}`;
+          lines.push(line);
+        });
+        copyText(lines.join('\n'), '已复制本期反馈，直接粘贴发给我即可');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state = {};
+        saveState();
+        widgets.forEach(renderWidget);
+        renderSummary();
+        showToast('已清空本期反馈记录');
+      });
+
+      state = loadState();
+      widgets.forEach(renderWidget);
+      renderSummary();
+    })();
+  </script>
+  <script src="../issues/manifest.js"></script>
+  <script src="../assets/site-nav.js"></script>
+</body>
+</html>

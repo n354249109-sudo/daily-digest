@@ -1,6 +1,28 @@
 // 自动维护的期数索引（最新一期放最前）
 window.DIGEST_MANIFEST = [
   {
+    "date": "2027-01-01",
+    "weekday": "周五",
+    "title": "Codex MCP 上下文瘦身、Gemini Gems 升级 Skills、DuckDB 百万行横评，及自助麻将馆与五星酒店外卖账",
+    "summary": "2027 新年首刊 6 篇全量一手深拆：Codex MCP 3–6 个黄金栈与 enabled_tools 瘦身排雷、Gemini Gems 退场升级 Skills 与 SKILL.md 跨平台迁移指南、AI 审阅防过载 9 法则与 REVIEW.md 模板、DuckDB/Polars/Pandas 6,000 万行笔记本横评、深圳与县城自助麻将馆 12% 抽成+八九千电费退场账，以及五星酒店被 20 元外卖逼出两页免责协议的餐饮账本复盘。",
+    "readingTime": "25–30 分钟 · 深度版",
+    "tags": [
+      "Codex MCP",
+      "Gemini Skills",
+      "AI审阅",
+      "DuckDB",
+      "自助麻将馆",
+      "五星酒店"
+    ],
+    "highlights": [
+      "Codex MCP 排雷与 Gemini 升级 Skills：避开 35 万 token 爆窗、高危漏洞与 100MB 迁移丢文件暗坑",
+      "DuckDB 16GB 笔记本秒算 6,000 万行（4.4 秒 vs Pandas 95 秒）：附零拷贝 SQL 落地模板",
+      "两本服务业真实账本：自助麻将馆 12% 抽成+单月八九千商业电费 + 五星酒店餐饮交叉补贴坍塌"
+    ],
+    "file": "issues/2027-01-01.html",
+    "storageKey": "daily_digest_feedback_2027_01_01"
+  },
+  {
     "date": "2026-12-31",
     "weekday": "周四",
     "title": "Codex 双轴沙盒、Gemini CLI 免费批处理、开源 PDF 解析横评，及袁记加盟与“穷鬼超市”账本",
