@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-issue-date="2027-01-02">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027-01-02 深度简报｜AI 实战与微观商业</title>
+  <link rel="stylesheet" href="../assets/site-nav.css" />
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F7F9FA;
+      --band: #F1F5F4;
+      --ink: #111827;
+      --ink2: #334155;
+      --mute: #64748B;
+      --hair: #E2E8F0;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-text: #115E59;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --neg: #B91C1C;
+      --neg-soft: #FEF2F2;
+      --pad-x: clamp(16px, 6vw, 80px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 96px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 calc(-1 * var(--pad-x)) 32px;
+      padding: 10px var(--pad-x);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar { display: none; }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .toc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 12px 0 28px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+
+    .guide-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .guide-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .guide-sub {
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
+
+    .article-sec {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--hair);
+      scroll-margin-top: 118px;
+    }
+
+    .sec-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 17.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--ink2);
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--ink2);
+    }
+
+    li { margin-bottom: 8px; }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left: 4px solid #D97706;
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .callout-warn .callout-title { color: var(--warn-text); }
+
+    .prompt-box {
+      margin: 18px 0;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: #EFF6FF;
+      border-bottom: 1px solid #DBEAFE;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .copy-prompt-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #93C5FD;
+      background: #FFFFFF;
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .prompt-body {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      margin: 18px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 540px;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--ink2);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .kpi-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    .fb-widget {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--ink2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .fb-btn.active-like {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .fb-btn.active-dislike {
+      border-color: var(--neg);
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .fb-btn.active-note {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .fb-note-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .fb-note-wrap.open { display: block; }
+
+    .fb-textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .fb-textarea:focus { border-color: var(--accent); }
+
+    .summary-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-ghost {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: #FFFFFF;
+      color: var(--mute);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--hair);
+      font-size: 14px;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .pill-like { background: var(--accent-soft); color: var(--accent-text); }
+    .pill-dislike { background: var(--neg-soft); color: var(--neg); }
+    .pill-note { background: #EFF6FF; color: #1D4ED8; }
+
+    .empty-hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .source-list {
+      font-size: 13.5px;
+      color: var(--mute);
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">2027 年 1 月 2 日 · 周六 · 深度长读版</div>
+      <h1>每日普通人视角 AI 实战与微观商业简报</h1>
+      <p class="hero-sub">拒绝标题摘要与宏大叙事。今天用 25–30 分钟彻底吃透 6 篇一手硬核内容：Codex 并行 Worktree 防撞车、Gemini 4 1 月 12 日计费新政省钱实战、Claude Code Hooks 100% 确定性护栏、五大 AI 网页抓取器横评，以及锅圈 50 万大店与北美独立开发者两本真实账本。</p>
+      <div class="hero-pills">
+        <span>预计深读 25–30 分钟</span>
+        <span>6 篇一手原文深拆</span>
+        <span>4 份可直接复制模板</span>
+        <span>零广告 · 零宏大水文</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-toc" aria-label="快速目录">
+    <div class="toc-inner">
+      <a href="#sec-ai">AI 实战（3）</a>
+      <a href="#item-1">01 Codex Worktree</a>
+      <a href="#item-2">02 Gemini 4 缓存新政</a>
+      <a href="#item-3">03 Claude Hooks</a>
+      <a href="#sec-tool">04 AI 抓取横评</a>
+      <a href="#item-5">05 锅圈 50 万账本</a>
+      <a href="#item-6">06 独立开发真收入</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="guide-grid" aria-label="今日导读速览">
+      <div class="guide-card">
+        <div class="guide-tag">AI 工具实战 × 3</div>
+        <p><strong>隔离 + 省钱 + 强约束：</strong>Codex 多任务用 Worktree 隔开代码；赶在 1 月 12 日 Gemini 4 缓存写入收 1.25× 前重构前缀；用 Hook <code>exit 2</code> 取代不可靠的口头提示词。</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-tag">工具横评 × 1</div>
+        <p><strong>AI 网页抓取五强实测：</strong>Firecrawl 抽取 0.94 但 DataDome 0/50 且 403 照扣费；Jina Reader 免 Key 秒转 Markdown；Crawl4AI 开源免费但吃掉 950MB 内存。</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-tag">微观商业账本 × 2</div>
+        <p><strong>两盆清醒冷水：</strong>锅圈北京大店投 50 万、冬电 5–6 千、夫妻看店需日销 4,780 元才两年回本；北美独立开发者 Stripe 核验中位数仅 $30/月，95% 不到 $8K。</p>
+      </div>
+    </section>
+
+
+  <!-- ==================== SECTION 1: AI TOOL DEEP DIVES ==================== -->
+  <section class="section" id="sec-ai">
+    <div class="section-head">
+      <span class="section-kicker">板块一 · AI 工具实战深拆（3 招）</span>
+      <h2>少折腾花哨提示词，把隔离、缓存与确定性护栏焊进工作流</h2>
+      <p class="section-lead">今天不讲概念，专拆三个 2026 年底到 2027 年初最容易让人真金白银踩坑的实战硬功：Codex 多任务并行怎么用 Git Worktree 彻底隔离开代码不打架；1 月 12 日 Gemini 4 缓存新政落地前怎么排布 4 层前缀把账单砍掉八成；以及为什么别再指望 AI“自觉遵守规矩”，用 Claude Code Hooks 把格式化和禁删文件做成 100% 强制执行的确定性护栏。</p>
+    </div>
+
+    <!-- ARTICLE 1 -->
+    <article class="card" id="item-1" data-item-id="ai_codex_worktree" data-item-title="Codex Git Worktree 并行隔离与 Handoff 实战">
+      <div class="card-meta">
+        <span class="badge badge-codex">Codex 实战</span>
+        <span class="read-est">约 5 分钟</span>
+      </div>
+      <h3>01｜多开 Codex 不再把代码库改乱：Git Worktree 并行隔离、.worktreeinclude 与 Handoff 实战手册</h3>
+
+      <h4>① 具体业务痛点与常见翻车场景</h4>
+      <p>很多开发者和懂一点命令行的产品/运营同学，用上 Codex 桌面端或 CLI 后，第一反应就是同时开三个线程提速：线程 A 重构鉴权模块，线程 B 改接口返回结构，线程 C 顺手清理全仓库的 Lint 报错。如果这三个线程全部指向 <code>Local</code>（你电脑里当前打开的主工作目录），二十分钟后你打开 Git Diff 就会彻底崩溃——三个代理在同一个文件夹里交替覆写文件，报错日志互相污染，你根本分不清哪一行是谁改的，最后只能整包 <code>git reset --hard</code> 从头再来。</p>
+      <p>一线自动化实战博主 Hanks 在两周内跨 6 个真实代码库跑了 47 个并行任务后总结出一句血泪教训：<strong>“如果你不能在一秒钟内回答‘现在哪个 Agent 正在改哪个文件’，你的并行配置就已经崩了。”</strong> 另一种高频翻车是把耗时 28 分钟的依赖升级或数据库迁移任务放在 <code>Local</code> 跑，结果整个本地开发环境被锁死，你想切分支修一个紧急线上小 Bug，都得先暂停代理、<code>git stash</code> 暂存现场再手动恢复，效率反而比单线程还低。</p>
+
+      <h4>② 底层机制：为什么 Thread 不等于隔离，Worktree 才是</h4>
+      <p>Codex 把隔离拆成三层：<strong>Projects</strong> 管不同代码库，<strong>Threads</strong> 管同一项目里的不同对话，但<strong>对话隔离不等于文件系统隔离</strong>。真正把代码修改物理隔开的，是原生 Git 的 <code>git worktree</code> 机制——它在硬盘上为你检出多个相互独立的工作目录，每个目录有自己独立的 <code>HEAD</code> 指针、暂存区（Index）和未提交文件，但底层共享同一份 <code>.git</code> 对象库与提交历史，创建开销远小于重新 <code>git clone</code>。</p>
+      <p>根据 OpenAI 官方机制与 4SAPI 技术文档拆解，Codex 托管的工作树默认存放在 <code>$CODEX_HOME/worktrees/</code> 目录下，并以 <strong>detached HEAD（游离头指针）</strong> 状态启动。之所以默认不绑分支，是因为 Git 有一条铁律：同一个分支不能同时在两个 worktree 里检出，否则会直接抛出 <code>fatal: 'feature/a' is already used by worktree</code>。此外，Codex 默认最多保留 15 个托管 worktree，一旦归档对话或超出上限，未通过建分支“固定（Pin）”的游离 worktree 会被自动清理（清理前会保存快照供重开恢复）；而且每个 worktree 后台任务有最长 30 分钟的运行上限，且新建 worktree 不会自动复制被 <code>.gitignore</code> 忽略的 <code>.env</code> 本地密钥文件，这正是大量人遇到“本地跑得好好的，一进 Worktree 就报错”的根因。</p>
+
+      <h4>③ 可直接复制照抄的配置、派活模板与 Handoff 命令</h4>
+      <p>第一步，在仓库根目录建一个 <code>.worktreeinclude</code> 文件，明确声明哪些被 <code>.gitignore</code> 忽略的本地配置需要自动同步到新 worktree（注意：Codex 不会覆盖已有文件，也不会跟随软链接，绝不能把该文件当权限控制用）：</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>仓库根目录：.worktreeinclude &amp; 初始化依赖脚本</span>
+          <button class="copy-btn" data-copy-target="code-codex-1">复制模板</button>
+        </div>
+        <pre id="code-codex-1"># 1. 仓库根目录 .worktreeinclude（只放运行必需的本地环境文件）
+.env
+.env.local
+config/local-dev.json
+
+# 2. .codex/setup.sh（每次创建新 Worktree 自动执行，防环境漂移）
+pnpm install --frozen-lockfile
+pnpm run build:types</pre>
+      </div>
+      <p>第二步，按“10 秒决策树”选目标环境：只改 1–3 个文件且不依赖外部环境选 <code>Local</code>；改动超 1 个文件、耗时预计超过 15 分钟或与手头工作可能撞车，一律选 <code>Worktree</code>；跨多个仓库协作则选 <code>Cloud</code>。下发并行任务时严格执行<strong>“不说‘顺便（and also）’”</strong>拆分原则，并在 Prompt 开头焊死目录边界：</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>Codex 并行 Worktree 防撞车派活模板 + 日常清理命令</span>
+          <button class="copy-btn" data-copy-target="code-codex-2">复制模板</button>
+        </div>
+        <pre id="code-codex-2">【派活 Prompt 模板】
+Scope: 仅允许修改 src/auth/* 目录下的文件。
+Constraint: 严禁触碰 src/api/*、shared/errors.ts 或做全仓格式化/清理未使用 import。
+Verification: 运行 pnpm test src/auth 全部通过，且 git status 仅包含 src/auth/ 变更。
+
+【日常巡检、固定分支与清理命令】
+# 查看所有活跃 worktree 及对应提交哈希
+git worktree list
+
+# 确认任务需要多轮迭代时，在 Codex 界面点 "Create branch here" 固定，或手动建分支：
+git worktree add ../fix-login-timeout -b codex/fix-login-timeout origin/main
+
+# 合并 PR 后立刻清理目录并清除陈旧元数据（有未提交文件时先确认再加 --force）
+git worktree remove ../fix-login-timeout
+git worktree prune</pre>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col bad">
+          <div class="compare-label">改前（多开 Local 裸奔）</div>
+          <p>3 个线程同改主目录，依赖升级跑 28 分钟锁死本地开发机；改完后 Diff 混成一团，一次全仓清 import 直接和业务功能撞出十几个合并冲突。</p>
+        </div>
+        <div class="compare-col good">
+          <div class="compare-label">改后（Worktree 隔离 + 边界契约）</div>
+          <p>主目录继续秒修线上 Bug 并合 PR，耗时 28 分钟的升级在后台 Worktree 独立跑测试；需要本地联调时一键 Handoff 切回主目录验证，合完即 <code>prune</code> 零残留。</p>
+        </div>
+      </div>
+
+      <h4>④ 边界条件与什么情况下别用</h4>
+      <p>第一，<strong>Worktree 不能消灭代码冲突，只是把冲突推迟到合并阶段</strong>。如果两个任务都要改同一个核心函数，或者你把“全仓清理未使用 import / 格式化”和业务开发并行开跑，合并时照样要手动解冲突——全仓清理类任务必须单独串行跑。第二，单文件改文案、改注释等 2 分钟小活别开 Worktree，纯属给自己增加清理负担。第三，如果项目包含体积巨大的本地构建缓存（如数 GB 的 <code>node_modules</code> 或 Docker 卷），一周攒十几个 worktree 会迅速吃干笔记本硬盘，务必每天下班前跑一次 <code>git worktree list</code> 清账，且对超过 30 分钟的重型长任务拆成两段或交给云端跑。</p>
+
+      <div class="source-line">
+        一手出处：<a href="https://macaron.im/blog/codex-app-worktrees-parallel-agents" target="_blank" rel="noopener">Macaron · Codex App Parallel Agents: Projects, Threads &amp; Worktrees（47 次并行实测）</a> · <a href="https://blog.4sapi.com/blog/codex-git-worktree-parallel-dev" target="_blank" rel="noopener">4SAPI · Codex Git Worktree 并行开发完整指南（2026-09）</a>
+      </div>
+      <div class="feedback-bar">
+        <button class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+        <button class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+        <button class="fb-btn fb-note-toggle" data-action="note">💭 我的想法</button>
+      </div>
+      <div class="note-area"><textarea placeholder="写下你的想法、业务场景或后续想深挖的方向（选填，自动保存在本机）..."></textarea></div>
+    </article>
+
+    <!-- ARTICLE 2 -->
+    <article class="card" id="item-2" data-item-id="ai_gemini4_caching" data-item-title="Gemini 4 隐式前缀缓存与 1 月 12 日 1.25x 计费新政实战">
+      <div class="card-meta">
+        <span class="badge badge-gemini">Gemini 实战</span>
+        <span class="read-est">约 6 分钟</span>
+      </div>
+      <h3>02｜1 月 12 日起 Gemini 4 缓存写入将收 1.25× 费用：一文吃透 4 层前缀顺序、2,050 尾窗与省 80% 账单实战</h3>
+
+      <h4>① 具体业务痛点与 10 天后的账单暗雷</h4>
+      <p>很多团队和独立开发者在用 Gemini API 搭客服机器人、文档问答或业务 Agent 时，会把几万字的产品手册、SOP 或工具定义拼在 Prompt 里反复发送。好消息是 Gemini 4 全面启用了<strong>隐式上下文缓存（Implicit Caching）</strong>：无需写 <code>caches.create()</code>、零小时存储费，命中缓存的输入 Token 直接打 <strong>0.5 折（省 95%）</strong>。</p>
+      <p>但有两个极隐蔽的坑正在让无数人的账单默默翻车：第一，Google 官方刚刚发布重要计费变更——<strong>从 2027 年 1 月 12 日起（就在 10 天后）</strong>，所有 Gemini 4 模型的缓存写入不再免费，将按基础输入价的 <strong>1.25×</strong> 计费（作为交换，写入后的前缀获得至少 5 分钟的保底 TTL 享受 0.05× 读取价）。这意味着如果你在跑一次性文档总结、每次输入都不重复的单轮任务，却没主动关闭缓存写入，1 月 12 日起你的账单会平白无故<strong>贵出 25%</strong>。第二，哪怕你在跑多轮 Agent，只要习惯性地在 <code>system_instruction</code> 开头塞了一行 <code>当前时间：2027-01-02 10:15:00</code> 或一个随机 <code>request_id</code>，缓存命中率会瞬间归零。</p>
+
+      <h4>② 底层机制：4 层序列化顺序、4,096 门槛与 2,050 尾窗</h4>
+      <p>大模型读取上下文像从第 1 页往后读推理小说，只要第 0 号 Token 变了一个字，后面几万字的 KV Cache（内部阅读笔记）就全部作废。Google AI Studio 官方文档首次完整披露了 Gemini 4 服务端将请求序列化为 Token 的<strong>固定 4 层顺序（从上到下，越靠上改动杀伤力越大）</strong>：</p>
+      <ol>
+        <li><strong>模型配置与内置服务端工具</strong>：<code>thinking_level</code> 排在绝对第一位！会话中途切一次思考深度，100% 缓存瞬间清空；开关 JSON 结构化模式同样从第 1 层击穿。</li>
+        <li><strong>工具与函数声明（排在 <code>system_instruction</code> 之前！）</strong>：内置工具排最前，其次是开启 <code>defer_loading: true</code> 的延迟加载工具（服务端按名称字母自动排序，顺序变了也不破缓存），再往后是非延迟的自定义函数与 MCP 工具。只要你增删或打乱非延迟工具数组顺序，后面的系统提示词和全部对话历史都会失效。</li>
+        <li><strong>开发者 <code>system_instruction</code></strong>：静态业务规则必须固定在这里，绝不能塞时间戳或用户 UUID。</li>
+        <li><strong>对话历史、JSON Schema 与最新用户输入</strong>：历史轮次按时间正序排列，<code>response_format</code> 的具体 JSON Schema 和时间/地点 Grounding 上下文会注入在最后一轮用户消息之前——所以只改 Schema 不会破坏前面 1–3 层和历史轮次的缓存。</li>
+      </ol>
+      <p>此外还有三条决定账单的硬规则：<strong>4,096 Token 启动门槛</strong>（低于此数不触发隐式缓存）；<strong>2,050 Token 尾窗重算机制</strong>（每次多轮续问，如果新增内容不足 2,050 Token，Gemini 4 会按原价重算上一轮末尾的 2,050 Token，这也是为什么短对话实测命中率常在 85%–86% 而非 99%）；以及<strong>跨模型缓存隔离</strong>（Carbon、Neon、Hydrogen 各自维护独立 KV Cache，切到新模型第一次必冷启动，但切回刚预热过的原模型依然能秒命中）。</p>
+
+      <h4>③ 可直接复制照抄的省钱模板与真实压测数字</h4>
+      <p>Google Cloud 开发者布道师 Romin Irani 用一份 190 个 SKU（约 14,900 Token）的电商店铺手册，在 Gemini 4 上跑了 5 组实盘代码实验。仅把 <code>[Turn=1 | Timestamp]</code> 从系统提示词开头挪到用户消息末尾，Gemini 4 Hydrogen（原价 $1.50 / 缓存价 $0.075 每百万 Token）的单千次输入成本就从 <strong>$22.43 骤降到 $4.13（直降 81.6%）</strong>，响应延迟从 3.39 秒砍半到 1.72 秒（提速 49%）。</p>
+      <p>更反直觉的是 12 轮复杂客服 Agent 压测（每轮新增 500 输入 + 1,200 输出与思考 Token，1,000 次完整会话 = 12,000 次 API 调用）：全用 Carbon 且前缀写坏要花 <strong>$1,140.00</strong>；修好前缀稳住 95% 缓存后降到 <strong>$408.50（省 64.2%）</strong>——此时你会发现输入只剩 $120.50，而<strong>输出+思考占了整张账单的 70%（$288）</strong>！因为缓存只打折“读”，不打折“写”。于是把架构改成<strong>“第 1 轮 Neon 规划 → 第 2–11 轮批量交给 Hydrogen 干活（输出价 $7.50 vs Carbon $20）→ 第 12 轮切回已预热的 Neon 复核”</strong>，总账单直接打到 <strong>$231.56（直降 79.7%，每次 12 轮会话仅 $0.23）</strong>。</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>Gemini 4 静态前置 + 1 月 12 日后单轮关缓存 + 命中率监控模板</span>
+          <button class="copy-btn" data-copy-target="code-gemini-1">复制代码</button>
+        </div>
+        <pre id="code-gemini-1">from datetime import datetime, timezone
+import uuid
+from google import genai
+
+client = genai.Client()
+
+# 1. 静态前缀绝对固定：tools / system_instruction / thinking_level / 参考手册
+SYSTEM_PROMPT = "你是专业售后助手，严格依据下方产品手册回答，不编造条款。"
+GEN_CONFIG = {"thinking_level": "low"}  # 整个会话固定，切一次就全破缓存
+
+def ask_multi_turn(handbook: str, user_id: str, question: str, prev_id: str | None = None):
+    # 动态时间戳、请求 ID 必须放最后一块，绝不放 system_instruction
+    volatile_tail = f"Time: {datetime.now(timezone.utc).isoformat()}\nUser: {user_id}\nQ: {question}"
+    kwargs = {
+        "model": "gemini-4-hydrogen",
+        "system_instruction": SYSTEM_PROMPT,  # 用 previous_interaction_id 时每轮也必须重传！
+        "generation_config": GEN_CONFIG,
+        "input": (
+            [{"type": "text", "text": handbook}, {"type": "text", "text": volatile_tail}]
+            if prev_id is None else volatile_tail
+        ),
+    }
+    if prev_id:
+        kwargs["previous_interaction_id"] = prev_id
+    resp = client.interactions.create(**kwargs)
+    # 生产日志必打命中率，一旦跌到 0 立刻排查前缀回归
+    u = resp.usage
+    rate = (u.total_cached_tokens or 0) / max(1, u.total_input_tokens or 1) * 100
+    print(f"cached={u.total_cached_tokens}/{u.total_input_tokens} ({rate:.1f}%)")
+    return resp
+
+# 2. 单轮一次性文档总结（2027-01-12 起务必关闭缓存写入，避免多交 25% 写入溢价）
+def summarize_once(unique_doc: str):
+    return client.interactions.create(
+        model="gemini-4-neon",
+        input=f"用三点总结这份独立文档：\n{unique_doc}",
+        cache_control={"mode": "off"},  # 注意：Batch API 禁用此字段，传了会报 HTTP 400
+    )</pre>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col bad">
+          <div class="compare-label">改前（动态头 + 单模型硬扛）</div>
+          <p>系统提示词塞时间戳导致 0% 命中；1,000 次 12 轮客服会话烧掉 $1,140；1 月 12 日后单轮总结白交 1.25× 缓存写入费。</p>
+        </div>
+        <div class="compare-col good">
+          <div class="compare-label">改后（静态前置 + 批量路由 + 单轮关写）</div>
+          <p>前缀命中率稳在 85%+，Neon 规划复核 + Hydrogen 批量执行把 1,000 次会话压到 $231.56（-79.7%），单轮任务加 <code>mode: "off"</code> 守住 1.0× 底价。</p>
+        </div>
+      </div>
+
+      <h4>④ 边界条件与什么情况下别用</h4>
+      <p>第一，<strong>不要在 Batch API 里传 <code>cache_control</code></strong>，官方文档明确警告会直接返回 <code>HTTP 400 INVALID_ARGUMENT</code>（Batch 作业目前仍沿用免费隐式缓存，不受 1 月 12 日 1.25× 写入费影响）。第二，在使用 <code>previous_interaction_id</code> 串联多轮会话时，服务端只保存对话轮次，<strong>不会自动继承</strong> <code>tools</code>、<code>system_instruction</code>、<code>generation_config</code> 和 <code>cache_control</code>，漏传任何一项都会让缓存按轮失效。第三，如果你用 <code>defer_loading: true</code> 延迟加载了一大堆工具，小心把初始 Prompt 压到 4,096 Token 以下导致前几轮完全不触发缓存。第四，Gemini 4 已彻底移除手动 <code>caches.create()</code>（调用直接报 HTTP 400），升级旧代码时直接删掉整套显式缓存管理逻辑即可。</p>
+
+      <div class="source-line">
+        一手出处：<a href="https://aistudio.google.com/docs/caching" target="_blank" rel="noopener">Google AI Studio 官方文档 · Context Caching（含 2027-01-12 计费新政与 4 层序列化规范）</a> · <a href="https://medium.com/google-cloud/a-practical-guide-to-prompt-caching-in-gemini-4-6c9137118052" target="_blank" rel="noopener">Romin Irani（Google Cloud）· Gemini 4 Prompt Caching 五组实盘基准测试（2026-11-24）</a>
+      </div>
+      <div class="feedback-bar">
+        <button class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+        <button class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+        <button class="fb-btn fb-note-toggle" data-action="note">💭 我的想法</button>
+      </div>
+      <div class="note-area"><textarea placeholder="写下你的想法、业务场景或后续想深挖的方向（选填，自动保存在本机）..."></textarea></div>
+    </article>
+
+    <!-- ARTICLE 3 -->
+    <article class="card" id="item-3" data-item-id="ai_claude_hooks" data-item-title="Claude Code Hooks 确定性护栏实战">
+      <div class="card-meta">
+        <span class="badge badge-tool">AI 工程护栏</span>
+        <span class="read-est">约 5 分钟</span>
+      </div>
+      <h3>03｜别再赌 AI“记得遵守规矩”：用 Claude Code Hooks 把格式化、禁删文件与压缩后提醒做成 100% 确定性护栏</h3>
+
+      <h4>① 具体业务痛点与常见翻车场景</h4>
+      <p>用过 AI 编程或自动化脚本工具的人，都经历过一种极其抓狂的“概率失忆”：明明在 <code>CLAUDE.md</code> 或系统提示词里用加粗大写写了“严禁修改 <code>.env</code> 密钥文件”“每次改完代码必须跑 Prettier 格式化”“绝对不要执行 <code>rm -rf</code> 或 <code>git push --force</code>”，前五轮它乖乖听话，到了第十二轮上下文一压缩，它顺手就把 <code>.env</code> 改了、格式也没跑，或者干脆卡在终端里等你点确认，你在隔壁窗口干等二十分钟才知道它早就停了。</p>
+      <p>多代理协作工具 Memro 在 2026 年 12 月公布了一组极具冲击力的预注册对照测试数据：<strong>同样一条仓库规范，靠 Claude Code 自动记忆（Auto Memory）触发的执行率是 0/150，而通过 <code>UserPromptSubmit</code> Hook 强制注入的执行率是 150/150（100%）</strong>。原因很残酷：提示词对大模型只是“建议”，而 Hook 是写进生命周期里的“物理拦截”。</p>
+
+      <h4>② 底层机制：生命周期事件、Exit Code 2 与五种处理器</h4>
+      <p>根据 Nimbalyst 创始人 Karl Wirth 基于 Claude Code 2.1.337（2026 年 12 月版）整理的完整参考，Hook 本质上是挂载在代理生命周期固定节点上的外部脚本（支持 <code>command</code> Shell 命令、<code>http</code> Webhook、<code>mcp_tool</code>、<code>prompt</code> 单轮模型裁判和实验性 <code>agent</code> 五种类型）。每次触发时，Claude Code 会把当前事件的完整 JSON（包含 <code>session_id</code>、<code>cwd</code>、<code>tool_name</code>、<code>tool_input</code>）通过标准输入 <code>stdin</code> 喂给你的脚本。</p>
+      <p>这里有一个 90% 新手都会踩错的致命细节——<strong>退出码（Exit Code）语义</strong>：</p>
+      <ul>
+        <li><code>exit 0</code>：放行，并解析你打印到 <code>stdout</code> 的精细 JSON 指令（如 <code>permissionDecision</code> 或 <code>additionalContext</code>）。</li>
+        <li><code>exit 2</code>：<strong>硬拦截！</strong> Claude Code 立刻中止该工具调用，并把你打印到标准错误 <code>stderr</code> 的报错原因原封不动喂回给模型，逼它自己换方案。</li>
+        <li><strong><code>exit 1</code>（或任何其他非 0/2 退出码）不会拦截操作！</strong> 它只被当成非阻塞警告，危险命令照样会执行。官方明确强调：“要强制执行策略，必须返回 <code>exit 2</code>。”</li>
+      </ul>
+      <p>2026 年 12 月的新版还补齐了两块企业级拼图：新增 <code>Interrupt</code> 事件（区分是人、其他会话还是系统打断了本轮任务），以及支持通过 Enterprise Admin Console 下发组织级托管 Hook（员工无法用 <code>disableAllHooks</code> 绕过）。同样的钩子机制现在也已普及到 Codex、Cursor 和 Gemini CLI。</p>
+
+      <h4>③ 可直接复制照抄的 4 件套配置（提醒 + 格式化 + 禁删 + 压缩重注）</h4>
+      <p>把下面这份配置放进项目里的 <code>.claude/settings.json</code>（团队共享）或个人全局 <code>~/.claude/settings.json</code>，再配合一段 10 行 Shell 拦截脚本（依赖 <code>jq</code>），5 分钟就能给你的 AI 焊上四道刚性护栏：</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>.claude/settings.json（四合一高频护栏模板）</span>
+          <button class="copy-btn" data-copy-target="code-hook-1">复制 JSON</button>
+        </div>
+        <pre id="code-hook-1">{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [{
+          "type": "command",
+          "command": "osascript -e 'display notification \"Claude Code 正在等你确认\" with title \"Claude Code\"'"
+        }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{
+          "type": "command",
+          "command": "f=$(jq -r '.tool_input.file_path // empty') && [ -n \"$f\" ] && npx prettier --write --ignore-unknown \"$f\""
+        }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{
+          "type": "command",
+          "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-dangerous.sh"
+        }]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{
+          "type": "command",
+          "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-env.sh"
+        }]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [{
+          "type": "command",
+          "command": "echo '【压缩后强制提醒】本项目只用 pnpm，严禁 npm；提交前必跑 pnpm test。' && git log --oneline -5"
+        }]
+      }
+    ]
+  }
+}</pre>
+      </div>
+      <div class="code-box">
+        <div class="code-head">
+          <span>.claude/hooks/block-dangerous.sh &amp; protect-env.sh（记得 chmod +x）</span>
+          <button class="copy-btn" data-copy-target="code-hook-2">复制脚本</button>
+        </div>
+        <pre id="code-hook-2">#!/bin/bash
+# 文件 1：.claude/hooks/block-dangerous.sh（拦截高危 Bash 命令）
+INPUT=$(cat)
+CMD=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+if echo "$CMD" | grep -Eqi 'rm -rf|drop table|git push --force'; then
+  echo "已拦截高危命令: '$CMD'。请改用安全方案或请人工执行。" >&2
+  exit 2
+fi
+exit 0
+
+#!/bin/bash
+# 文件 2：.claude/hooks/protect-env.sh（禁止修改 .env 与 .git）
+FILE=$(jq -r '.tool_input.file_path // empty')
+case "$FILE" in
+  *.env|*/.env.*|*/.git/*|*package-lock.json)
+    echo "禁止修改受保护文件 $FILE，密钥与锁文件仅限人工维护。" >&2
+    exit 2
+    ;;
+esac
+exit 0</pre>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col bad">
+          <div class="compare-label">改前（全靠提示词口头叮嘱）</div>
+          <p>长会话一压缩就忘掉“用 pnpm 别用 npm”；改完文件漏跑格式化导致 PR 多出几百行无意义空白 Diff；终端卡权限弹窗半小时没人发现。</p>
+        </div>
+        <div class="compare-col good">
+          <div class="compare-label">改后（生命周期 Hook 硬约束）</div>
+          <p>每次 <code>Edit|Write</code> 自动 Prettier 格式化；碰到 <code>.env</code> 或 <code>rm -rf</code> 100% <code>exit 2</code> 拦截并反馈原因；上下文刚压缩完 <code>SessionStart(compact)</code> 立刻重注铁律，等待审批秒弹桌面通知。</p>
+        </div>
+      </div>
+
+      <h4>④ 边界条件与绝对不能忽视的安全红线</h4>
+      <p>第一，<strong>Hook 以你当前电脑用户的全部权限运行 Shell 命令！</strong> 交互模式会在你信任文件夹前拦截仓库自带的 <code>.claude/settings.json</code>，但非交互脚本模式（<code>claude -p</code>）和 Agent SDK <strong>不会弹信任确认框</strong>，会直接执行陌生仓库提交的 Hook！在跑第三方代码库前，务必先检查它的 <code>.claude/</code> 目录，或加上 <code>--settings '{"disableAllHooks": true}'</code>。第二，正则拦截 Bash 字符串只能防君子（比如模型改用 <code>python -c</code> 删文件就能绕过），真正的硬防线必须叠加 <code>permissions.deny</code>（如 <code>Edit(/.env)</code>）和沙盒。第三，写 <code>Stop</code> 钩子强制跑测试时，必须检查输入 JSON 里的 <code>stop_hook_active</code> 字段，为 <code>true</code> 时放行 <code>exit 0</code>，否则会陷入死循环（Claude Code 连续拦截 8 次无工具调用后才会强行熔断）。第四，如果你在 <code>~/.zshrc</code> 里写了任何启动 <code>echo</code> 输出，它会污染 Hook 的 JSON <code>stdout</code> 导致解析静默失效，排错时直接输入 <code>/hooks</code> 可查看所有已加载钩子的来源。</p>
+
+      <div class="source-line">
+        一手出处：<a href="https://nimbalyst.com/blog/claude-code-hooks-guide/" target="_blank" rel="noopener">Karl Wirth（Nimbalyst）· Claude Code Hooks 完整实战指南（基于 v2.1.337，2026-12-06）</a> · <a href="https://memro.co/blog/claude-code-hooks-guide.html" target="_blank" rel="noopener">Memro · Claude Code Hooks 指南与 150/150 遵从率对照测试（2026-12-02）</a>
+      </div>
+      <div class="feedback-bar">
+        <button class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+        <button class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+        <button class="fb-btn fb-note-toggle" data-action="note">💭 我的想法</button>
+      </div>
+      <div class="note-area"><textarea placeholder="写下你的想法、业务场景或后续想深挖的方向（选填，自动保存在本机）..."></textarea></div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 2: NEW AI TOOL DISCOVERY ==================== -->
+  <section class="section" id="sec-tool">
+    <div class="section-head">
+      <span class="section-kicker">板块二 · AI 工具新发现与完整工作流拆解（1 篇）</span>
+      <h2>给 AI 喂网页别再手动复制粘贴了：五大 AI 网页抓取与转 Markdown 工具实测横评</h2>
+      <p class="section-lead">无论做竞品调研、政策监控还是给大模型搭知识库，原始 HTML 里 70% 都是导航栏、页脚和 Cookie 弹窗，直接喂给 AI 既烧 Token 又容易让模型跑偏。2026 年底，围绕“把任意网页洗成干净 Markdown / JSON 并直接挂上 MCP”的赛道已经分化出五条完全不同的路线——我们对照 2026 年底三份公开实测数据，把它们的真实成功率、隐形扣费、内存开销和开源协议暗坑一次扒清。</p>
+    </div>
+
+    <article class="card" id="item-4" data-item-id="tool_ai_scraping" data-item-title="Firecrawl / Crawl4AI / Jina Reader / Browserbase / Apify 五大 AI 抓取工具横评">
+      <div class="card-meta">
+        <span class="badge badge-new">工具横评</span>
+        <span class="read-est">约 6 分钟</span>
+      </div>
+      <h3>04｜Firecrawl、Crawl4AI、Jina Reader、Browserbase、Apify：2026 年底五大 AI 网页抓取器真刀真枪横评</h3>
+
+      <h4>一、为什么传统爬虫在 AI 时代集体失灵？</h4>
+      <p>普通人做行业调研或开发者给 Agent 接外部网页，最早会想到 Python 的 <code>requests + BeautifulSoup</code> 或 <code>Scrapy</code>。但在 WebCrawlerAPI 2026 年 10 月的实测中，只要目标网页用了现代 JavaScript 动态渲染，纯 HTTP 工具（Requests、Scrapy、Cheerio）的抓取结果全部是 <strong>0/100（空壳页面）</strong>；更要命的是，根据 Imperva 2026 恶意爬虫报告，自动化流量已占全网流量的 53% 以上，Cloudflare、Akamai 和 DataDome 把反爬门槛越拉越高。AI 工作流要的不是几段乱七八糟的 HTML，而是<strong>能渲染 JS、绕过常规反爬、自动剔除导航页脚、直接吐出干净 Markdown 或按 Schema 提取 JSON，并且原生提供 MCP 接口</strong>的专用管道。</p>
+
+      <h4>二、五大主流工具硬核横评表（价格、协议、反爬实测与隐形限制）</h4>
+      <p>以下数据综合自 VoidMob 2026 年 12 月 2 日逐项核对的官方文档与定价、ZenRows 2026 年 8 月公开反爬测试（四站点各发 50 次请求）、Scrape.do 2026 年 9 月七大高难站点测试，以及 Firecrawl 2026 年 12 月 29 日发布的 SharpBench 抽取质量评测：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>Firecrawl</th>
+              <th>Crawl4AI（v0.9.6）</th>
+              <th>Jina Reader</th>
+              <th>Browserbase</th>
+              <th>Apify</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心定位</strong></td>
+              <td>全能托管 API（抓取+整站爬+搜索+JSON）</td>
+              <td>最强开源自托管 Python 爬虫</td>
+              <td>最轻量的网址前缀秒转 Markdown</td>
+              <td>云端无头浏览器（需登录/点击/填表）</td>
+              <td>高难站点专用现成脚本商店（Actors）</td>
+            </tr>
+            <tr>
+              <td><strong>开源与协议</strong></td>
+              <td>核心开源（<strong>AGPL-3.0</strong>，自托管无高级反爬引擎）</td>
+              <td><strong>Apache-2.0</strong>（商用极其友好）</td>
+              <td><strong>Apache-2.0</strong>（同时提供托管 API）</td>
+              <td>闭源商业平台</td>
+              <td>闭源平台（商店含社区脚本）</td>
+            </tr>
+            <tr>
+              <td><strong>MCP 接入</strong></td>
+              <td>托管 <code>mcp.firecrawl.dev</code> 或本地 <code>npx</code></td>
+              <td>Docker 容器内置 MCP 端点（11235 端口）</td>
+              <td>托管 <code>mcp.jina.ai</code>（免 Key 限速可用）</td>
+              <td>基于 Stagehand 的托管 MCP</td>
+              <td>托管 <code>mcp.apify.com</code>（可按需搜脚本）</td>
+            </tr>
+            <tr>
+              <td><strong>免费额度与起步价</strong></td>
+              <td>1,000 积分/月；付费 $19/月起（年付 $16）</td>
+              <td>本地完全免费；云端 1,000 积分/月</td>
+              <td>免 Key 20 次/分；按输出 Token 充值（$50/10 亿）</td>
+              <td>免费 1 浏览器小时；$20/月含 100 小时</td>
+              <td>每月送 $5 用量；Starter $19/月起</td>
+            </tr>
+            <tr>
+              <td><strong>2026 公开实测表现</strong></td>
+              <td>SharpBench 抽取 <strong>0.94</strong>；CF/Akamai 100%，但 DataDome <strong>0/50</strong></td>
+              <td>取决于你配的代理与浏览器；本地内存开销约 <strong>950 MB</strong></td>
+              <td>SharpBench <strong>0.79</strong>；DataDome <strong>49/50（98%）</strong>，CF/Akamai 100%</td>
+              <td>擅长多步交互与维持登录态，不拼单页纯抓取</td>
+              <td>七大高难站（含 Amazon/Google）专用 Actor 达 <strong>97.14%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>自带代理灵活性</strong></td>
+              <td>仅自托管版可配自定义代理</td>
+              <td>支持单请求轮换、粘性会话与隐身模式</td>
+              <td>支持请求头 <code>x-proxy-url</code> 走自有代理</td>
+              <td>$20 档起支持按域名路由外部代理</td>
+              <td>每个 Actor 均可填自定义代理</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>三、社区真实差评与五个最容易花冤枉钱的踩坑点</h4>
+      <ul>
+        <li><strong>踩坑 1：Firecrawl 返回 403 拦截页照样扣 1 积分，且主动屏蔽部分社交站。</strong> 实测发现，只要目标网站返回了哪怕是一页“Access Denied”的 403/404 页面，Firecrawl 就会扣掉 1 个积分；如果代码里不校验 <code>metadata.statusCode</code> 和正文关键词，AI 就会一本正经地帮你总结一份“访问被拒页面”。此外在 Scrape.do 实测中，Firecrawl 对 Instagram、LinkedIn 和 Reddit 直接返回不支持的 403 拒绝（属于平台侧策略限制），对 Google 搜索触发了 reCAPTCHA 429，综合通用通过率仅 60.47%。</li>
+        <li><strong>踩坑 2：以为自托管 Firecrawl 就能白嫖云端反爬能力。</strong> Firecrawl 开源版采用传染性较强的 AGPL-3.0 协议，而且<strong>剥离了核心的 <code>Fire-engine</code> 高级反爬与页面交互引擎</strong>；跑在普通云服务器机房 IP 上，照样分分钟撞墙。</li>
+        <li><strong>踩坑 3：Jina Reader 按输出 Token 计费，遇上超长网页账单不可控。</strong> ZenRows 实测四类主流站点平均每次 Jina 读取要计费约 <strong>24,900 个输出 Token</strong>，而且在 WebCrawlerAPI 对 JS 动态加载页的测试中，Jina 曾漏掉 100 条名言里的 20 条（需要手动加 <code>x-wait-for-selector</code> 等元素渲染完成）。</li>
+        <li><strong>踩坑 4：Crawl4AI 是吃内存大户，小配置 VPS 极易 OOM。</strong> 因为底层驱动完整 Playwright 浏览器并叠加提取逻辑，单次运行内存占用高达约 <strong>950 MB</strong>（对比原生 Playwright 约 530 MB、Requests 仅 45 MB），且 Chromium 不支持带账号密码认证的 SOCKS5 代理，必须改用 HTTP 代理格式。</li>
+        <li><strong>踩坑 5：只看 HTTP 200 就以为抓成功了。</strong> 现代反爬验证页（Challenge Page）经常堂而皇之地返回 <code>HTTP 200</code>，生产脚本里必须检查目标页面独有的正文锚点词，绝不能只认状态码。</li>
+      </ul>
+
+      <h4>四、普通人 / 业务岗三阶落地流程（零代码到自动化）</h4>
+      <p><strong>第一阶（0 秒上手，完全免费）：</strong> 普通业务岗临时要把一篇海外长文、官方文档或竞品落地页丢进 Gemini/ChatGPT 深度分析，根本不用装任何软件——直接在原网址前面加上 <code>https://r.jina.ai/</code>（例如 <code>https://r.jina.ai/https://example.com/article</code>），浏览器打开就是剔除所有广告和导航栏的纯 Markdown，全选复制即可，免 Key 每分钟能用 20 次。</p>
+      <p><strong>第二阶（高频调研/接 Agent，每月免费 1,000 页）：</strong> 把 Firecrawl 或 Jina 的托管 MCP 直接挂进你的 AI 助手（或用 Firecrawl 的结构化 JSON 模式批量提取竞品价格表，注意 JSON 提取每页会额外多扣 4 积分）。</p>
+      <p><strong>第三阶（日抓上千页、降本或内网隐私合规）：</strong> 上 Apache-2.0 协议的 <strong>Crawl4AI</strong>（本地装 Python 包或起一个 2GB+ 内存的 Docker 容器跑在 11235 端口），普通文档站直接直连，遇到顽固反爬站再单独为该域名挂载按流量计费的代理 IP；如果目标涉及登录态下单、翻页下载报表，直接上 Browserbase；如果是亚马逊（需指定邮编看库存价格）或 Google Maps 这类复杂大站，别自己写解析器，直接调用 Apify 商店里现成的专用 Actor 最省命。</p>
+
+      <div class="source-line">
+        一手出处：<a href="https://voidmob.com/blog/best-web-scraping-api-for-ai-agents-2026" target="_blank" rel="noopener">VoidMob · 2026 五大 AI 网页抓取 API 完整横评（2026-12-02）</a> · <a href="https://www.firecrawl.dev/blog/jina-reader-alternatives" target="_blank" rel="noopener">Firecrawl · SharpBench 抽取质量评测与定价对比（2026-12-30）</a> · <a href="https://webcrawlerapi.com/blog/best-web-scraping-tools" target="_blank" rel="noopener">WebCrawlerAPI · 7 款爬虫工具内存与 JS 渲染实测（2026-10-21）</a>
+      </div>
+      <div class="feedback-bar">
+        <button class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+        <button class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+        <button class="fb-btn fb-note-toggle" data-action="note">💭 我的想法</button>
+      </div>
+      <div class="note-area"><textarea placeholder="写下你的想法、业务场景或后续想深挖的方向（选填，自动保存在本机）..."></textarea></div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 3: MICRO-BUSINESS TEARDOWNS ==================== -->
+  <section class="section" id="sec-biz">
+    <div class="section-head">
+      <span class="section-kicker">板块三 · 普通人够得着的微观商业与行业深度复盘（2 篇）</span>
+      <h2>两本戳破滤镜的真实账本：线下社区冷链大店 vs 北美独立开发者</h2>
+      <p class="section-lead">一边是国内开出 1.2 万家门店、首次出现季度净收缩的社区火锅食材连锁——冷柜电费和“卖一单赔一单”的线上团购如何一步步吃干加盟商毛利；另一边是 X/推特上天天刷屏“周末做个 SaaS 月入 10 万美元”背后的真实北美独立开发者收入分布——Stripe 核验中位数其实只有 30 美元。两篇都只讲真数字、算硬账本。</p>
+    </div>
+
+    <!-- ARTICLE 5 -->
+    <article class="card" id="item-5" data-item-id="biz_guoquan_ledger" data-item-title="锅圈食汇万店收缩与 50 万社区冷链大店真实账本">
+      <div class="card-meta">
+        <span class="badge badge-biz">线下单店账本</span>
+        <span class="read-est">约 6 分钟</span>
+      </div>
+      <h3>05｜锅圈万店之后首次收缩：拆透北京 50 万大店与河南 30 万乡镇店的真实电费、线上团购倒贴与回本账本</h3>
+
+      <h4>一、反直觉开场：抖音 GMV 暴涨 97%，门店为何反而开始退场？</h4>
+      <p>很多想回老家或在社区底商做点小生意的人，看到锅圈食汇遍布全国 1.2 万多家门店，再加上抖音团购动辄 39 元、59 元的火锅套餐卖得火热，很容易觉得这是一门“刚需、省人工、线上线下双开花”的稳当生意。但 2026 年底的一组核心数据撕开了残酷的另一面：截至 2026 年 9 月 30 日，锅圈全国门店数为 12,142 家，较 6 月末<strong>净减少 56 家（出现上市以来首次季度净收缩）</strong>，公司把全年净增门店目标从 2,934 家直接腰斩下调至 1,534 家；三季度核心经营利润同比暴跌 <strong>43%—57.3%</strong>，截至 12 月 18 日股价收报 0.845 港元，较发行价累计跌去 85.9%。</p>
+      <p>最值得警惕的反直觉信号藏在半年报和一线走访里：2026 年上半年锅圈抖音 GMV 高达 9.1 亿元（同比暴增 97.2%），但与此同时，公司约 <strong>80% 的收入来自向加盟商供货</strong>，老店进货收入仅微增 7.4%，销售与分销费用增速双双跑赢营收增速。翻译成加盟商大白话就是：<strong>线上的热闹单量并没有沉淀成门店口袋里的净利润，反而把单店拖进了“越卖越薄”的泥潭。</strong></p>
+
+      <h4>二、招商话术 vs 真实单店算账表（北京大店 &amp; 河南乡镇店）</h4>
+      <p>《豹变》在 2026 年 12 月同时以意向加盟商身份咨询总部，并实地暗访了北京社区底商与河南许昌乡镇加盟店，把三组数字摆到一张表上，差距触目惊心：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>账本科目</th>
+              <th>总部招商口径（北京 80㎡）</th>
+              <th>北京真实大店（夫妻亲自看店）</th>
+              <th>北京大店（若雇 2 名员工）</th>
+              <th>河南许昌乡镇店（70㎡，开业 1 年）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>前期总投入</strong></td>
+              <td>约 25 万元（0 加盟费、进货 8–10 万、装修 7–8 万）</td>
+              <td><strong>至少 50 万元</strong>（含房租押付、冷柜设备、全套备货）</td>
+              <td>至少 50 万元</td>
+              <td>近 30 万元</td>
+            </tr>
+            <tr>
+              <td><strong>年房租成本</strong></td>
+              <td>视点位而定</td>
+              <td>按 12 万元/年测算（店主红线：超 15 万绝不开）</td>
+              <td>12 万元/年</td>
+              <td>乡镇低租（未公开精确额）</td>
+            </tr>
+            <tr>
+              <td><strong>冷柜刚性电费</strong></td>
+              <td>易被低估</td>
+              <td>冬季 <strong>5,000–6,000 元/月</strong>；夏季淡季更高</td>
+              <td>月均按 5,000 元计（年 6 万）</td>
+              <td>多台冷柜全天运转刚性电费</td>
+            </tr>
+            <tr>
+              <td><strong>人工开支</strong></td>
+              <td>1–2 人即可</td>
+              <td><strong>0 元</strong>（老板和家人亲自盯店，不计自身工资）</td>
+              <td><strong>8,000 元/月</strong>（2 人 × 4,000 元，年 9.6 万）</td>
+              <td>老板及家人亲自看店</td>
+            </tr>
+            <tr>
+              <td><strong>真实毛利率</strong></td>
+              <td>宣传高毛利</td>
+              <td>综合约 <strong>25%</strong>（难达 30%）；线上团购 <strong>15%–20%</strong></td>
+              <td>综合约 25%</td>
+              <td>39/59 元团购不足 20%，百元以上套餐稍高</td>
+            </tr>
+            <tr>
+              <td><strong>两年回本保本线</strong></td>
+              <td>宣称 1–1.5 年回本</td>
+              <td><strong>日均流水需达 4,780 元</strong>（暂未计税费与损耗）</td>
+              <td><strong>日均流水需达 5,845 元</strong></td>
+              <td>淡日进店仅 10 余人、客单 70–80 元（日销千余元）</td>
+            </tr>
+            <tr>
+              <td><strong>现实经营结果</strong></td>
+              <td>—</td>
+              <td>工作日到下午 3 点仅 3 个线上单，实际需 2–3 年以上</td>
+              <td>行业人士称新店年销破百万已极难，雇人极易亏损</td>
+              <td><strong>开业一年仍亏损，正考虑转租退出</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>三、三个把加盟商逼到墙角的隐形绞肉机</h4>
+      <p><strong>1. 线上低价团购的“负毛利引流陷阱”。</strong> 总部希望用 39 元、59 元的低价火锅套餐或 19.9 元榴莲把人拉进店，再靠店员推销底料、蘸料和高毛利加菜赚钱。但一线加盟商算完细账直呼上当：虽然总部补贴一部分优惠，但<strong>线上每单固定的骑手运费、平台服务费和抽佣扣点大头都由门店自己扛</strong>，导致低价套餐频繁出现“卖一单赔一单”；更扎心的是，很多顾客线上团了特价丸子，进店核销拿完转身就走，“对货架上其他商品看都不看”，原本在线下买 80 元高毛利正价货的老客，反而被洗到了低毛利团购渠道里。</p>
+      <p><strong>2. 冷链生意的“夏淡冬旺”反向电费剪刀差。</strong> 锅圈跟普通常温零食店最大的区别是满屋子都是低温冷柜。冬天火锅旺季、下雪天线上能跑三四十单，单月电费就要烧掉 5,000 到 6,000 元；到了夏天吃火锅的人断崖式下跌，气温一高冷柜压缩机满负荷狂转，<strong>电费反而比冬天更高</strong>，淡季一个月直接倒贴房租和电费，把冬天辛苦攒下的利润啃掉一大半。</p>
+      <p><strong>3. “大店调改”把风险又推高了一个台阶。</strong> 2026 年上半年锅圈推动 684 家门店升级为大店，把 SKU 从 300 个拉到 500–600 个，硬塞进烘焙、水果、露营装备甚至酒水。对总部来说，这能讲出“打破季节性”的新故事；但落到加盟商账本上，面积变大意味着装修、房租、冷柜电费、备货资金和生鲜短保损耗全线拉升——如果连 80 平标准店都跑不到日均 4,780 元流水，盲目追加投资改大店只会把回本线推得更远。</p>
+
+      <h4>四、普通人评估社区实体店可直接复用的 4 条铁律</h4>
+      <ul>
+        <li><strong>永远用“真实全口径投入”而不是“招商起投价”算账：</strong> 招商说的 25 万通常不含房租押三付一、转让费、备用流动资金和冷链改造费，实操至少乘以 1.8–2 倍压测，且<strong>务必把你自己的工资算进成本</strong>——夫妻俩全年无休看店赚的如果只是两份保安/保洁工资，那不叫创业，叫自费买了一份没有五险一金的重体力活。</li>
+        <li><strong>警惕一切“重设备耗电 + 强季节性”的业态：</strong> 凡是靠满屋冷柜、大功率空调或烘干机撑场面的小店，一定要单独拉出夏季极端电费单做压力测试，确认商业用电单价（通常 1.0–1.3 元/度）和淡季保底现金流。</li>
+        <li><strong>算清线上团购的“单均履约净贡献”：</strong> 任何把抖音/美团低价套餐当核心引流手段的加盟项目，签约前必须问清楚：补贴总部出几成、平台扣点和配送费谁扛、历史加盟店核销低价券后的<strong>店内连带转化率</strong>到底是多少。</li>
+        <li><strong>先蹲点 3 个工作日再交一分钱定金：</strong> 别在周末或下雪天看样板店，选一个普通周二下午 2 点到 5 点，去目标品牌离你最近的 3 家老店门口数进店人数和外卖骑手频次，再顺手刷一下当地二手转让平台上的闭店挂牌量，真相全在街头。</li>
+      </ul>
+
+      <div class="source-line">
+        一手出处：<a href="https://www.huxiu.com/article/4915453.html" target="_blank" rel="noopener">虎嗅 · 豹变《利润近乎腰斩，加盟商回本难，万店锅圈怎么了？》（2026-12-21 一线走访与财报拆解）</a>
+      </div>
+      <div class="feedback-bar">
+        <button class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+        <button class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+        <button class="fb-btn fb-note-toggle" data-action="note">💭 我的想法</button>
+      </div>
+      <div class="note-area"><textarea placeholder="写下你的想法、业务场景或后续想深挖的方向（选填，自动保存在本机）..."></textarea></div>
+    </article>
+
+    <!-- ARTICLE 6 -->
+    <article class="card" id="item-6" data-item-id="biz_indie_hacker_2026" data-item-title="2026 北美独立开发者真实收入账本与副业转全职财务安全线">
+      <div class="card-meta">
+        <span class="badge badge-biz">一人公司账本</span>
+        <span class="read-est">约 5 分钟</span>
+      </div>
+      <h3>06｜95% 的人月入不到 8,000 美元、中位数只有 30 美元：拆透 2026 北美独立开发者真实收入分布与副业转全职的财务安全线</h3>
+
+      <h4>一、戳破“周末做个 AI 产品月入 10 万刀”的幸存者滤镜</h4>
+      <p>这两年 AI 编程工具把建站和写 SaaS 的门槛打穿后，海内外社交媒体上每天都在刷屏同款爽文：“辞职独立开发第 47 天，我的小工具冲破 $10K MRR（月经常性收入）！” 很多拿着稳定薪水的程序员、产品经理和运营人看完心痒难耐，甚至动了裸辞做“一人公司”的念头。</p>
+      <p>2026 年 8 月，同时在做全职数据分析师、业余运营独立 SaaS 产品 CreatorBit 的全栈开发者 Jenarius Ganlary，系统梳理了 Indie Hackers 平台经 Stripe 核验的公开营收库、里程碑爬虫与社区普查数据，给出了一盆极其清醒的冷水：<strong>绝大多数独立开发者赚到的钱接近于零——不是“微薄的副业收入”，而是几乎为零。</strong> 在最常被引用的一份 Stripe 核验产品统计中，所有公开上线产品的<strong>月收入中位数只有约 $30（不是 3 万美元，是 30 美元）</strong>，而能够突破月入约 $8,000 的产品只占大约 <strong>5%</strong>——讽刺的是，$8,000/月（年薪约 9.6 万美元）在北美只是一名普通全职软件工程师无需承担任何创业风险就能轻松拿到的底薪。</p>
+
+      <h4>二、2026 活跃独立开发者真实收入分布与时间账本</h4>
+      <p>剔除完全没动静的僵尸账号后，当前仍在持续迭代的活跃独立开发者，真实分布呈现极度陡峭的“长尾金字塔”：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>月经常性收入（MRR）区间</th>
+              <th>活跃独立开发者大致占比</th>
+              <th>现实经营状态与现金流定位</th>
+              <th>典型达成周期（针对能跑出来者）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>$0 – $1,000</strong></td>
+              <td><strong>~50%</strong></td>
+              <td>无收入、刚上线或陷入停滞（Stripe 核验中位数仅 $30/月）</td>
+              <td>绝大多数人在第 12–18 个月仍停留在此区间</td>
+            </tr>
+            <tr>
+              <td><strong>$1,000 – $10,000</strong></td>
+              <td><strong>~20%</strong></td>
+              <td>有了真实付费 traction，但扣掉云服务、AI API 与税费后仍属副业补贴级</td>
+              <td>能爬到 $10K MRR 的产品通常耗时 <strong>1–3 年</strong></td>
+            </tr>
+            <tr>
+              <td><strong>$10,000 – $100,000</strong></td>
+              <td><strong>~10%</strong></td>
+              <td>可持续的全职收入线，通常仍是 1 人或 2–3 人极小团队</td>
+              <td>从 $10K 爬到 $100K 往往需再花 <strong>1–3 年</strong></td>
+            </tr>
+            <tr>
+              <td><strong>$100,000+</strong></td>
+              <td><strong>不足 5%</strong></td>
+              <td>刷屏 X/推特、被写进播客和卖课案例的极少数头部赢家</td>
+              <td>长年积累叠加偶发分发红利</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>三、为什么你刷到的信息流永远在制造“很容易赢”的错觉？</h4>
+      <p>Jenarius 指出，独立开发圈存在一种<strong>“双重选择偏差（Double Selection Bias）”</strong>，从结构上保证了你永远看不到中位数人群的真实日子：</p>
+      <p>第一重是显性的幸存者偏差：没有人会截一张 Stripe 后台图发推宣布“苦干八个月，月入 $47”；但凡冲到 $50K MRR 的人，一定会写一篇图文并茂的长复盘，把偶然撞上的渠道红利事后包装成一套严丝合缝的“方法论”。第二重则是更隐蔽的<strong>“沉默赢家效应”</strong>：一旦有人真的把产品做到稳健盈利、不再需要靠社区抱团取暖或互相转发拉流量时，他们就会立刻停止泡论坛、专心服务付费客户。两重效应叠加，导致你在公开社区里看到的永远只有两个极端——刚入门的新手，和正在造神的头部 5%。</p>
+      <p>更反直觉的是增长曲线的非线性：作者在边上班边做 SaaS 的真实记录里提到，有些月份你通宵发了三个重磅新功能，营收纹丝不动；另一些月份你只是改了一句落地页主标题、发了一条踩中痛点的 Show HN 帖、或者接了一个刚需插件集成，当月新增就超过过去三个月写代码的总和。<strong>“1 到 3 年爬到 $10K MRR”才是跑出来的产品的正常节奏</strong>，而不是“周末写完、47 天财务自由”。</p>
+
+      <h4>四、普通人启动副业/微创业可直接复用的 4 条财务与执行纪律</h4>
+      <ul>
+        <li><strong>绝不为了“逼自己一把”而提前裸辞：</strong> 留着主业（哪怕工作日晚上只有 1–2 小时 + 周末整块时间）不仅消除了房租房贷带来的生存焦虑、防止你为了赚快钱把产品做歪，还会用时间稀缺性<strong>强迫你砍掉多余功能、只做最小闭环</strong>。真正该辞职的信号是产品自身的稳定增长曲线已经跑赢你的生活成本，而不是银行卡余额的倒计时。</li>
+        <li><strong>把前 12–18 个月停在 $0–$1K MRR 当作正常中位数，而非失败：</strong> 区分“值得继续打磨”与“必须止损”的唯一标准，不是第一年有没有赚到几千刀，而是<strong>有没有陌生人持续回来用、并且愿意为某个具体痛点提改进需求</strong>——同样是 $200 MRR，有 10 个高频复购的真实用户，和靠亲友捧场凑出来的 $200，完全是两门生意。</li>
+        <li><strong>盯紧“平庸月份”的复盘，而不是只看里程碑长帖：</strong> 研究任何同行案例时，重点找那些愿意公开自己“连续四个月零增长、到底哪一步渠道动作打破僵局”的作者，过滤掉所有只晒陡峭截图的增长鸡汤。</li>
+        <li><strong>给普通非技术岗的启示：AI 时代卖“代码”已经不值钱，值钱的是分发与垂直场景。</strong> 既然连全栈工程师靠写工具都有一半停在 $1K 以下，运营/业务出身的普通人做副业更不该去卷通用 AI 套壳工具，而是把精力放在你手头原本就懂的细分行业工作流、模板库、代运营自动化或垂直社群服务上——先卖通前 10 个真实付费客户，再考虑写代码放大。</li>
+      </ul>
+
+      <div class="source-line">
+        一手出处：<a href="https://www.jenariusganlary.com/blog/how-much-indie-hackers-actually-make" target="_blank" rel="noopener">Jenarius Ganlary · How Much Do Indie Hackers Actually Make in 2026?（2026-08-03）</a>
+      </div>
+      <div class="feedback-bar">
+        <button class="fb-btn" data-action="like">👍 喜欢（多来点）</button>
+        <button class="fb-btn" data-action="dislike">✕ 不感兴趣（少推点）</button>
+        <button class="fb-btn fb-note-toggle" data-action="note">💭 我的想法</button>
+      </div>
+      <div class="note-area"><textarea placeholder="写下你的想法、业务场景或后续想深挖的方向（选填，自动保存在本机）..."></textarea></div>
+    </article>
+  </section>
+
+
+  <section class="summary-box" id="sec-feedback">
+    <h3>今日阅读偏好汇总（可选）</h3>
+    <p class="summary-tip">你在上面点的「喜欢 / 不感兴趣」和写下的想法都会自动存在本机浏览器里；点下方按钮即可一键复制成一段精简反馈，发回给我微调明天的选题方向。</p>
+    <div id="feedbackPreview" class="feedback-preview">尚未标记任何条目，随时可以边读边点。</div>
+    <div class="summary-actions">
+      <button id="copySummaryBtn" class="primary-btn">一键复制今日反馈</button>
+      <button id="clearSummaryBtn" class="ghost-btn">清空今日标记</button>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>每日普通人视角 AI 实战与微观商业简报 · 2027-01-02 · 全部内容均基于一手原文精读整理</p>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'daily_digest_feedback_2027_01_02';
+      const widgets = Array.from(document.querySelectorAll('.fb-widget'));
+      const summaryContent = document.getElementById('summaryContent');
+      const copyBtn = document.getElementById('copyFeedbackBtn');
+      const clearBtn = document.getElementById('clearFeedbackBtn');
+      const tocFbCount = document.getElementById('tocFbCount');
+      const toastEl = document.getElementById('toast');
+      let state = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('复制失败，请手动选中复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = document.getElementById(targetId);
+          if (el) copyText(el.textContent.trim(), '已复制模板，直接粘贴使用即可');
+        });
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function renderWidget(widget) {
+        const id = widget.getAttribute('data-item-id');
+        const rec = state[id] || {};
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.classList.toggle('active-like', rec.vote === 'like');
+        dislikeBtn.classList.toggle('active-dislike', rec.vote === 'dislike');
+        noteBtn.classList.toggle('active-note', Boolean(rec.note && rec.note.trim()));
+        if (textarea.value !== (rec.note || '')) textarea.value = rec.note || '';
+        if (rec.note && rec.note.trim()) noteWrap.classList.add('open');
+      }
+
+      function getActiveRecords() {
+        return widgets
+          .map((w) => {
+            const id = w.getAttribute('data-item-id');
+            const title = w.getAttribute('data-item-title');
+            const rec = state[id] || {};
+            return { id, title, vote: rec.vote || '', note: (rec.note || '').trim() };
+          })
+          .filter((r) => r.vote || r.note);
+      }
+
+      function renderSummary() {
+        const records = getActiveRecords();
+        tocFbCount.textContent = String(records.length);
+        if (records.length === 0) {
+          summaryContent.innerHTML = '<p class="empty-hint">还没有记录。看中哪条点个 👍 / ✕，或者顺手写一句想法，会自动汇总在这里。</p>';
+          return;
+        }
+        const ul = document.createElement('ul');
+        ul.className = 'summary-list';
+        records.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'summary-row';
+          const parts = [];
+          if (rec.vote === 'like') parts.push('<span class="summary-pill pill-like">👍 多来点</span>');
+          if (rec.vote === 'dislike') parts.push('<span class="summary-pill pill-dislike">✕ 少推点</span>');
+          if (rec.note) parts.push('<span class="summary-pill pill-note">💭 想法</span>');
+          const strong = document.createElement('strong');
+          strong.textContent = rec.title;
+          li.innerHTML = parts.join('');
+          li.appendChild(strong);
+          if (rec.note) {
+            const noteDiv = document.createElement('div');
+            noteDiv.style.marginTop = '6px';
+            noteDiv.style.color = '#334155';
+            noteDiv.textContent = '「' + rec.note + '」';
+            li.appendChild(noteDiv);
+          }
+          ul.appendChild(li);
+        });
+        summaryContent.innerHTML = '';
+        summaryContent.appendChild(ul);
+      }
+
+      widgets.forEach((widget) => {
+        const id = widget.getAttribute('data-item-id');
+        const title = widget.getAttribute('data-item-title');
+        const likeBtn = widget.querySelector('[data-action="like"]');
+        const dislikeBtn = widget.querySelector('[data-action="dislike"]');
+        const noteBtn = widget.querySelector('[data-action="note"]');
+        const noteWrap = widget.querySelector('.fb-note-wrap');
+        const textarea = widget.querySelector('.fb-textarea');
+
+        likeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'like' ? '' : 'like';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        dislikeBtn.addEventListener('click', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].vote = state[id].vote === 'dislike' ? '' : 'dislike';
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+
+        noteBtn.addEventListener('click', () => {
+          noteWrap.classList.toggle('open');
+          if (noteWrap.classList.contains('open')) textarea.focus();
+        });
+
+        textarea.addEventListener('input', () => {
+          state[id] = state[id] || { title };
+          state[id].title = title;
+          state[id].note = textarea.value;
+          saveState();
+          renderWidget(widget);
+          renderSummary();
+        });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const records = getActiveRecords();
+        if (records.length === 0) {
+          showToast('先点一个 👍 / ✕ 或写一句想法再复制');
+          return;
+        }
+        const lines = ['【2027-01-02 深度版简报反馈】'];
+        records.forEach((rec, idx) => {
+          const tag = rec.vote === 'like' ? '👍喜欢/多推' : rec.vote === 'dislike' ? '✕不感兴趣/少推' : '💭备注';
+          let line = `${idx + 1}. [${tag}] ${rec.title}`;
+          if (rec.note) line += ` —— 我的想法：${rec.note}`;
+          lines.push(line);
+        });
+        copyText(lines.join('\n'), '已复制本期反馈，直接粘贴发给我即可');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state = {};
+        saveState();
+        widgets.forEach(renderWidget);
+        renderSummary();
+        showToast('已清空本期反馈记录');
+      });
+
+      state = loadState();
+      widgets.forEach(renderWidget);
+      renderSummary();
+    })();
+  </script>
+  <script src="../issues/manifest.js"></script>
+  <script src="../assets/site-nav.js"></script>
+</body>
+</html>

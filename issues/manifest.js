@@ -1,6 +1,28 @@
 // 自动维护的期数索引（最新一期放最前）
 window.DIGEST_MANIFEST = [
   {
+    "date": "2027-01-02",
+    "weekday": "周六",
+    "title": "Codex Worktree 并行隔离、Gemini 4 缓存新政省 80% 账单、Claude Hooks 硬护栏，及五大 AI 抓取器与两本真实账本",
+    "summary": "6 篇全量一手深拆：Codex Git Worktree 物理隔离与 .worktreeinclude 防撞车手册、1 月 12 日 Gemini 4 缓存写入收 1.25× 前的 4 层前缀与 2,050 尾窗省钱实战、Claude Code Hooks exit 2 确定性护栏四件套、Firecrawl/Crawl4AI/Jina/Browserbase/Apify 五大 AI 抓取器实测横评、锅圈万店首缩与 50 万大店电费/团购账本，以及 2026 北美独立开发者中位数 30 美元的真实收入分布。",
+    "readingTime": "25–30 分钟 · 深度版",
+    "tags": [
+      "Codex Worktree",
+      "Gemini 4 缓存",
+      "Claude Hooks",
+      "AI网页抓取",
+      "锅圈单店账本",
+      "独立开发者"
+    ],
+    "highlights": [
+      "Codex Worktree 并行防撞车 + 赶在 1 月 12 日 Gemini 4 缓存写入收 1.25× 溢价前省下 80% 账单",
+      "五大 AI 网页抓取器真机横评：揭开 Firecrawl 403 照扣费、DataDome 0/50 与 Crawl4AI 950MB 内存真相",
+      "两本戳破滤镜的真实账本：锅圈北京大店日销 4,780 元保本线 + 北美独立开发者 Stripe 核验中位数仅 $30/月"
+    ],
+    "file": "issues/2027-01-02.html",
+    "storageKey": "daily_digest_feedback_2027_01_02"
+  },
+  {
     "date": "2027-01-01",
     "weekday": "周五",
     "title": "Codex MCP 上下文瘦身、Gemini Gems 升级 Skills、DuckDB 百万行横评，及自助麻将馆与五星酒店外卖账",
